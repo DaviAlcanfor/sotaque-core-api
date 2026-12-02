@@ -19,6 +19,14 @@ def test_lists_the_six_seeded_languages_in_order(client: Client) -> None:
     languages = client.get("/api/v1/catalog/languages").json()
 
     assert [lang["code"] for lang in languages] == ["en", "fr", "es", "it", "zh", "ar"]
+    assert [lang["tutor_name"] for lang in languages] == [
+        "Sam",
+        "Camille",
+        "Lucía",
+        "Luca",
+        "Lin",
+        "Layla",
+    ]
     arabic = languages[-1]
     assert arabic["text_direction"] == "rtl"
     assert arabic["writing_system"] == "different_alphabet"

@@ -1,0 +1,62 @@
+# Roadmap e ideias
+
+Status: rascunho, a priorizar
+Criado em: 2026-12-02
+
+Ideias em aberto para o produto e a operação. Nada aqui está decidido; cada item vira plano próprio (com status e critérios de aceite) quando for priorizado.
+
+## Operação
+
+### Log universal com Logfire
+
+Um só lugar para logs, traces e métricas de todos os serviços.
+
+- **agents:** `logfire.instrument_pydantic_ai()`, `instrument_fastapi()` e `instrument_httpx()`. O Pydantic AI é da mesma empresa do Logfire e já sai com cada chamada ao modelo, tokens e custo.
+- **channels:** `instrument_fastapi()` e `instrument_httpx()` nos dois gateways.
+- **core-api:** `instrument_django()` e o Postgres via `instrument_psycopg()`.
+- **Um trace por mensagem**, do webhook ao tutor e de volta, propagando o contexto entre os serviços.
+- **Regra do AGENTS.md vale aqui:** nunca logar tokens, chatId completo nem áudio. Configurar o scrubbing do Logfire e mascarar o id do aluno antes de enviar.
+- Token do Logfire só por variável de ambiente.
+
+### Riscos conferidos no código (2026-12-02)
+
+| Risco | Onde | O que fazer |
+|---|---|---|
+| Dedup do WhatsApp em memória: um restart pode reprocessar mensagens | `sotaque-agents/ARCHITECTURE.md`, linhas 47 e 55 | Guardar o `wamid` no banco ou num cache com TTL |
+| Áudio lido inteiro antes de checar o limite de 10 MB | `sotaque-agents/.../routes/conversations.py:26` e `audio/stt.py:39` | Checar o tamanho na leitura, em blocos, e recusar cedo |
+| Docs ainda citam Expo; o app é Kotlin Multiplatform | `docs/plans/core-api.md` (linhas 33 e 56), `docs/app-mobile.md`, `docs/plans/core-api-brief.md` | Atualizar ou marcar como histórico com link para o estado atual |
+| core-api sem `AGENTS.md` | raiz do repositório | Criar um curto, como nos outros serviços |
+
+## Produto
+
+Piloto pessoal sugerido: **francês, com objetivo DELF B2** e C1 como horizonte.
+
+### Jornada vertical primeiro
+
+Conta → idioma e objetivo → conversa por texto → correção → guardar um cartão → revisar no app. Uma jornada de ponta a ponta em francês antes de abrir frentes novas.
+
+### Ideias
+
+- **Conteúdo real como ponto de partida:** vídeo, podcast ou música de um tema que o aluno gosta vira compreensão, expressões salvas, conversa, redação e revisão. Aproveitar o `/criadores` do agents. Dificuldade sempre como estimativa.
+- **Memória de dificuldades:** o app registra o que o aluno erra com frequência, mostra e deixa editar ("você tem errado o passado; quer praticar 5 minutos?").
+- **Redação e foto do papel:** tema, escrita no papel ou no app, foto, transcrição que o aluno confere antes da correção, feedback por critério, reescrita.
+- **Voz ao vivo:** streaming com interrupção, transcrição visível e correção configurável (na hora ou no fim). Antes disso, ligar no app o fluxo de nota de voz que já existe.
+- **Shadowing:** ouvir e repetir. Sem nota de pronúncia enquanto não houver ferramenta que meça pronúncia; a transcrição não mede.
+- **Cartões com contexto:** guardar a frase onde a palavra apareceu. Manter o Leitner atual; registrar respostas para avaliar FSRS depois.
+- **Progresso por habilidade:** leitura, escuta, escrita e fala, com amostras antigas para comparar a evolução.
+- **Sessão pelo tempo disponível:** por exemplo, 30 minutos = revisão, conteúdo, conversa e escrita.
+- **Provas:** cada prova com sua configuração; treino com dicas separado do simulado. Nota de IA é estimativa, não certificação.
+
+### Antes de abrir para mais gente
+
+- Processamento do chat recuperável (ver riscos acima).
+- E-mail, recuperação de senha e deep links testados em aparelho real.
+- Privacidade: o que guardar (áudio, transcrição, fotos), por quanto tempo, e exclusão entre serviços.
+- Eventos reais para o BI (hoje os dados são fictícios; ver `sotaque-database/docs/eventos.md`).
+
+## Documentação
+
+- Índice do ecossistema (`docs/ecossistema.md`) com os repositórios, responsabilidades e links, sem copiar conteúdo.
+- Planos e ADRs com `Status`, `Data` e `Última revisão do conteúdo`. Decisão trocada fica marcada como `substituída` e aponta para a nova.
+
+Origem: conversa com outro assistente sobre o projeto, conferida contra o código em 2026-12-02.

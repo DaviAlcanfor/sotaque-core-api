@@ -1,0 +1,19 @@
+[
+  {
+    "model": "catalog.lesson",
+    "pk": 1,
+    "fields": {
+      "language": "fr",
+      "slug": "na-padaria",
+      "title": "Na padaria",
+      "summary": "Pedir pão e café, perguntar o preço e agradecer.",
+      "level": "A1",
+      "position": 1,
+      "is_published": true
+    }
+  },
+  {"model": "catalog.expression", "pk": 1, "fields": {"lesson": 1, "position": 1, "text": "Bonjour, je voudrais une baguette, s'il vous plaît.", "translation_pt": "Bom dia, eu queria uma baguete, por favor.", "romanization": "", "note_pt": "\"Je voudrais\" é o jeito educado de pedir."}},
+  {"model": "catalog.expression", "pk": 2, "fields": {"lesson": 1, "position": 2, "text": "Et un café, aussi.", "translation_pt": "E um café, também.", "romanization": "", "note_pt": ""}},
+  {"model": "catalog.expression", "pk": 3, "fields": {"lesson": 1, "position": 3, "text": "C'est combien ?", "translation_pt": "Quanto é?", "romanization": "", "note_pt": "Em francês tem espaço antes do ponto de interrogação."}},
+  {"model": "catalog.expression", "pk": 4, "fields": {"lesson": 1, "position": 4, "text": "Merci, bonne journée !", "translation_pt": "Obrigado, bom dia!", "romanization": "", "note_pt": "\"Bonne journée\" se diz ao ir embora."}}
+]

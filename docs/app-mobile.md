@@ -29,9 +29,42 @@ Distribuição: Android gera `.apk` (grátis); iPhone exige conta Apple Develope
 
 1. **Autenticação de usuário.** Hoje as rotas confiam em `X-Internal-Key` e numa allowlist de gateways. O app precisa de login (por exemplo, JWT) e de uma identidade de aluno que não dependa de `chatId`.
 2. **Mesmo aluno em vários canais.** Definir como vincular o aluno do WhatsApp ao login do app (código de pareamento enviado no chat).
-3. **Contrato HTTP.** O app chama o `agent-api` direto, sem gateway Node. Gerar o cliente a partir do OpenAPI do FastAPI.
+3. **Contrato HTTP.** O app chama o backend do app (ver "Arquitetura" abaixo), não o `agent-api` direto. Gerar o cliente a partir do OpenAPI.
 4. **Push no lugar do cron de lembretes** (`domain/reminders.py`) para quem usa o app.
 5. **Política de privacidade**, porque o app grava a voz do aluno (as lojas exigem).
+
+## Arquitetura: nota para quando começar
+
+Decidido em 2026-12-01: [ADR 0009](decisions/0009-core-api-django.md) (core-api em Django) e [plano](plans/core-api.md). As notas abaixo são a origem dessa decisão.
+
+- **Backend do app central e separado dos agentes.** Um serviço próprio cuida de conta, login, pareamento com o WhatsApp, cartões, progresso, streak, notificações e o que mais o app precisar. Ele é o único que o app chama.
+- **Agentes isolados.** O serviço de agentes (hoje o `agent-api`) só recebe um turno e devolve a resposta, a correção e os cartões novos. Não guarda sessão do app, não sabe de push e não sabe de login.
+- **Linguagens diferentes são permitidas.** Os agentes continuam em Python (Pydantic AI). O backend do app pode ser em outra linguagem (por exemplo, TypeScript ou Go) se fizer sentido. O contrato entre os dois é HTTP com modelos versionados.
+- **Em aberto:** quem é dono do banco (cartões e progresso hoje estão no `agent-api`); se os gateways de WhatsApp e Telegram passam a falar com o backend do app ou continuam falando com os agentes; e como fica a autenticação entre os serviços.
+
+## Notificações
+
+Prévia no canvas de telas (quadros "Notificações" e "Plano de notificações"). Parte do cron de lembretes que já existe (`domain/reminders.py`).
+
+| Tipo | Quando dispara | Horário | Prioridade | Abre em |
+|---|---|---|---|---|
+| Revisão vencida | Há cartas vencidas e não revisou hoje (já existe) | Horário do aluno (padrão 09h e 19h) | 1 | Revisão |
+| Lição do alfabeto | Sem cartas vencidas, idioma ZH/AR, trilha incompleta (já existe) | Horário do aluno | 1 | Lição do alfabeto |
+| Streak em risco | Streak de 3 dias ou mais e sem prática hoje | 20h | 2 | Conversa |
+| Missão do dia | Ativo nos últimos 7 dias | 09h | 2 | Conversa (missão) |
+| Resumo da semana | Praticou na semana (depende dos snapshots semanais) | Domingo 18h | 3 | Progresso |
+| Volta | 3 dias sem praticar, depois 7, depois para | Horário do aluno | 3 | Conversa |
+
+Regras:
+
+- No máximo 2 por dia. Se várias disparam, vai a de menor prioridade numérica.
+- Silêncio das 22h às 8h no fuso do aluno.
+- Se já praticou hoje, só o resumo da semana pode sair.
+- Depois de 3 notificações seguidas sem abrir, cai para 1 por semana; depois de 30 dias, para.
+- Com o app instalado, só push. Sem app, WhatsApp: mensagem normal dentro da janela de 24h; fora dela, template aprovado e só para a allowlist.
+- O título é o nome do tutor; a primeira frase vem no idioma e o resto em português.
+- Toda notificação abre a tela certa (deep link).
+- Pedir permissão de push depois da primeira conversa concluída, não na abertura do app.
 
 ## Fases
 

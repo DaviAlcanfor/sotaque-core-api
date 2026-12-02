@@ -8,7 +8,7 @@ O app mobile precisa de conta, catálogo de lições, progresso e revisão. O ag
 
 ## Decisão
 
-- Novo serviço `services/core-api` em Django + Django Ninja + django-allauth headless + Postgres, com deploy no Railway. Ele é dono de conta, conteúdo, estudo, progresso, cartões e próxima revisão, e é o único serviço que o app chama.
+- Novo serviço `sotaque-core-api` em Django + Django Ninja + django-allauth headless + Postgres, com deploy no Railway. Ele é dono de conta, conteúdo, estudo, progresso, cartões e próxima revisão, e é o único serviço que o app chama.
 - O `agent-api` (FastAPI + Pydantic AI) fica só com a tutoria: recebe contexto tipado e devolve propostas. Não grava dados do app.
 - Login do primeiro release: e-mail e senha pelo allauth headless (cliente `app`, header `X-Session-Token`).
 

@@ -17,7 +17,7 @@ O que existe hoje é um tutor de chat. Não há app, login nem catálogo de liç
 | Revisão espaçada | **Implementada:** Leitner com 5 caixas (1, 2, 4, 7, 15 dias); cartões nascem dos erros | `domain/srs.py:schedule_next`, `domain/srs.py:cards_from_mistakes`, `tutor/nodes/review.py` |
 | Exportar para o Anki | Implementada | `export/anki.py:build_apkg` |
 | Lembretes | Cron de hora em hora | `api/routes/internal.py:dispatch_reminders`, `domain/reminders.py` |
-| App mobile | Só o plano e as telas | [app-mobile.md](../app-mobile.md), `docs/design/screens/` |
+| App mobile | Só o plano e as telas | [app-mobile.md](../app-mobile.md), `sotaque-design-system/screens/` |
 
 Dados atuais (Postgres no Neon, Alembic): `users`, `learners`, `review_cards`, `missions` e `chat_messages`. O uso é pessoal: um aluno pelo WhatsApp **(hipótese: não há outros usuários com progresso a preservar)**.
 
@@ -25,7 +25,7 @@ Idiomas: o código tem 6 (EN, FR, ES, IT, ZH, AR em `domain/languages.py`). O br
 
 ## 2. Stack recomendada
 
-**Django + Django Ninja + django-allauth headless + Postgres, no Railway**, como núcleo novo (`services/core-api`). O FastAPI continua só como serviço de agentes.
+**Django + Django Ninja + django-allauth headless + Postgres, no Railway**, como núcleo novo (`sotaque-core-api`). O FastAPI continua só como serviço de agentes.
 
 Por que não manter o FastAPI como núcleo (caminho 2): o núcleo atual é um repositório de perfil de chat (`db/repository.py`, 396 linhas) sem conta, sem conteúdo e sem admin. Há pouco a preservar, e o que o app precisa agora é exatamente o que o Django dá pronto:
 
@@ -87,7 +87,7 @@ O brief sugere começar com dois módulos no mesmo deploy. Aqui os dois já são
 ### Entrega 1: identidade e catálogo (este PR)
 
 - **Objetivo no app:** criar conta, entrar, ver os 6 idiomas, abrir as lições publicadas e escolher idioma e nível.
-- **Arquivos:** `services/core-api/` (`accounts`, `catalog`, `learning`, `config`).
+- **Arquivos:** `sotaque-core-api` (`accounts`, `catalog`, `learning`, `config`).
 - **Rotas:**
   - `/_allauth/app/v1/auth/signup|login|session` (allauth);
   - `GET /api/v1/catalog/languages`;
@@ -139,7 +139,7 @@ O brief sugere começar com dois módulos no mesmo deploy. Aqui os dois já são
 ### Entrega 4: deploy no Railway e migração
 
 - **Serviços:**
-  - `core-api`, com root directory `services/core-api` e config em `railway.json`;
+  - `core-api`, com o repositório `sotaque-core-api` e config em `railway.json`;
   - Postgres do Railway, ligado por `DATABASE_URL=${{Postgres.DATABASE_URL}}`;
   - o agent-api continua no FastAPI Cloud até haver motivo para mover **(hipótese)**.
 - **Build:** Railpack com uv, mais `collectstatic` (WhiteNoise serve o admin).
@@ -161,7 +161,7 @@ O brief sugere começar com dois módulos no mesmo deploy. Aqui os dois já são
 
 ## 5. Primeiro PR (escopo exato)
 
-`services/core-api` como está neste branch:
+`sotaque-core-api` como está neste branch:
 
 - **Modelos e migrações:** `accounts.User` (login por e-mail), `catalog` (Language, Lesson, Expression), `learning.Enrollment`, os 6 idiomas por migração e a fixture `demo_fr`.
 - **API Ninja:** `config/api.py` reúne os routers `catalog/api.py` e `learning/api.py`; a autenticação é a do allauth headless; o health check fica em `config/health.py`.

@@ -1,6 +1,6 @@
 # core-api
 
-Núcleo do app Sotaque: conta, catálogo de lições, matrículas por idioma e, nas próximas entregas, sessões de estudo, progresso e cartões de revisão. A tutoria (modelos, correção, voz) fica no [agent-api](../agent-api). Decisão em [ADR 0009](../../docs/decisions/0009-core-api-django.md); plano em [docs/plans/core-api.md](../../docs/plans/core-api.md).
+Núcleo do app Sotaque: conta, catálogo de lições, matrículas por idioma e, nas próximas entregas, sessões de estudo, progresso e cartões de revisão. A tutoria (modelos, correção, voz) fica no [sotaque-agents](https://github.com/DaviAlcanfor/sotaque-agents). Decisão em [ADR 0009](docs/decisions/0009-core-api-django.md); plano em [docs/plans/core-api.md](docs/plans/core-api.md).
 
 Stack: Django, Django Ninja (API), django-allauth headless (login do app), Postgres, WhiteNoise e Gunicorn. Deploy no Railway.
 
@@ -49,7 +49,7 @@ uv run ruff check . && uv run ruff format --check .
 
 ## Deploy (Railway)
 
-- Crie um serviço com root directory `services/core-api` e um Postgres.
+- Crie um serviço a partir deste repositório e um Postgres.
 - Variáveis: veja `.env.example`. Use `DATABASE_URL=${{Postgres.DATABASE_URL}}`.
 - O `railway.json` roda `collectstatic` no build, `migrate` antes de cada deploy (se falhar, o deploy não entra) e usa `/health` como health check.
 - `manage.py check --deploy` ainda acusa o backend de e-mail de console: falta escolher o provedor de e-mail. Até lá, a confirmação de e-mail é opcional e a troca de senha não envia e-mail.

@@ -70,7 +70,7 @@ Regras:
 
 1. Backend: autenticação e pareamento de conta. Verificar: teste das rotas com e sem token.
 2. App mínimo: login, conversa com correção e envio de texto. Verificar: uma conversa completa no celular.
-3. Flashcards (`/revisar`) e histórico de evolução, que mais ganham com tela. Depende de snapshots semanais de progresso (ver [features.md](features.md), seção Futuras).
+3. Flashcards (`/revisar`) e histórico de evolução, que mais ganham com tela. Depende de snapshots semanais de progresso (ver [features.md](https://github.com/DaviAlcanfor/sotaque-agents/blob/main/docs/features.md), seção Futuras).
 4. Voz: gravar, transcrever e tocar resposta. Pronúncia depois, com provedor externo.
 5. Push de lembretes e missão diária.
 6. Distribuição: APK para testadores, depois lojas.

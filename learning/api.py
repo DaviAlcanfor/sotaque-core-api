@@ -11,6 +11,8 @@ from ninja import File, Router, UploadedFile
 from ninja.errors import HttpError
 
 from accounts.models import User
+from analytics.events import Properties, app_event, record_all
+from analytics.models import EventType
 from catalog.models import Expression, Language
 from learning.models import ChatMessage, Enrollment, ReviewCard
 from learning.schemas import (
@@ -73,9 +75,17 @@ def enroll(request: HttpRequest, code: str, payload: EnrollmentIn) -> Enrollment
     """Começa um idioma ou muda o nível dele; chamar de novo é seguro (idempotente)."""
     language = get_object_or_404(Language, code=code, is_available=True)
 
+    user = current_user(request)
+    previous = Enrollment.objects.filter(user=user, language=language).first()
     enrollment, _ = Enrollment.objects.update_or_create(
-        user=current_user(request), language=language, defaults={"level": payload.level}
+        user=user, language=language, defaults={"level": payload.level}
     )
+
+    if previous is None:
+        record_all([app_event(user.pk, EventType.ONBOARDING_DONE, code, enrollment.level)])
+    elif enrollment.level > previous.level:  # A1 < A2 < B1 < B2 também como texto
+        props: Properties = {"from": previous.level, "to": enrollment.level}
+        record_all([app_event(user.pk, EventType.LEVEL_UP, code, enrollment.level, props)])
 
     return enrollment
 
@@ -120,6 +130,8 @@ def answer_review(request: HttpRequest, card_id: int, payload: ReviewAnswerIn) -
         card.box, card.lapses, payload.result, timezone.now()
     )
     card.save(update_fields=["box", "lapses", "due_at"])
+    correct: Properties = {"correct": payload.result != "again"}
+    record_all([app_event(card.user_id, EventType.CARD_REVIEWED, card.language_id, None, correct)])
 
     return card
 
@@ -143,7 +155,7 @@ def send_chat(request: HttpRequest, code: str, payload: ChatMessageIn) -> ChatTu
     user = current_user(request)
     enrollment = get_object_or_404(Enrollment, user=user, language_id=code)
 
-    return chat_turn(enrollment, payload.text)
+    return chat_turn(enrollment, payload.text, kind="text")
 
 
 @router.post("/languages/{code}/chat/audio", response=ChatTurnOut)
@@ -160,10 +172,12 @@ def send_chat_audio(request: HttpRequest, code: str, audio: File[UploadedFile]) 
     except TutorUnavailableError as exc:
         raise HttpError(503, "O tutor não respondeu. Tente de novo.") from exc
 
-    return chat_turn(enrollment, text[:2000])
+    return chat_turn(enrollment, text[:2000], kind="audio", audio_bytes=audio.size)
 
 
-def chat_turn(enrollment: Enrollment, text: str) -> ChatTurn:
+def chat_turn(
+    enrollment: Enrollment, text: str, kind: str, audio_bytes: int | None = None
+) -> ChatTurn:
     user, code = enrollment.user, enrollment.language_id
     recent = ChatMessage.objects.filter(user=user, language_id=code).order_by("-created_at", "-id")
     history = [HistoryLine(role=m.role, text=m.text) for m in reversed(recent[:HISTORY_LIMIT])]
@@ -189,6 +203,19 @@ def chat_turn(enrollment: Enrollment, text: str) -> ChatTurn:
             user=user, language_id=code, role="assistant", text=proposal.reply
         )
         cards_from_corrections(user, code, proposal.corrections)
+        size: Properties = {"kind": kind, "chars": len(text)}
+        if audio_bytes is not None:
+            size["bytes"] = audio_bytes
+        level = enrollment.level
+        record_all(
+            [app_event(user.pk, EventType.MESSAGE_SENT, code, level, size)]
+            + [
+                app_event(
+                    user.pk, EventType.CORRECTION_SHOWN, code, level, {"category": c.category}
+                )
+                for c in proposal.corrections
+            ]
+        )
 
     return ChatTurn(sent=sent, reply=reply)
 

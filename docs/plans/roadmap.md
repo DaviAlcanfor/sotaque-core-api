@@ -69,3 +69,7 @@ Conta → idioma e objetivo → conversa por texto → correção → guardar um
 - Planos e ADRs com `Status`, `Data` e `Última revisão do conteúdo`. Decisão trocada fica marcada como `substituída` e aponta para a nova.
 
 Origem: conversa com outro assistente sobre o projeto, conferida contra o código em 2026-12-02.
+
+### Eventos do BI (2026-12-02)
+
+Decidido: `analytics.events` fica no Postgres do core-api, com o SQL do `sotaque-database`. Feito: o app grava os próprios eventos e `POST /api/v1/internal/events` recebe os dos outros serviços (ids viram HMAC). Falta: aplicar o SQL no Railway, o agents e os gateways chamarem a rota, e o BI ler do banco real em vez do seed.

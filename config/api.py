@@ -2,6 +2,7 @@
 
 from ninja import NinjaAPI
 
+from analytics.api import router as analytics_router
 from catalog.api import router as catalog_router
 from learning.api import router as learning_router
 
@@ -9,3 +10,4 @@ api = NinjaAPI(title="Sotaque core API", version="1")
 
 api.add_router("/catalog", catalog_router)
 api.add_router("/me", learning_router)
+api.add_router("/internal", analytics_router)

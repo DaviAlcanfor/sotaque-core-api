@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "accounts",
     "catalog",
     "learning",
+    "analytics",
 ]
 
 MIDDLEWARE = [
@@ -128,7 +129,13 @@ APP_URL = os.environ.get("APP_URL", "sotaque://")
 
 # Tutoria (sotaque-agents): o core chama POST /v1/tutor/turns com a chave interna.
 AGENT_API_URL = os.environ.get("AGENT_API_URL", "http://localhost:8001").rstrip("/")
-AGENT_API_KEY = os.environ.get("AGENT_API_KEY", "")
+# Segredo compartilhado entre os serviços (o mesmo INTERNAL_API_KEY do agents e dos gateways):
+# o core manda ao chamar o agent-api e confere em /internal/events.
+INTERNAL_API_KEY = os.environ.get("INTERNAL_API_KEY", "")
+
+# Eventos do BI. A tabela é do sotaque-database (schema `analytics`, com triggers e views);
+# o Django só insere. Os testes usam uma tabela comum no SQLite (ver settings_test).
+ANALYTICS_EVENTS_TABLE = 'analytics"."events'
 HEADLESS_FRONTEND_URLS = {
     "account_confirm_email": f"{APP_URL}verify-email/{{key}}",
     "account_reset_password_from_key": f"{APP_URL}reset-password/{{key}}",

@@ -149,7 +149,7 @@ O brief sugere começar com dois módulos no mesmo deploy. Aqui os dois já são
   - `preDeployCommand: migrate`, que falha o deploy se a migração falhar;
   - `gunicorn`;
   - health check em `/health`, que testa o banco e é isento do redirect HTTPS.
-- **Variáveis:** `DJANGO_SECRET_KEY`, `DATABASE_URL`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, `APP_URL` e, depois, `AGENT_API_URL`, `AGENT_API_KEY` e o provedor de e-mail. A lista está em `.env.example`.
+- **Variáveis:** `DJANGO_SECRET_KEY`, `DATABASE_URL`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, `APP_URL` e, depois, `AGENT_API_URL`, `INTERNAL_API_KEY` e o provedor de e-mail. A lista está em `.env.example`.
 - **Migração dos dados do chat:**
   1. Backup do Neon com `pg_dump`.
   2. O aluno cria a conta no app.

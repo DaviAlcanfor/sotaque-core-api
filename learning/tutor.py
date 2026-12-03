@@ -61,7 +61,7 @@ def _post[T: BaseModel](path: str, body: BaseModel, out: type[T]) -> T:
     request = urllib.request.Request(
         f"{settings.AGENT_API_URL}{path}",
         data=body.model_dump_json().encode(),
-        headers={"Content-Type": "application/json", "X-Internal-Key": settings.AGENT_API_KEY},
+        headers={"Content-Type": "application/json", "X-Internal-Key": settings.INTERNAL_API_KEY},
         method="POST",
     )
     try:

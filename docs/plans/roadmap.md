@@ -73,3 +73,18 @@ Origem: conversa com outro assistente sobre o projeto, conferida contra o códig
 ### Eventos do BI (2026-12-02)
 
 Decidido: `analytics.events` fica no Postgres do core-api, com o SQL do `sotaque-database`. Feito: o app grava os próprios eventos e `POST /api/v1/internal/events` recebe os dos outros serviços (ids viram HMAC). Falta: aplicar o SQL no Railway, o agents e os gateways chamarem a rota, e o BI ler do banco real em vez do seed.
+
+### Deploy: tudo no Railway (decidido em 2026-12-03)
+
+Um projeto `sotaque` no Railway com um serviço por repositório, e segredos repetidos (`INTERNAL_API_KEY`, `LOGFIRE_TOKEN`) como variáveis compartilhadas do projeto. O FastAPI Cloud sai porque não roda Go, e o gateway em Go precisaria de outro lugar de qualquer jeito.
+
+Infisical ficou para depois: com um provedor só, as variáveis compartilhadas resolvem o segredo repetido. Vale rever quando houver staging, mais gente no projeto ou rotação frequente de chaves. Um repositório de infra também fica para quando houver infraestrutura como código.
+
+| Serviço | Repositório | Config | Health | Estado |
+|---|---|---|---|---|
+| core-api | `sotaque-core-api` | `railway.json` (pré-deploy: `migrate`) | `/health` | Railway |
+| agents | `sotaque-agents` | `railway.json` (pré-deploy: `alembic upgrade head`) | `/health` | FastAPI Cloud → Railway |
+| whatsapp | `sotaque-channels` (Go) | a fazer | `/health` | Python no FastAPI Cloud até o Go subir |
+| telegram | `sotaque-channels` | a fazer | `/health` | Python |
+| Postgres do core-api | Railway | SQL do `sotaque-database` aplicado uma vez | — | Falta aplicar o SQL |
+| Postgres do agents | Neon | — | — | No ar |

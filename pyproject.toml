@@ -10,6 +10,7 @@ dependencies = [
     "django-ninja>=1.4",
     "django-stubs-ext>=6.1.2",
     "gunicorn>=23",
+    "logfire[django,psycopg]>=6.1.0",
     "psycopg[binary]>=3.2",
     "whitenoise>=6.9",
 ]

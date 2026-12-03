@@ -2,7 +2,7 @@ import pytest
 from django.test import Client
 
 from learning import api
-from learning.models import ChatMessage
+from learning.models import ChatMessage, ReviewCard
 from learning.tutor import Correction, TurnContext, TurnProposal, TutorUnavailableError
 
 pytestmark = pytest.mark.django_db
@@ -92,3 +92,16 @@ def test_chat_needs_the_language_enrolled(
 
     assert response.status_code == 404
     assert tutor == []
+
+
+def test_corrections_become_review_cards_without_duplicates(
+    client: Client, enrolled: str, tutor: list[TurnContext]
+) -> None:
+    send(client, enrolled, "Samedi je vais au cinéma.")
+    send(client, enrolled, "Dimanche je vais au parc.")  # o mesmo erro de novo
+
+    card = ReviewCard.objects.get()
+    assert (card.front, card.back, card.box) == ('Corrija: "je vais"', "je suis allé", 1)
+    assert card.note == "Passado pede passé composé."
+    due = client.get("/api/v1/me/languages/fr/reviews", headers=auth(enrolled)).json()
+    assert due["due_total"] == 0  # vence amanhã, não hoje

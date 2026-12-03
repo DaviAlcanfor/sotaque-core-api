@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from allauth.headless.contrib.ninja.security import x_session_token_auth
+from django.db import transaction
 from django.http import HttpRequest
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -24,7 +25,7 @@ from learning.schemas import (
     ReviewCardOut,
 )
 from learning.srs import BOX_INTERVALS, FIRST_BOX, schedule
-from learning.tutor import HistoryLine, TurnContext, TutorUnavailableError, ask_tutor
+from learning.tutor import Correction, HistoryLine, TurnContext, TutorUnavailableError, ask_tutor
 
 # Quantos cartões vencidos a tela recebe de uma vez; o resto vem na próxima chamada.
 DUE_BATCH = 20
@@ -149,11 +150,27 @@ def send_chat(request: HttpRequest, code: str, payload: ChatMessageIn) -> ChatTu
         raise HttpError(503, "O tutor não respondeu. Tente de novo.") from exc
 
     corrections = [c.model_dump() for c in proposal.corrections]
-    sent = ChatMessage.objects.create(
-        user=user, language_id=code, role="user", text=payload.text, corrections=corrections
-    )
-    reply = ChatMessage.objects.create(
-        user=user, language_id=code, role="assistant", text=proposal.reply
-    )
+    with transaction.atomic():
+        sent = ChatMessage.objects.create(
+            user=user, language_id=code, role="user", text=payload.text, corrections=corrections
+        )
+        reply = ChatMessage.objects.create(
+            user=user, language_id=code, role="assistant", text=proposal.reply
+        )
+        cards_from_corrections(user, code, proposal.corrections)
 
     return ChatTurn(sent=sent, reply=reply)
+
+
+def cards_from_corrections(user: User, code: str, corrections: list[Correction]) -> None:
+    """Cada erro corrigido vira cartão para amanhã, como no chat do WhatsApp
+    (`cards_from_mistakes` no agents). O mesmo erro de novo não duplica o cartão."""
+    due_at = timezone.now() + BOX_INTERVALS[FIRST_BOX]
+    for correction in corrections:
+        ReviewCard.objects.get_or_create(
+            user=user,
+            language_id=code,
+            front=f'Corrija: "{correction.original}"'[:200],
+            back=correction.corrected[:200],
+            defaults={"note": correction.explanation_pt[:200], "due_at": due_at},
+        )

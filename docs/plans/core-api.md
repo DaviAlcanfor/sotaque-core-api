@@ -113,7 +113,7 @@ O brief sugere começar com dois módulos no mesmo deploy. Aqui os dois já são
 
 ### Entrega 2: jornada vertical em francês
 
-> **Estado (2026-12-02):** revisão e conversa por texto prontas, por um caminho mais curto que o abaixo. Cartões: `ReviewCard` + `learning/srs.py`, guardados das expressões da lição. Conversa: `ChatMessage` e `GET|POST /me/languages/{code}/chat`, sem `StudySession`/`Attempt`; o core chama `POST /v1/tutor/turns` (`learning/tutor.py`). Falta: áudio e cartões a partir das correções.
+> **Estado (2026-12-02):** revisão e conversa por texto prontas, por um caminho mais curto que o abaixo. Cartões: `ReviewCard` + `learning/srs.py`, guardados das expressões da lição. Conversa: `ChatMessage` e `GET|POST /me/languages/{code}/chat`, sem `StudySession`/`Attempt`; o core chama `POST /v1/tutor/turns` (`learning/tutor.py`). Cada correção da conversa vira cartão (`cards_from_corrections`, sem duplicar o mesmo erro). Falta: áudio.
 
 - **Objetivo no app:** abrir "Na padaria", gravar uma frase, receber correção, salvar uma expressão e revisá-la no dia seguinte.
 - **Core:**

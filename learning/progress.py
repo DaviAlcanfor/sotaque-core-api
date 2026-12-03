@@ -32,6 +32,11 @@ class DayActivity:
     day: date
     activities: int
 
+    @property
+    def weekday(self) -> int:
+        """1 = segunda … 7 = domingo (ISO); o app mostra a inicial sem precisar de calendário."""
+        return self.day.isoweekday()
+
 
 @dataclass(frozen=True)
 class MistakeCount:

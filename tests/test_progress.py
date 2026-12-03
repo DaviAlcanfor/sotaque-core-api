@@ -89,4 +89,5 @@ def test_no_reviews_means_no_accuracy_yet(client: Client, session_token: str) ->
 
     assert body["accuracy"] is None
     assert body["streak_days"] == 0
-    assert len(body["week"]) == 7
+    weekdays = [d["weekday"] for d in body["week"]]
+    assert len(weekdays) == 7 and sorted(weekdays) == [1, 2, 3, 4, 5, 6, 7]

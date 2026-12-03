@@ -68,6 +68,7 @@ class ChatTurnOut(Schema):
 
 class DayActivityOut(Schema):
     day: date
+    weekday: int
     activities: int
 
 

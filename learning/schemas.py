@@ -86,6 +86,14 @@ class ProgressOut(Schema):
     mistakes: list[MistakeCountOut]
 
 
+class LiveSessionOut(Schema):
+    """Chave efêmera do OpenAI Realtime: o app abre o WebSocket em `url` com ela."""
+
+    client_secret: str
+    expires_at: int
+    url: str
+
+
 class QuizQuestionOut(Schema):
     card_id: int
     instruction: str

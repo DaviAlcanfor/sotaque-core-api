@@ -49,6 +49,19 @@ class TranscriptionOut(BaseModel):
     transcript: str
 
 
+class LiveContext(BaseModel):
+    language: str
+    level: str
+    learner_name: str = ""
+    safety_id: str  # pseudônimo do aluno, nunca e-mail
+
+
+class LiveSession(BaseModel):
+    client_secret: str
+    expires_at: int
+    url: str
+
+
 class TutorUnavailableError(Exception):
     """O agent-api não respondeu ou respondeu algo fora do contrato."""
 
@@ -84,3 +97,7 @@ def transcribe(language: str, filename: str, audio: bytes) -> str:
         language=language, filename=filename, audio_b64=base64.b64encode(audio).decode()
     )
     return _post("/v1/tutor/transcriptions", body, TranscriptionOut).transcript
+
+
+def open_live(context: LiveContext) -> LiveSession:
+    return _post("/v1/tutor/live-sessions", context, LiveSession)

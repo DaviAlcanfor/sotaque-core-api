@@ -12,6 +12,8 @@ from learning import tutor as tutor_client
 from learning.models import ChatMessage, ReviewCard
 from learning.tutor import (
     Correction,
+    LiveContext,
+    LiveSession,
     NoSpeechError,
     TurnContext,
     TurnProposal,
@@ -179,3 +181,46 @@ def test_agent_422_on_transcription_means_no_speech(monkeypatch: pytest.MonkeyPa
 
     with pytest.raises(NoSpeechError):
         tutor_client.transcribe("fr", "a.m4a", b"x")
+
+
+LIVE_URL = "/api/v1/me/languages/fr/live"
+
+
+def test_live_relays_the_ephemeral_session_with_a_pseudonym(
+    client: Client, enrolled: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seen: list[LiveContext] = []
+
+    def fake(context: LiveContext) -> LiveSession:
+        seen.append(context)
+        return LiveSession(client_secret="ek_1", expires_at=1767000000, url="wss://x/realtime")
+
+    monkeypatch.setattr(api, "open_live", fake)
+
+    response = client.post(LIVE_URL, headers=auth(enrolled))
+
+    assert response.status_code == 200, response.content
+    assert response.json() == {
+        "client_secret": "ek_1",
+        "expires_at": 1767000000,
+        "url": "wss://x/realtime",
+    }
+    assert seen[0].language == "fr" and seen[0].level == "A2"
+    assert "@" not in seen[0].safety_id and len(seen[0].safety_id) == 24
+
+
+def test_live_needs_enrollment(client: Client, session_token: str) -> None:
+    response = client.post(LIVE_URL, headers=auth(session_token))
+
+    assert response.status_code == 404
+
+
+def test_live_when_agents_is_down_is_503(
+    client: Client, enrolled: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def down(_context: LiveContext) -> LiveSession:
+        raise TutorUnavailableError
+
+    monkeypatch.setattr(api, "open_live", down)
+
+    assert client.post(LIVE_URL, headers=auth(enrolled)).status_code == 503

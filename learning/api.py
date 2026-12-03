@@ -11,7 +11,7 @@ from ninja import File, Router, UploadedFile
 from ninja.errors import HttpError
 
 from accounts.models import User
-from analytics.events import Properties, app_event, record_all
+from analytics.events import Properties, app_event, pseudonym, record_all
 from analytics.models import EventType
 from catalog.models import Expression, Language
 from learning.models import ChatMessage, Enrollment, ReviewCard
@@ -24,6 +24,7 @@ from learning.schemas import (
     DueReviewsOut,
     EnrollmentIn,
     EnrollmentOut,
+    LiveSessionOut,
     MeOut,
     ProgressOut,
     QuizQuestionOut,
@@ -34,10 +35,13 @@ from learning.srs import BOX_INTERVALS, FIRST_BOX, schedule
 from learning.tutor import (
     Correction,
     HistoryLine,
+    LiveContext,
+    LiveSession,
     NoSpeechError,
     TurnContext,
     TutorUnavailableError,
     ask_tutor,
+    open_live,
     transcribe,
 )
 
@@ -197,6 +201,24 @@ def send_chat_audio(request: HttpRequest, code: str, audio: File[UploadedFile]) 
         raise HttpError(503, "O tutor não respondeu. Tente de novo.") from exc
 
     return chat_turn(enrollment, text[:2000], kind="audio", audio_bytes=audio.size)
+
+
+@router.post("/languages/{code}/live", response=LiveSessionOut)
+def start_live(request: HttpRequest, code: str) -> LiveSession:
+    """Chamada ao vivo: o agent-api cria a sessão do Realtime com o tutor do idioma e o app
+    conecta direto na OpenAI com a chave efêmera."""
+    user = current_user(request)
+    enrollment = get_object_or_404(Enrollment, user=user, language_id=code)
+    context = LiveContext(
+        language=code,
+        level=enrollment.level,
+        learner_name=user.first_name,
+        safety_id=pseudonym("app", str(user.pk)),
+    )
+    try:
+        return open_live(context)
+    except TutorUnavailableError as exc:
+        raise HttpError(503, "O modo ao vivo não está disponível agora. Tente de novo.") from exc
 
 
 def chat_turn(

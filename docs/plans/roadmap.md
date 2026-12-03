@@ -84,7 +84,7 @@ Infisical ficou para depois: com um provedor só, as variáveis compartilhadas r
 |---|---|---|---|---|
 | core-api | `sotaque-core-api` | `railway.json` (pré-deploy: `migrate`) | `/health` | Railway |
 | agents | `sotaque-agents` | `railway.json` (pré-deploy: `alembic upgrade head`) | `/health` | FastAPI Cloud → Railway |
-| whatsapp | `sotaque-channels` (Go) | a fazer | `/health` | Python no FastAPI Cloud até o Go subir |
-| telegram | `sotaque-channels` | a fazer | `/health` | Python |
+| whatsapp | `sotaque-channels` (Go) | `Dockerfile` + `railway.whatsapp.json` | `/health` | Go pronto (paridade de testes); Python no ar até o deploy |
+| telegram | `sotaque-channels` (Go) | `Dockerfile` + `railway.telegram.json` | `/health` | Go pronto (paridade de testes); Python até o deploy |
 | Postgres do core-api | Railway | SQL do `sotaque-database` aplicado uma vez | — | Falta aplicar o SQL |
 | Postgres do agents | Neon | — | — | No ar |

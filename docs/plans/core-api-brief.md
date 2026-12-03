@@ -1,6 +1,6 @@
 # Brief: plano do backend central (core-api)
 
-Pedido original, guardado como referência para o plano em [core-api.md](core-api.md). Foi escrito antes da decisão de usar Django; o plano responde a cada seção.
+Pedido original, guardado como referência para o plano em [core-api.md](core-api.md). Foi escrito antes da decisão de usar Django; o plano responde a cada seção. A menção ao Expo também é anterior: o app acabou em Kotlin Multiplatform (`sotaque-app`).
 
 ---
 

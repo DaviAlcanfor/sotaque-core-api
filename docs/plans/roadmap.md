@@ -24,8 +24,6 @@ Um só lugar para logs, traces e métricas de todos os serviços.
 |---|---|---|
 | Dedup do WhatsApp em memória: um restart pode reprocessar mensagens | `sotaque-agents/ARCHITECTURE.md`, linhas 47 e 55 | Guardar o `wamid` no banco ou num cache com TTL |
 | Áudio lido inteiro antes de checar o limite de 10 MB | `sotaque-agents/.../routes/conversations.py:26` e `audio/stt.py:39` | Checar o tamanho na leitura, em blocos, e recusar cedo |
-| Docs ainda citam Expo; o app é Kotlin Multiplatform | `docs/plans/core-api.md` (linhas 33 e 56), `docs/app-mobile.md`, `docs/plans/core-api-brief.md` | Atualizar ou marcar como histórico com link para o estado atual |
-| core-api sem `AGENTS.md` | raiz do repositório | Criar um curto, como nos outros serviços |
 
 ### Gateways em Go
 

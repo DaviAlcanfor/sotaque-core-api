@@ -30,7 +30,7 @@ Idiomas: o código tem 6 (EN, FR, ES, IT, ZH, AR em `domain/languages.py`). O br
 Por que não manter o FastAPI como núcleo (caminho 2): o núcleo atual é um repositório de perfil de chat (`db/repository.py`, 396 linhas) sem conta, sem conteúdo e sem admin. Há pouco a preservar, e o que o app precisa agora é exatamente o que o Django dá pronto:
 
 - **Admin** para cadastrar lições, expressões e traduções e revisar cartões sem escrever telas.
-- **Conta e sessão** com o allauth headless: cadastro, login, troca de senha, confirmação de e-mail e, depois, Google e Apple, com um cliente "app" que devolve token de sessão para o Expo. Com Firebase, a API só validaria o token; o resto (perfil, vínculo com o WhatsApp, admin) teria de ser escrito.
+- **Conta e sessão** com o allauth headless: cadastro, login, troca de senha, confirmação de e-mail e, depois, Google e Apple, com um cliente "app" que devolve token de sessão para o app (Kotlin Multiplatform, `sotaque-app`). Com Firebase, a API só validaria o token; o resto (perfil, vínculo com o WhatsApp, admin) teria de ser escrito.
 - **Migrações e ORM** maduros, com constraints no banco.
 
 O que se reaproveita do agent-api: o grafo do tutor, os YAMLs dos agentes, STT/TTS, a correção e o currículo do alfabeto (tudo continua lá). O que migra para o core: as tabelas de aluno, cartões e o cálculo da próxima revisão (`domain/srs.py`), com o mesmo comportamento.
@@ -53,7 +53,7 @@ O agent-api vira uma função tipada: recebe um `TurnContext` e devolve um `Turn
 ### Um turno inteiro (app)
 
 ```
-App (Expo)                    core-api (Django)                          agent-api (FastAPI)
+App (KMP)                     core-api (Django)                          agent-api (FastAPI)
    │ POST /api/v1/sessions/{id}/attempts
    │ X-Session-Token, áudio ou texto
    ├──────────────────────────▶│ 1. autentica a sessão (allauth)

@@ -1,6 +1,6 @@
 # App mobile (versão futura)
 
-Status: planejado, sem código. O app seria um terceiro canal, ao lado do WhatsApp e do Telegram. A lógica pedagógica continua só no `agent-api` (ver AGENTS.md).
+> **Histórico.** Plano anterior ao app. A tecnologia foi decidida: Kotlin Multiplatform com Compose, no repositório `sotaque-app`, falando com este core-api (login, catálogo, lições, revisão). A autenticação descrita abaixo virou a sessão do allauth headless ([ADR 0009](decisions/0009-core-api-django.md)).
 
 ## Por que um app
 

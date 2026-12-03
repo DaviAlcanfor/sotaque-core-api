@@ -1,9 +1,9 @@
-"""O que o aluno estuda. Próximas entregas trazem sessões, tentativas e cartões para cá."""
+"""O que o aluno estuda: matrículas por idioma e os cartões de revisão."""
 
 from django.conf import settings
 from django.db import models
 
-from catalog.models import CefrLevel, Language
+from catalog.models import CefrLevel, Expression, Language
 
 
 class Enrollment(models.Model):
@@ -27,3 +27,38 @@ class Enrollment(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user} · {self.language_id} {self.level}"
+
+
+class ReviewCard(models.Model):
+    """Cartão de revisão do aluno.
+
+    Nasce de uma expressão da lição; a próxima data sai das caixas de Leitner (`learning/srs.py`).
+    """
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="review_cards"
+    )
+    language = models.ForeignKey(Language, on_delete=models.PROTECT, related_name="review_cards")
+    expression = models.ForeignKey(
+        Expression, on_delete=models.SET_NULL, null=True, blank=True, related_name="review_cards"
+    )
+    front = models.CharField("frente", max_length=200)
+    back = models.CharField("verso", max_length=200)
+    note = models.CharField("nota", max_length=200, blank=True)
+    box = models.PositiveSmallIntegerField("caixa", default=1)
+    lapses = models.PositiveSmallIntegerField("erros", default=0)
+    due_at = models.DateTimeField("próxima revisão", db_index=True)
+    created_at = models.DateTimeField("criado em", auto_now_add=True)
+
+    class Meta:
+        ordering = ("due_at", "id")
+        verbose_name = "cartão de revisão"
+        verbose_name_plural = "cartões de revisão"
+        constraints = [
+            models.UniqueConstraint(
+                fields=("user", "expression"), name="unique_card_per_expression"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.user} · {self.front}"

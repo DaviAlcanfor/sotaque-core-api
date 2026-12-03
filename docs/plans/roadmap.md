@@ -27,6 +27,14 @@ Um só lugar para logs, traces e métricas de todos os serviços.
 | Docs ainda citam Expo; o app é Kotlin Multiplatform | `docs/plans/core-api.md` (linhas 33 e 56), `docs/app-mobile.md`, `docs/plans/core-api-brief.md` | Atualizar ou marcar como histórico com link para o estado atual |
 | core-api sem `AGENTS.md` | raiz do repositório | Criar um curto, como nos outros serviços |
 
+### Gateways em Go
+
+Reescrever o `sotaque-channels` em Go. Não é por desempenho (o tempo de cada mensagem é a espera pelo modelo): é por ser o serviço mais simples, com contrato claro e baixo risco, bom para ter uma segunda linguagem no projeto. Binário pequeno, sobe rápido, barato de hospedar.
+
+1. Gerar o OpenAPI do agents e tratá-lo como contrato, com teste que falha se ele mudar (hoje os gateways compartilham os modelos Pydantic).
+2. Resolver a dedup e a fila no desenho antes de escrever código; trocar de linguagem não resolve a dedup em memória.
+3. Começar pelo gateway do Telegram, comparar com o atual e só depois o do WhatsApp.
+
 ## Produto
 
 Piloto pessoal sugerido: **francês, com objetivo DELF B2** e C1 como horizonte.

@@ -88,3 +88,28 @@ class ChatMessage(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user} · {self.role}: {self.text[:40]}"
+
+
+class StudyDay(models.Model):
+    """O que o aluno fez num dia (horário de Brasília) num idioma. Base da tela de progresso:
+    sequência de dias, atividade da semana e acerto nas revisões."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="study_days"
+    )
+    language = models.ForeignKey(Language, on_delete=models.PROTECT, related_name="study_days")
+    day = models.DateField("dia")
+    messages = models.PositiveIntegerField("falas na conversa", default=0)
+    reviews = models.PositiveIntegerField("cartões revisados", default=0)
+    correct = models.PositiveIntegerField("revisões certas", default=0)
+
+    class Meta:
+        ordering = ("-day",)
+        verbose_name = "dia de estudo"
+        verbose_name_plural = "dias de estudo"
+        constraints = [
+            models.UniqueConstraint(fields=("user", "language", "day"), name="unique_study_day")
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.user} · {self.language_id} {self.day}"

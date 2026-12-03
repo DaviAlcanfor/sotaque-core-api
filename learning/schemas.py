@@ -1,3 +1,5 @@
+from datetime import date
+
 from ninja import Field, ModelSchema, Schema
 
 from catalog.models import CefrLevel
@@ -62,3 +64,22 @@ class ChatTurnOut(Schema):
 
     sent: ChatMessageOut
     reply: ChatMessageOut
+
+
+class DayActivityOut(Schema):
+    day: date
+    activities: int
+
+
+class MistakeCountOut(Schema):
+    category: str
+    count: int
+
+
+class ProgressOut(Schema):
+    streak_days: int
+    cards_total: int
+    cards_mastered: int
+    accuracy: float | None
+    week: list[DayActivityOut]
+    mistakes: list[MistakeCountOut]

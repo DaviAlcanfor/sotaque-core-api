@@ -15,6 +15,7 @@ from analytics.events import Properties, app_event, record_all
 from analytics.models import EventType
 from catalog.models import Expression, Language
 from learning.models import ChatMessage, Enrollment, ReviewCard
+from learning.progress import Progress, progress, record_study
 from learning.schemas import (
     ChatMessageIn,
     ChatMessageOut,
@@ -23,6 +24,7 @@ from learning.schemas import (
     EnrollmentIn,
     EnrollmentOut,
     MeOut,
+    ProgressOut,
     ReviewAnswerIn,
     ReviewCardOut,
 )
@@ -130,10 +132,21 @@ def answer_review(request: HttpRequest, card_id: int, payload: ReviewAnswerIn) -
         card.box, card.lapses, payload.result, timezone.now()
     )
     card.save(update_fields=["box", "lapses", "due_at"])
-    correct: Properties = {"correct": payload.result != "again"}
+    remembered = payload.result != "again"
+    record_study(card.user, card.language_id, reviews=1, correct=int(remembered))
+    correct: Properties = {"correct": remembered}
     record_all([app_event(card.user_id, EventType.CARD_REVIEWED, card.language_id, None, correct)])
 
     return card
+
+
+@router.get("/languages/{code}/progress", response=ProgressOut)
+def get_progress(request: HttpRequest, code: str) -> Progress:
+    """Sequência, cartões, acerto, atividade da semana e onde mais erra, nesse idioma."""
+    user = current_user(request)
+    get_object_or_404(Enrollment, user=user, language_id=code)
+
+    return progress(user, code)
 
 
 @dataclass(frozen=True)
@@ -203,6 +216,7 @@ def chat_turn(
             user=user, language_id=code, role="assistant", text=proposal.reply
         )
         cards_from_corrections(user, code, proposal.corrections)
+        record_study(user, code, messages=1)
         size: Properties = {"kind": kind, "chars": len(text)}
         if audio_bytes is not None:
             size["bytes"] = audio_bytes

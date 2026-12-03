@@ -84,3 +84,12 @@ class ProgressOut(Schema):
     accuracy: float | None
     week: list[DayActivityOut]
     mistakes: list[MistakeCountOut]
+
+
+class QuizQuestionOut(Schema):
+    card_id: int
+    instruction: str
+    prompt: str
+    options: list[str]
+    answer: int
+    note: str

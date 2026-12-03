@@ -16,6 +16,7 @@ from analytics.models import EventType
 from catalog.models import Expression, Language
 from learning.models import ChatMessage, Enrollment, ReviewCard
 from learning.progress import Progress, progress, record_study
+from learning.quiz import QuizQuestion, build_quiz
 from learning.schemas import (
     ChatMessageIn,
     ChatMessageOut,
@@ -25,6 +26,7 @@ from learning.schemas import (
     EnrollmentOut,
     MeOut,
     ProgressOut,
+    QuizQuestionOut,
     ReviewAnswerIn,
     ReviewCardOut,
 )
@@ -147,6 +149,15 @@ def get_progress(request: HttpRequest, code: str) -> Progress:
     get_object_or_404(Enrollment, user=user, language_id=code)
 
     return progress(user, code)
+
+
+@router.get("/languages/{code}/quiz", response=list[QuizQuestionOut])
+def get_quiz(request: HttpRequest, code: str) -> list[QuizQuestion]:
+    """Até 5 perguntas dos cartões do aluno; a resposta vai para POST /me/reviews/{card_id}."""
+    user = current_user(request)
+    get_object_or_404(Enrollment, user=user, language_id=code)
+
+    return build_quiz(user, code)
 
 
 @dataclass(frozen=True)

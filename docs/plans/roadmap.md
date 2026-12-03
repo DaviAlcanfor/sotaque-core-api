@@ -9,6 +9,8 @@ Ideias em aberto para o produto e a operação. Nada aqui está decidido; cada i
 
 ### Log universal com Logfire
 
+> **Feito (2026-12-02)** nos quatro serviços; só envia com `LOGFIRE_TOKEN`. Falta: criar o projeto no Logfire, pôr o token nos deploys e propagar o trace entre serviços (hoje cada serviço tem o seu). Cuidados que valem para qualquer instrumentação nova: o Logfire **não** faz scrubbing de `http.target`/`http.url` nem da mensagem do span, então ids na URL são mascarados num hook no início do span; no httpx, o hook síncrono não roda no `AsyncClient`.
+
 Um só lugar para logs, traces e métricas de todos os serviços.
 
 - **agents:** `logfire.instrument_pydantic_ai()`, `instrument_fastapi()` e `instrument_httpx()`. O Pydantic AI é da mesma empresa do Logfire e já sai com cada chamada ao modelo, tokens e custo.

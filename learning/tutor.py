@@ -3,13 +3,14 @@
 Contrato espelhado de `sotaque-agents/src/agent_api/schemas/tutor.py`. Mudou lá, muda aqui.
 """
 
+import base64
 import urllib.error
 import urllib.request
 
 from django.conf import settings
 from pydantic import BaseModel, Field, ValidationError
 
-TIMEOUT_S = 60  # correção + resposta: duas chamadas ao modelo
+TIMEOUT_S = 60  # por chamada ao agent-api (o turno faz duas chamadas ao modelo lá dentro)
 
 
 class HistoryLine(BaseModel):
@@ -38,19 +39,48 @@ class TurnProposal(BaseModel):
     natural_version: str | None = None
 
 
+class TranscriptionIn(BaseModel):
+    language: str
+    filename: str
+    audio_b64: str
+
+
+class TranscriptionOut(BaseModel):
+    transcript: str
+
+
 class TutorUnavailableError(Exception):
     """O agent-api não respondeu ou respondeu algo fora do contrato."""
 
 
-def ask_tutor(context: TurnContext) -> TurnProposal:
+class NoSpeechError(Exception):
+    """O áudio chegou, mas não tinha fala que desse para transcrever."""
+
+
+def _post[T: BaseModel](path: str, body: BaseModel, out: type[T]) -> T:
     request = urllib.request.Request(
-        f"{settings.AGENT_API_URL}/v1/tutor/turns",
-        data=context.model_dump_json().encode(),
+        f"{settings.AGENT_API_URL}{path}",
+        data=body.model_dump_json().encode(),
         headers={"Content-Type": "application/json", "X-Internal-Key": settings.AGENT_API_KEY},
         method="POST",
     )
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT_S) as response:  # noqa: S310  URL vem do Settings
-            return TurnProposal.model_validate_json(response.read())
+            return out.model_validate_json(response.read())
+    except urllib.error.HTTPError as exc:
+        if exc.code == 422 and path.endswith("/transcriptions"):
+            raise NoSpeechError from exc
+        raise TutorUnavailableError from exc
     except (urllib.error.URLError, TimeoutError, ValidationError) as exc:
         raise TutorUnavailableError from exc
+
+
+def ask_tutor(context: TurnContext) -> TurnProposal:
+    return _post("/v1/tutor/turns", context, TurnProposal)
+
+
+def transcribe(language: str, filename: str, audio: bytes) -> str:
+    body = TranscriptionIn(
+        language=language, filename=filename, audio_b64=base64.b64encode(audio).decode()
+    )
+    return _post("/v1/tutor/transcriptions", body, TranscriptionOut).transcript

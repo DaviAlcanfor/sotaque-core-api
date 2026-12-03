@@ -1,9 +1,25 @@
+import urllib.error
+import urllib.request
+from email.message import Message
+from typing import TYPE_CHECKING
+
 import pytest
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client
 
 from learning import api
+from learning import tutor as tutor_client
 from learning.models import ChatMessage, ReviewCard
-from learning.tutor import Correction, TurnContext, TurnProposal, TutorUnavailableError
+from learning.tutor import (
+    Correction,
+    NoSpeechError,
+    TurnContext,
+    TurnProposal,
+    TutorUnavailableError,
+)
+
+if TYPE_CHECKING:  # tipo da resposta do Client de teste, só existe nos stubs
+    from django.test.client import _MonkeyPatchedWSGIResponse as TestHttpResponse
 
 pytestmark = pytest.mark.django_db
 
@@ -105,3 +121,61 @@ def test_corrections_become_review_cards_without_duplicates(
     assert card.note == "Passado pede passé composé."
     due = client.get("/api/v1/me/languages/fr/reviews", headers=auth(enrolled)).json()
     assert due["due_total"] == 0  # vence amanhã, não hoje
+
+
+AUDIO_URL = "/api/v1/me/languages/fr/chat/audio"
+
+
+def send_audio(client: Client, token: str, data: bytes = b"m4a") -> "TestHttpResponse":
+    audio = SimpleUploadedFile("fala.m4a", data, content_type="audio/mp4")
+    return client.post(AUDIO_URL, {"audio": audio}, headers=auth(token))
+
+
+def test_audio_is_transcribed_and_runs_the_same_turn(
+    client: Client, enrolled: str, tutor: list[TurnContext], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    got: list[tuple[str, str, bytes]] = []
+
+    def fake(language: str, filename: str, audio: bytes) -> str:
+        got.append((language, filename, audio))
+        return "Samedi je vais au cinéma."
+
+    monkeypatch.setattr(api, "transcribe", fake)
+
+    body = send_audio(client, enrolled).json()
+
+    assert got == [("fr", "fala.m4a", b"m4a")]
+    assert tutor[0].text == "Samedi je vais au cinéma."
+    assert body["sent"]["text"] == "Samedi je vais au cinéma."
+    assert body["sent"]["corrections"][0]["corrected"] == "je suis allé"
+
+
+def test_silent_audio_is_422_and_saves_nothing(
+    client: Client, enrolled: str, tutor: list[TurnContext], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def silent(*_args: object) -> str:
+        raise NoSpeechError
+
+    monkeypatch.setattr(api, "transcribe", silent)
+
+    assert send_audio(client, enrolled).status_code == 422
+    assert tutor == []
+    assert not ChatMessage.objects.exists()
+
+
+def test_oversized_audio_is_413(
+    client: Client, enrolled: str, tutor: list[TurnContext], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(api, "MAX_AUDIO_BYTES", 2)
+
+    assert send_audio(client, enrolled, b"grande").status_code == 413
+
+
+def test_agent_422_on_transcription_means_no_speech(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse(*_args: object, **_kwargs: object) -> None:
+        raise urllib.error.HTTPError("http://agents", 422, "no speech", Message(), None)
+
+    monkeypatch.setattr(urllib.request, "urlopen", refuse)
+
+    with pytest.raises(NoSpeechError):
+        tutor_client.transcribe("fr", "a.m4a", b"x")

@@ -7,7 +7,7 @@ from django.db import transaction
 from django.http import HttpRequest
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from ninja import Router
+from ninja import File, Router, UploadedFile
 from ninja.errors import HttpError
 
 from accounts.models import User
@@ -25,13 +25,22 @@ from learning.schemas import (
     ReviewCardOut,
 )
 from learning.srs import BOX_INTERVALS, FIRST_BOX, schedule
-from learning.tutor import Correction, HistoryLine, TurnContext, TutorUnavailableError, ask_tutor
+from learning.tutor import (
+    Correction,
+    HistoryLine,
+    NoSpeechError,
+    TurnContext,
+    TutorUnavailableError,
+    ask_tutor,
+    transcribe,
+)
 
 # Quantos cartões vencidos a tela recebe de uma vez; o resto vem na próxima chamada.
 DUE_BATCH = 20
 # Falas que a tela recebe ao abrir e que vão ao tutor como contexto (controle de custo).
 CHAT_PAGE = 50
 HISTORY_LIMIT = 20
+MAX_AUDIO_BYTES = 10 * 1024 * 1024  # o mesmo limite do agent-api
 
 
 @dataclass(frozen=True)
@@ -133,26 +142,48 @@ def send_chat(request: HttpRequest, code: str, payload: ChatMessageIn) -> ChatTu
     """Um turno: manda a fala e o histórico ao agent-api e grava as duas falas."""
     user = current_user(request)
     enrollment = get_object_or_404(Enrollment, user=user, language_id=code)
-    recent = ChatMessage.objects.filter(user=user, language_id=code).order_by("-created_at", "-id")
-    history = [HistoryLine(role=m.role, text=m.text) for m in reversed(recent[:HISTORY_LIMIT])]
+
+    return chat_turn(enrollment, payload.text)
+
+
+@router.post("/languages/{code}/chat/audio", response=ChatTurnOut)
+def send_chat_audio(request: HttpRequest, code: str, audio: File[UploadedFile]) -> ChatTurn:
+    """O mesmo turno, falado: o agent-api transcreve e a transcrição vira a fala do aluno."""
+    enrollment = get_object_or_404(Enrollment, user=current_user(request), language_id=code)
+    if audio.size is None or audio.size > MAX_AUDIO_BYTES:
+        raise HttpError(413, "Áudio grande demais (máximo de 10 MB).")
 
     try:
-        proposal = ask_tutor(
-            TurnContext(
-                language=code,
-                level=enrollment.level,
-                learner_name=user.first_name,
-                history=history,
-                text=payload.text,
-            )
-        )
+        text = transcribe(code, audio.name or "audio.m4a", audio.read())
+    except NoSpeechError as exc:
+        raise HttpError(422, "Não deu para entender o áudio. Tente de novo.") from exc
+    except TutorUnavailableError as exc:
+        raise HttpError(503, "O tutor não respondeu. Tente de novo.") from exc
+
+    return chat_turn(enrollment, text[:2000])
+
+
+def chat_turn(enrollment: Enrollment, text: str) -> ChatTurn:
+    user, code = enrollment.user, enrollment.language_id
+    recent = ChatMessage.objects.filter(user=user, language_id=code).order_by("-created_at", "-id")
+    history = [HistoryLine(role=m.role, text=m.text) for m in reversed(recent[:HISTORY_LIMIT])]
+    context = TurnContext(
+        language=code,
+        level=enrollment.level,
+        learner_name=user.first_name,
+        history=history,
+        text=text,
+    )
+
+    try:
+        proposal = ask_tutor(context)
     except TutorUnavailableError as exc:
         raise HttpError(503, "O tutor não respondeu. Tente de novo.") from exc
 
     corrections = [c.model_dump() for c in proposal.corrections]
     with transaction.atomic():
         sent = ChatMessage.objects.create(
-            user=user, language_id=code, role="user", text=payload.text, corrections=corrections
+            user=user, language_id=code, role="user", text=text, corrections=corrections
         )
         reply = ChatMessage.objects.create(
             user=user, language_id=code, role="assistant", text=proposal.reply

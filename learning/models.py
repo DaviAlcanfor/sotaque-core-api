@@ -62,3 +62,29 @@ class ReviewCard(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user} · {self.front}"
+
+
+class ChatMessage(models.Model):
+    """Uma fala da conversa com o tutor no app. As correções ficam na fala do aluno."""
+
+    class Role(models.TextChoices):
+        USER = "user", "aluno"
+        ASSISTANT = "assistant", "tutor"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="chat_messages"
+    )
+    language = models.ForeignKey(Language, on_delete=models.PROTECT, related_name="chat_messages")
+    role = models.CharField("quem fala", max_length=9, choices=Role.choices)
+    text = models.TextField("texto")
+    # Lista de {original, corrected, category, explanation_pt}, como o agent-api devolve.
+    corrections = models.JSONField("correções", default=list, blank=True)
+    created_at = models.DateTimeField("enviada em", auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ("created_at", "id")
+        verbose_name = "fala da conversa"
+        verbose_name_plural = "falas da conversa"
+
+    def __str__(self) -> str:
+        return f"{self.user} · {self.role}: {self.text[:40]}"

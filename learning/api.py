@@ -11,8 +11,11 @@ from ninja.errors import HttpError
 
 from accounts.models import User
 from catalog.models import Expression, Language
-from learning.models import Enrollment, ReviewCard
+from learning.models import ChatMessage, Enrollment, ReviewCard
 from learning.schemas import (
+    ChatMessageIn,
+    ChatMessageOut,
+    ChatTurnOut,
     DueReviewsOut,
     EnrollmentIn,
     EnrollmentOut,
@@ -21,9 +24,13 @@ from learning.schemas import (
     ReviewCardOut,
 )
 from learning.srs import BOX_INTERVALS, FIRST_BOX, schedule
+from learning.tutor import HistoryLine, TurnContext, TutorUnavailableError, ask_tutor
 
 # Quantos cartões vencidos a tela recebe de uma vez; o resto vem na próxima chamada.
 DUE_BATCH = 20
+# Falas que a tela recebe ao abrir e que vão ao tutor como contexto (controle de custo).
+CHAT_PAGE = 50
+HISTORY_LIMIT = 20
 
 
 @dataclass(frozen=True)
@@ -105,3 +112,48 @@ def answer_review(request: HttpRequest, card_id: int, payload: ReviewAnswerIn) -
     card.save(update_fields=["box", "lapses", "due_at"])
 
     return card
+
+
+@dataclass(frozen=True)
+class ChatTurn:
+    sent: ChatMessage
+    reply: ChatMessage
+
+
+@router.get("/languages/{code}/chat", response=list[ChatMessageOut])
+def chat_history(request: HttpRequest, code: str) -> list[ChatMessage]:
+    """As últimas falas da conversa nesse idioma, da mais antiga para a mais nova."""
+    recent = ChatMessage.objects.filter(user=current_user(request), language_id=code)
+    return list(reversed(recent.order_by("-created_at", "-id")[:CHAT_PAGE]))
+
+
+@router.post("/languages/{code}/chat", response=ChatTurnOut)
+def send_chat(request: HttpRequest, code: str, payload: ChatMessageIn) -> ChatTurn:
+    """Um turno: manda a fala e o histórico ao agent-api e grava as duas falas."""
+    user = current_user(request)
+    enrollment = get_object_or_404(Enrollment, user=user, language_id=code)
+    recent = ChatMessage.objects.filter(user=user, language_id=code).order_by("-created_at", "-id")
+    history = [HistoryLine(role=m.role, text=m.text) for m in reversed(recent[:HISTORY_LIMIT])]
+
+    try:
+        proposal = ask_tutor(
+            TurnContext(
+                language=code,
+                level=enrollment.level,
+                learner_name=user.first_name,
+                history=history,
+                text=payload.text,
+            )
+        )
+    except TutorUnavailableError as exc:
+        raise HttpError(503, "O tutor não respondeu. Tente de novo.") from exc
+
+    corrections = [c.model_dump() for c in proposal.corrections]
+    sent = ChatMessage.objects.create(
+        user=user, language_id=code, role="user", text=payload.text, corrections=corrections
+    )
+    reply = ChatMessage.objects.create(
+        user=user, language_id=code, role="assistant", text=proposal.reply
+    )
+
+    return ChatTurn(sent=sent, reply=reply)

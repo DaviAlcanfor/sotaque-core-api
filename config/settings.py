@@ -125,6 +125,10 @@ HEADLESS_ONLY = True
 HEADLESS_CLIENTS = ("app",)
 
 APP_URL = os.environ.get("APP_URL", "sotaque://")
+
+# Tutoria (sotaque-agents): o core chama POST /v1/tutor/turns com a chave interna.
+AGENT_API_URL = os.environ.get("AGENT_API_URL", "http://localhost:8001").rstrip("/")
+AGENT_API_KEY = os.environ.get("AGENT_API_KEY", "")
 HEADLESS_FRONTEND_URLS = {
     "account_confirm_email": f"{APP_URL}verify-email/{{key}}",
     "account_reset_password_from_key": f"{APP_URL}reset-password/{{key}}",

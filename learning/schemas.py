@@ -1,7 +1,7 @@
-from ninja import ModelSchema, Schema
+from ninja import Field, ModelSchema, Schema
 
 from catalog.models import CefrLevel
-from learning.models import Enrollment, ReviewCard
+from learning.models import ChatMessage, Enrollment, ReviewCard
 from learning.srs import ReviewResult
 
 
@@ -36,3 +36,29 @@ class DueReviewsOut(Schema):
 
 class ReviewAnswerIn(Schema):
     result: ReviewResult
+
+
+class CorrectionOut(Schema):
+    original: str
+    corrected: str
+    category: str
+    explanation_pt: str
+
+
+class ChatMessageOut(ModelSchema):
+    corrections: list[CorrectionOut]
+
+    class Meta:
+        model = ChatMessage
+        fields = ("id", "role", "text", "created_at")
+
+
+class ChatMessageIn(Schema):
+    text: str = Field(min_length=1, max_length=2000)
+
+
+class ChatTurnOut(Schema):
+    """A fala do aluno (com as correções) e a resposta do tutor."""
+
+    sent: ChatMessageOut
+    reply: ChatMessageOut

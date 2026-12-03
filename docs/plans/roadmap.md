@@ -20,10 +20,11 @@ Um só lugar para logs, traces e métricas de todos os serviços.
 
 ### Riscos conferidos no código (2026-12-02)
 
+Resolvido: áudio lido inteiro antes do limite de 10 MB (sotaque-agents `5d78af5`: a rota lê no máximo o limite + 1 byte).
+
 | Risco | Onde | O que fazer |
 |---|---|---|
-| Dedup do WhatsApp em memória: um restart pode reprocessar mensagens | `sotaque-agents/ARCHITECTURE.md`, linhas 47 e 55 | Guardar o `wamid` no banco ou num cache com TTL |
-| Áudio lido inteiro antes de checar o limite de 10 MB | `sotaque-agents/.../routes/conversations.py:26` e `audio/stt.py:39` | Checar o tamanho na leitura, em blocos, e recusar cedo |
+| Dedup do WhatsApp em memória. O gateway responde 200 antes de processar, então reenvio de mensagem já confirmada é raro; o risco real é ter mais de uma instância, cada uma com sua memória | `sotaque-channels/whatsapp-gateway/src/whatsapp_gateway/dedup.py` | Decidir junto com a reescrita em Go: id da mensagem como chave de idempotência gravada no Postgres do agents (sem infra nova) ou Redis com TTL. Até lá, uma instância só |
 
 ### Gateways em Go
 

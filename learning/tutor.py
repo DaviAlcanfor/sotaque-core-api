@@ -4,6 +4,7 @@ Contrato espelhado de `sotaque-agents/src/agent_api/schemas/tutor.py`. Mudou lá
 """
 
 import base64
+import http.client
 import urllib.error
 import urllib.request
 
@@ -84,7 +85,9 @@ def _post[T: BaseModel](path: str, body: BaseModel, out: type[T]) -> T:
         if exc.code == 422 and path.endswith("/transcriptions"):
             raise NoSpeechError from exc
         raise TutorUnavailableError from exc
-    except (urllib.error.URLError, TimeoutError, ValidationError) as exc:
+    # OSError cobre URLError e timeout; HTTPException, a conexão fechada sem resposta
+    # (RemoteDisconnected).
+    except (http.client.HTTPException, OSError, ValidationError) as exc:
         raise TutorUnavailableError from exc
 
 

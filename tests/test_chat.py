@@ -224,3 +224,17 @@ def test_live_when_agents_is_down_is_503(
     monkeypatch.setattr(api, "open_live", down)
 
     assert client.post(LIVE_URL, headers=auth(enrolled)).status_code == 503
+
+
+def test_agents_dropping_the_connection_is_unavailable_not_500(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import http.client
+
+    def dropped(*_args: object, **_kwargs: object) -> object:
+        raise http.client.RemoteDisconnected("Remote end closed connection without response")
+
+    monkeypatch.setattr(urllib.request, "urlopen", dropped)
+
+    with pytest.raises(TutorUnavailableError):
+        tutor_client.ask_tutor(TurnContext(language="fr", level="A2", text="salut"))

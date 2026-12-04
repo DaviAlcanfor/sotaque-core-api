@@ -40,6 +40,17 @@ class TurnProposal(BaseModel):
     natural_version: str | None = None
 
 
+class CallCorrectionIn(BaseModel):
+    language: str
+    level: str
+    learner_name: str = ""
+    lines: list[str]  # só as falas do aluno
+
+
+class CallCorrectionOut(BaseModel):
+    corrections: list[Correction] = Field(default_factory=list)
+
+
 class TranscriptionIn(BaseModel):
     language: str
     filename: str
@@ -104,3 +115,7 @@ def transcribe(language: str, filename: str, audio: bytes) -> str:
 
 def open_live(context: LiveContext) -> LiveSession:
     return _post("/v1/tutor/live-sessions", context, LiveSession)
+
+
+def correct_call(context: CallCorrectionIn) -> list[Correction]:
+    return _post("/v1/tutor/call-corrections", context, CallCorrectionOut).corrections

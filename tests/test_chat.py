@@ -244,7 +244,10 @@ def test_agents_dropping_the_connection_is_unavailable_not_500(
 TRANSCRIPT_URL = "/api/v1/me/languages/fr/live/transcript"
 
 
-def test_live_transcript_joins_the_chat_and_the_progress(client: Client, enrolled: str) -> None:
+def test_live_transcript_joins_the_chat_and_the_progress(
+    client: Client, enrolled: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(api, "correct_call", lambda _context: [])
     lines = [
         {"role": "assistant", "text": "Salut ! Ça va ?"},
         {"role": "user", "text": "Ça va bien"},
@@ -277,3 +280,52 @@ def test_live_transcript_rejects_an_empty_call(client: Client, enrolled: str) ->
 
     assert response.status_code == 422
     assert not ChatMessage.objects.exists()
+
+
+def test_a_live_call_mistake_lands_on_its_line_and_becomes_a_card(
+    client: Client, enrolled: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seen: list[list[str]] = []
+
+    def tutor(context: tutor_client.CallCorrectionIn) -> list[Correction]:
+        seen.append(context.lines)
+        return [PASSE]
+
+    monkeypatch.setattr(api, "correct_call", tutor)
+    lines = [
+        {"role": "user", "text": "Samedi je vais au cinéma"},
+        {"role": "assistant", "text": "Ah oui ?"},
+        {"role": "user", "text": "Oui"},
+    ]
+
+    client.post(
+        TRANSCRIPT_URL,
+        {"lines": lines, "seconds": 40},
+        content_type="application/json",
+        headers=auth(enrolled),
+    )
+
+    assert seen == [["Samedi je vais au cinéma", "Oui"]]  # só o que o aluno falou
+    history = client.get(URL, headers=auth(enrolled)).json()
+    assert [len(m["corrections"]) for m in history] == [1, 0, 0]
+    assert ReviewCard.objects.get().back == "je suis allé"
+    assert Event.objects.filter(event_type="correction_shown").count() == 1
+
+
+def test_a_live_call_is_saved_even_when_the_tutor_is_down(
+    client: Client, enrolled: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def down(_context: tutor_client.CallCorrectionIn) -> list[Correction]:
+        raise TutorUnavailableError
+
+    monkeypatch.setattr(api, "correct_call", down)
+
+    response = client.post(
+        TRANSCRIPT_URL,
+        {"lines": [{"role": "user", "text": "Bonjour"}], "seconds": 5},
+        content_type="application/json",
+        headers=auth(enrolled),
+    )
+
+    assert response.status_code == 204
+    assert ChatMessage.objects.count() == 1

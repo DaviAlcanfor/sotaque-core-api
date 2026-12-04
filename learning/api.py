@@ -1,5 +1,6 @@
 """Rotas do aluno logado. A sessão vem do allauth (header `X-Session-Token`)."""
 
+import logging
 from dataclasses import dataclass
 
 from allauth.headless.contrib.ninja.security import x_session_token_auth
@@ -34,6 +35,7 @@ from learning.schemas import (
 )
 from learning.srs import BOX_INTERVALS, FIRST_BOX, schedule
 from learning.tutor import (
+    CallCorrectionIn,
     Correction,
     HistoryLine,
     LiveContext,
@@ -42,9 +44,12 @@ from learning.tutor import (
     TurnContext,
     TutorUnavailableError,
     ask_tutor,
+    correct_call,
     open_live,
     transcribe,
 )
+
+logger = logging.getLogger("learning")
 
 # Quantos cartões vencidos a tela recebe de uma vez; o resto vem na próxima chamada.
 DUE_BATCH = 20
@@ -226,13 +231,15 @@ def start_live(request: HttpRequest, code: str) -> LiveSession:
 def save_live_transcript(
     request: HttpRequest, code: str, payload: LiveTranscriptIn
 ) -> Status[None]:
-    """Fim da chamada: as falas entram na conversa e no progresso, como as do chat."""
+    """Fim da chamada: as falas entram na conversa e no progresso, como as do chat, e os
+    erros do aluno viram correção e cartão. A correção vem depois de gravar: se o tutor
+    falhar, a chamada continua salva."""
     user = current_user(request)
     enrollment = get_object_or_404(Enrollment, user=user, language_id=code)
     said = sum(line.role == ChatMessage.Role.USER for line in payload.lines)
 
     with transaction.atomic():
-        ChatMessage.objects.bulk_create(
+        saved = ChatMessage.objects.bulk_create(
             ChatMessage(user=user, language_id=code, role=line.role, text=line.text)
             for line in payload.lines
         )
@@ -249,7 +256,48 @@ def save_live_transcript(
             ]
         )
 
+    learner_lines = [m for m in saved if m.role == ChatMessage.Role.USER]
+    if learner_lines:
+        correct_live_call(enrollment, learner_lines)
+
     return Status(204, None)
+
+
+def correct_live_call(enrollment: Enrollment, lines: list[ChatMessage]) -> None:
+    """Cada erro fica na fala onde apareceu (ou na última, se o trecho não bater)."""
+    # ponytail: chamada síncrona ao agent-api dentro da requisição; o app manda em segundo
+    # plano, então ninguém espera na tela. Fila só se o tempo de resposta virar problema.
+    user, code = enrollment.user, enrollment.language_id
+    context = CallCorrectionIn(
+        language=code,
+        level=enrollment.level,
+        learner_name=user.first_name,
+        lines=[m.text for m in lines],
+    )
+    try:
+        corrections = correct_call(context)
+    except TutorUnavailableError:
+        logger.warning("chamada ao vivo gravada sem correção: o tutor não respondeu")
+        return
+
+    with transaction.atomic():
+        for correction in corrections:
+            where = next(
+                (m for m in lines if correction.original.lower() in m.text.lower()), lines[-1]
+            )
+            where.corrections.append(correction.model_dump())
+        ChatMessage.objects.bulk_update(lines, ["corrections"])
+        cards_from_corrections(user, code, corrections)
+        record_all(
+            app_event(
+                user.pk,
+                EventType.CORRECTION_SHOWN,
+                code,
+                enrollment.level,
+                {"category": c.category},
+            )
+            for c in corrections
+        )
 
 
 def chat_turn(

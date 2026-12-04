@@ -7,6 +7,7 @@ import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client
 
+from analytics.models import Event
 from learning import api
 from learning import tutor as tutor_client
 from learning.models import ChatMessage, ReviewCard
@@ -238,3 +239,41 @@ def test_agents_dropping_the_connection_is_unavailable_not_500(
 
     with pytest.raises(TutorUnavailableError):
         tutor_client.ask_tutor(TurnContext(language="fr", level="A2", text="salut"))
+
+
+TRANSCRIPT_URL = "/api/v1/me/languages/fr/live/transcript"
+
+
+def test_live_transcript_joins_the_chat_and_the_progress(client: Client, enrolled: str) -> None:
+    lines = [
+        {"role": "assistant", "text": "Salut ! Ça va ?"},
+        {"role": "user", "text": "Ça va bien"},
+        {"role": "assistant", "text": "Super."},
+    ]
+
+    response = client.post(
+        TRANSCRIPT_URL,
+        {"lines": lines, "seconds": 95},
+        content_type="application/json",
+        headers=auth(enrolled),
+    )
+
+    assert response.status_code == 204, response.content
+    history = client.get(URL, headers=auth(enrolled)).json()
+    assert [(m["role"], m["text"]) for m in history] == [(x["role"], x["text"]) for x in lines]
+    week = client.get("/api/v1/me/languages/fr/progress", headers=auth(enrolled)).json()["week"]
+    assert week[-1]["activities"] == 1  # só a fala do aluno conta, como no chat
+    call = Event.objects.get(event_type="live_call")
+    assert call.properties == {"seconds": 95, "turns": 1}  # tamanho, nunca o texto
+
+
+def test_live_transcript_rejects_an_empty_call(client: Client, enrolled: str) -> None:
+    response = client.post(
+        TRANSCRIPT_URL,
+        {"lines": [], "seconds": 3},
+        content_type="application/json",
+        headers=auth(enrolled),
+    )
+
+    assert response.status_code == 422
+    assert not ChatMessage.objects.exists()

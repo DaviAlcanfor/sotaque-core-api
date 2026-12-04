@@ -59,6 +59,18 @@ class ChatMessageIn(Schema):
     text: str = Field(min_length=1, max_length=2000)
 
 
+class LiveLineIn(Schema):
+    role: ChatMessage.Role
+    text: str = Field(min_length=1, max_length=2000)
+
+
+class LiveTranscriptIn(Schema):
+    """As falas de uma chamada ao vivo, como a legenda do app mostrou, ao desligar."""
+
+    lines: list[LiveLineIn] = Field(min_length=1, max_length=200)
+    seconds: int = Field(ge=0, le=4 * 60 * 60)
+
+
 class ChatTurnOut(Schema):
     """A fala do aluno (com as correções) e a resposta do tutor."""
 

@@ -7,7 +7,7 @@ from django.db import transaction
 from django.http import HttpRequest
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from ninja import File, Router, UploadedFile
+from ninja import File, Router, Status, UploadedFile
 from ninja.errors import HttpError
 
 from accounts.models import User
@@ -25,6 +25,7 @@ from learning.schemas import (
     EnrollmentIn,
     EnrollmentOut,
     LiveSessionOut,
+    LiveTranscriptIn,
     MeOut,
     ProgressOut,
     QuizQuestionOut,
@@ -219,6 +220,36 @@ def start_live(request: HttpRequest, code: str) -> LiveSession:
         return open_live(context)
     except TutorUnavailableError as exc:
         raise HttpError(503, "O modo ao vivo não está disponível agora. Tente de novo.") from exc
+
+
+@router.post("/languages/{code}/live/transcript", response={204: None})
+def save_live_transcript(
+    request: HttpRequest, code: str, payload: LiveTranscriptIn
+) -> Status[None]:
+    """Fim da chamada: as falas entram na conversa e no progresso, como as do chat."""
+    user = current_user(request)
+    enrollment = get_object_or_404(Enrollment, user=user, language_id=code)
+    said = sum(line.role == ChatMessage.Role.USER for line in payload.lines)
+
+    with transaction.atomic():
+        ChatMessage.objects.bulk_create(
+            ChatMessage(user=user, language_id=code, role=line.role, text=line.text)
+            for line in payload.lines
+        )
+        record_study(user, code, messages=said)
+        record_all(
+            [
+                app_event(
+                    user.pk,
+                    EventType.LIVE_CALL,
+                    code,
+                    enrollment.level,
+                    {"seconds": payload.seconds, "turns": said},
+                )
+            ]
+        )
+
+    return Status(204, None)
 
 
 def chat_turn(

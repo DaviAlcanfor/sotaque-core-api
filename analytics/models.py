@@ -12,6 +12,7 @@ class EventType(models.TextChoices):
     CARD_REVIEWED = "card_reviewed"
     MISSION_COMPLETED = "mission_completed"
     LEVEL_UP = "level_up"
+    LIVE_CALL = "live_call"
 
 
 class Channel(models.TextChoices):

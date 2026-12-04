@@ -49,7 +49,7 @@ Conta → idioma e objetivo → conversa por texto → correção → guardar um
 - **Conteúdo real como ponto de partida:** vídeo, podcast ou música de um tema que o aluno gosta vira compreensão, expressões salvas, conversa, redação e revisão. Aproveitar o `/criadores` do agents. Dificuldade sempre como estimativa.
 - **Memória de dificuldades:** o app registra o que o aluno erra com frequência, mostra e deixa editar ("você tem errado o passado; quer praticar 5 minutos?").
 - **Redação e foto do papel:** tema, escrita no papel ou no app, foto, transcrição que o aluno confere antes da correção, feedback por critério, reescrita.
-- **Voz ao vivo:** primeira versão no ar (OpenAI Realtime, chave efêmera pelo agent-api, interrupção e legenda no app). Falta: gravar as falas da chamada como `ChatMessage`, contar no progresso, correção no fim da chamada e evento `live_call` no catálogo do BI (`sotaque-database` primeiro).
+- **Voz ao vivo:** primeira versão no ar (OpenAI Realtime, chave efêmera pelo agent-api, interrupção e legenda no app). As falas da chamada já entram como `ChatMessage`, contam no progresso e emitem `live_call` (2026-12-04). Falta: correção no fim da chamada.
 - **Shadowing:** ouvir e repetir. Sem nota de pronúncia enquanto não houver ferramenta que meça pronúncia; a transcrição não mede.
 - **Cartões com contexto:** guardar a frase onde a palavra apareceu. Manter o Leitner atual; registrar respostas para avaliar FSRS depois.
 - **Progresso por habilidade:** leitura, escuta, escrita e fala, com amostras antigas para comparar a evolução.

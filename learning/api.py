@@ -8,7 +8,7 @@ from django.db import transaction
 from django.http import HttpRequest
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from ninja import File, Router, Status, UploadedFile
+from ninja import File, Router, UploadedFile
 from ninja.errors import HttpError
 
 from accounts.models import User
@@ -24,6 +24,7 @@ from learning.schemas import (
     ChatMessageIn,
     ChatMessageOut,
     ChatTurnOut,
+    CorrectionOut,
     DueReviewsOut,
     EnrollmentIn,
     EnrollmentOut,
@@ -309,13 +310,13 @@ def start_live(request: HttpRequest, code: str) -> LiveSession:
         raise HttpError(503, "O modo ao vivo não está disponível agora. Tente de novo.") from exc
 
 
-@router.post("/languages/{code}/live/transcript", response={204: None})
+@router.post("/languages/{code}/live/transcript", response=list[CorrectionOut])
 def save_live_transcript(
     request: HttpRequest, code: str, payload: LiveTranscriptIn
-) -> Status[None]:
+) -> list[Correction]:
     """Fim da chamada: as falas entram na conversa e no progresso, como as do chat, e os
-    erros do aluno viram correção e cartão. A correção vem depois de gravar: se o tutor
-    falhar, a chamada continua salva."""
+    erros do aluno viram correção e cartão; a tela da chamada mostra as correções. A
+    correção vem depois de gravar: se o tutor falhar, a chamada continua salva (lista vazia)."""
     user = current_user(request)
     enrollment = get_object_or_404(Enrollment, user=user, language_id=code)
     said = sum(line.role == ChatMessage.Role.USER for line in payload.lines)
@@ -339,16 +340,13 @@ def save_live_transcript(
         )
 
     learner_lines = [m for m in saved if m.role == ChatMessage.Role.USER]
-    if learner_lines:
-        correct_live_call(enrollment, learner_lines)
-
-    return Status(204, None)
+    return correct_live_call(enrollment, learner_lines) if learner_lines else []
 
 
-def correct_live_call(enrollment: Enrollment, lines: list[ChatMessage]) -> None:
+def correct_live_call(enrollment: Enrollment, lines: list[ChatMessage]) -> list[Correction]:
     """Cada erro fica na fala onde apareceu (ou na última, se o trecho não bater)."""
-    # ponytail: chamada síncrona ao agent-api dentro da requisição; o app manda em segundo
-    # plano, então ninguém espera na tela. Fila só se o tempo de resposta virar problema.
+    # ponytail: chamada síncrona ao agent-api dentro da requisição; a tela da chamada
+    # encerrada espera mostrando "Corrigindo…". Fila só se o tempo de resposta virar problema.
     user, code = enrollment.user, enrollment.language_id
     context = CallCorrectionIn(
         language=code,
@@ -361,7 +359,7 @@ def correct_live_call(enrollment: Enrollment, lines: list[ChatMessage]) -> None:
         corrections = correct_call(context)
     except TutorUnavailableError:
         logger.warning("chamada ao vivo gravada sem correção: o tutor não respondeu")
-        return
+        return []
 
     with transaction.atomic():
         for correction in corrections:
@@ -381,6 +379,7 @@ def correct_live_call(enrollment: Enrollment, lines: list[ChatMessage]) -> None:
             )
             for c in corrections
         )
+    return corrections
 
 
 def chat_turn(

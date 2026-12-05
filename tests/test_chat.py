@@ -261,7 +261,8 @@ def test_live_transcript_joins_the_chat_and_the_progress(
         headers=auth(enrolled),
     )
 
-    assert response.status_code == 204, response.content
+    assert response.status_code == 200, response.content
+    assert response.json() == []
     history = client.get(URL, headers=auth(enrolled)).json()
     assert [(m["role"], m["text"]) for m in history] == [(x["role"], x["text"]) for x in lines]
     week = client.get("/api/v1/me/languages/fr/progress", headers=auth(enrolled)).json()["week"]
@@ -298,13 +299,14 @@ def test_a_live_call_mistake_lands_on_its_line_and_becomes_a_card(
         {"role": "user", "text": "Oui"},
     ]
 
-    client.post(
+    response = client.post(
         TRANSCRIPT_URL,
         {"lines": lines, "seconds": 40},
         content_type="application/json",
         headers=auth(enrolled),
     )
 
+    assert [c["corrected"] for c in response.json()] == ["je suis allé"]  # a tela mostra
     assert seen == [["Samedi je vais au cinéma", "Oui"]]  # só o que o aluno falou
     history = client.get(URL, headers=auth(enrolled)).json()
     assert [len(m["corrections"]) for m in history] == [1, 0, 0]
@@ -327,7 +329,8 @@ def test_a_live_call_is_saved_even_when_the_tutor_is_down(
         headers=auth(enrolled),
     )
 
-    assert response.status_code == 204
+    assert response.status_code == 200
+    assert response.json() == []
     assert ChatMessage.objects.count() == 1
 
 

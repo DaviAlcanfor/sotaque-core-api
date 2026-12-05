@@ -28,9 +28,27 @@ class UserManager(BaseUserManager["User"]):
         return self.create_user(email, password, **extra)
 
 
+class Interest(models.TextChoices):
+    """Os mesmos valores de `Interest` em `sotaque-agents/domain/levels.py`: mudou lá, muda aqui."""
+
+    SCHOOL = "school", "Escola"
+    GAMES = "games", "Games"
+    MUSIC = "music", "Música"
+    SERIES = "series", "Séries"
+    TRAVEL = "travel", "Viagem"
+    WORK = "work", "Trabalho"
+    TECH = "tech", "Tecnologia"
+
+
 class User(AbstractUser):
     username = None  # type: ignore[assignment]  # o e-mail é o identificador
     email = models.EmailField("e-mail", unique=True)
+    interests = models.JSONField(
+        "interesses",
+        default=list,
+        blank=True,
+        help_text="Valores de Interest; o tutor puxa assunto daqui.",
+    )
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS: ClassVar[list[str]] = []

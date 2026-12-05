@@ -21,6 +21,7 @@ class EnrollmentIn(Schema):
 class MeOut(Schema):
     email: str
     first_name: str
+    interests: list[str]
     enrollments: list[EnrollmentOut]
 
 

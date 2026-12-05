@@ -23,6 +23,7 @@ class TurnContext(BaseModel):
     language: str
     level: str
     learner_name: str = ""
+    interests: list[str] = Field(default_factory=list)
     history: list[HistoryLine] = Field(default_factory=list)
     text: str
 
@@ -44,6 +45,7 @@ class CallCorrectionIn(BaseModel):
     language: str
     level: str
     learner_name: str = ""
+    interests: list[str] = Field(default_factory=list)
     lines: list[str]  # só as falas do aluno
 
 
@@ -65,6 +67,7 @@ class LiveContext(BaseModel):
     language: str
     level: str
     learner_name: str = ""
+    interests: list[str] = Field(default_factory=list)
     safety_id: str  # pseudônimo do aluno, nunca e-mail
 
 

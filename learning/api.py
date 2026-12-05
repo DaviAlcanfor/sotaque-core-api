@@ -243,6 +243,7 @@ def start_live(request: HttpRequest, code: str) -> LiveSession:
         language=code,
         level=enrollment.level,
         learner_name=user.first_name,
+        interests=user.interests,
         safety_id=pseudonym("app", str(user.pk)),
     )
     try:
@@ -296,6 +297,7 @@ def correct_live_call(enrollment: Enrollment, lines: list[ChatMessage]) -> None:
         language=code,
         level=enrollment.level,
         learner_name=user.first_name,
+        interests=user.interests,
         lines=[m.text for m in lines],
     )
     try:
@@ -334,6 +336,7 @@ def chat_turn(
         language=code,
         level=enrollment.level,
         learner_name=user.first_name,
+        interests=user.interests,
         history=history,
         text=text,
     )

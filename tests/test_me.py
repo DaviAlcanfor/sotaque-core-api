@@ -12,7 +12,12 @@ def test_me_after_signup_has_no_languages_yet(client: Client, session_token: str
     response = client.get("/api/v1/me", headers={"X-Session-Token": session_token})
 
     assert response.status_code == 200
-    assert response.json() == {"email": "aluno@example.com", "first_name": "", "enrollments": []}
+    assert response.json() == {
+        "email": "aluno@example.com",
+        "first_name": "",
+        "interests": [],
+        "enrollments": [],
+    }
 
 
 def test_enrolling_twice_updates_the_level(client: Client, session_token: str) -> None:

@@ -1,6 +1,6 @@
 from ninja import Field, ModelSchema, Schema
 
-from accounts.models import ReminderSettings
+from accounts.models import Interest, ReminderSettings
 
 MAX_REMINDER_HOURS = 5
 
@@ -17,3 +17,13 @@ class RemindersIn(Schema):
     daily_mission: bool
     weekly_summary: bool
     voice_replies: bool
+
+
+class ProfileIn(Schema):
+    first_name: str = Field(max_length=80)
+    interests: list[Interest] = Field(max_length=len(Interest))
+
+
+class ProfileOut(Schema):
+    first_name: str
+    interests: list[Interest]

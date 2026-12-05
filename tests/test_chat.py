@@ -329,3 +329,18 @@ def test_a_live_call_is_saved_even_when_the_tutor_is_down(
 
     assert response.status_code == 204
     assert ChatMessage.objects.count() == 1
+
+
+def test_the_tutor_gets_the_learner_interests(
+    client: Client, enrolled: str, tutor: list[TurnContext]
+) -> None:
+    client.put(
+        "/api/v1/me/profile",
+        {"first_name": "Davi", "interests": ["games"]},
+        "application/json",
+        headers=auth(enrolled),
+    )
+
+    send(client, enrolled, "Salut")
+
+    assert tutor[-1].interests == ["games"] and tutor[-1].learner_name == "Davi"

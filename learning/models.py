@@ -118,3 +118,29 @@ class StudyDay(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user} · {self.language_id} {self.day}"
+
+
+class DailyMission(models.Model):
+    """A missão do dia (horário de Brasília) num idioma. O agent-api cria; o core guarda para a
+    missão não mudar a cada vez que o app abre."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="missions"
+    )
+    language = models.ForeignKey(Language, on_delete=models.PROTECT, related_name="missions")
+    day = models.DateField("dia")
+    title = models.CharField("título", max_length=120)
+    task = models.TextField("tarefa")
+    hint_pt = models.CharField("dica", max_length=300, blank=True)
+    target_words = models.JSONField("palavras-alvo", default=list, blank=True)
+
+    class Meta:
+        ordering = ("-day",)
+        verbose_name = "missão do dia"
+        verbose_name_plural = "missões do dia"
+        constraints = [
+            models.UniqueConstraint(fields=("user", "language", "day"), name="unique_daily_mission")
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.user} · {self.language_id} {self.day}: {self.title}"

@@ -4,7 +4,7 @@ from typing import Literal
 from ninja import Field, ModelSchema, Schema
 
 from catalog.models import CefrLevel, Glyph
-from learning.models import ChatMessage, Enrollment, ReviewCard
+from learning.models import ChatMessage, DailyMission, Enrollment, ReviewCard
 from learning.srs import ReviewResult
 
 
@@ -98,6 +98,12 @@ class ProgressOut(Schema):
     accuracy: float | None
     week: list[DayActivityOut]
     mistakes: list[MistakeCountOut]
+
+
+class MissionOut(ModelSchema):
+    class Meta:
+        model = DailyMission
+        fields = ("day", "title", "task", "hint_pt", "target_words")
 
 
 class LiveSessionOut(Schema):

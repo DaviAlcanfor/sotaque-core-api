@@ -16,7 +16,7 @@ from analytics.events import Properties, app_event, pseudonym, record_all
 from analytics.models import EventType
 from catalog.models import Expression, Language
 from learning.alphabet import AlphabetTrack, LessonLockedError, alphabet_track, complete_lesson
-from learning.models import ChatMessage, Enrollment, ReviewCard
+from learning.models import ChatMessage, DailyMission, Enrollment, ReviewCard
 from learning.progress import Progress, progress, record_study
 from learning.quiz import QuizQuestion, build_quiz
 from learning.schemas import (
@@ -30,6 +30,7 @@ from learning.schemas import (
     LiveSessionOut,
     LiveTranscriptIn,
     MeOut,
+    MissionOut,
     ProgressOut,
     QuizQuestionOut,
     ReviewAnswerIn,
@@ -42,9 +43,11 @@ from learning.tutor import (
     HistoryLine,
     LiveContext,
     LiveSession,
+    MissionIn,
     NoSpeechError,
     TurnContext,
     TutorUnavailableError,
+    ask_mission,
     ask_tutor,
     correct_call,
     open_live,
@@ -192,6 +195,42 @@ def finish_alphabet_lesson(request: HttpRequest, code: str, number: int) -> Alph
         raise HttpError(404, "Essa lição não existe.") from exc
     except LessonLockedError as exc:
         raise HttpError(409, "Conclua a lição anterior primeiro.") from exc
+
+
+@router.get("/languages/{code}/mission", response=MissionOut)
+def get_mission(request: HttpRequest, code: str) -> DailyMission:
+    """A missão de hoje: o agent-api cria na primeira vez do dia e ela fica guardada."""
+    user = current_user(request)
+    enrollment = get_object_or_404(Enrollment, user=user, language_id=code)
+    today = timezone.localdate()
+    mission = DailyMission.objects.filter(user=user, language_id=code, day=today).first()
+    if mission is not None:
+        return mission
+
+    context = MissionIn(
+        language=code,
+        level=enrollment.level,
+        learner_name=user.first_name,
+        interests=user.interests,
+    )
+    try:
+        plan = ask_mission(context)
+    except TutorUnavailableError as exc:
+        raise HttpError(503, "A missão de hoje não veio. Tente de novo.") from exc
+
+    # get_or_create: dois pedidos ao mesmo tempo ficam com a mesma missão.
+    mission, _ = DailyMission.objects.get_or_create(
+        user=user,
+        language_id=code,
+        day=today,
+        defaults={
+            "title": plan.title[:120],
+            "task": plan.task,
+            "hint_pt": plan.hint_pt[:300],
+            "target_words": plan.target_words[:5],
+        },
+    )
+    return mission
 
 
 @dataclass(frozen=True)

@@ -77,6 +77,20 @@ class LiveSession(BaseModel):
     url: str
 
 
+class MissionIn(BaseModel):
+    language: str
+    level: str
+    learner_name: str = ""
+    interests: list[str] = Field(default_factory=list)
+
+
+class MissionOut(BaseModel):
+    title: str
+    task: str
+    hint_pt: str
+    target_words: list[str] = Field(default_factory=list)
+
+
 class TutorUnavailableError(Exception):
     """O agent-api não respondeu ou respondeu algo fora do contrato."""
 
@@ -122,3 +136,7 @@ def open_live(context: LiveContext) -> LiveSession:
 
 def correct_call(context: CallCorrectionIn) -> list[Correction]:
     return _post("/v1/tutor/call-corrections", context, CallCorrectionOut).corrections
+
+
+def ask_mission(context: MissionIn) -> MissionOut:
+    return _post("/v1/tutor/missions", context, MissionOut)

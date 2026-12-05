@@ -39,3 +39,29 @@ class User(AbstractUser):
 
     def __str__(self) -> str:
         return self.email
+
+
+def default_reminder_hours() -> list[int]:
+    return [9, 19]  # os mesmos horários padrão do bot
+
+
+class ReminderSettings(models.Model):
+    """O que o aluno quer receber e quando. Por enquanto só guarda: o envio por push ainda não
+    existe (o WhatsApp tem os lembretes dele no agents)."""
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="reminders")
+    hours = models.JSONField(
+        "horários", default=default_reminder_hours, help_text="Horas do dia, 0 a 23."
+    )
+    review_due = models.BooleanField("revisão do dia", default=True)
+    daily_mission = models.BooleanField("missão do dia", default=True)
+    weekly_summary = models.BooleanField("resumo da semana", default=False)
+    voice_replies = models.BooleanField("responder em áudio", default=False)
+    updated_at = models.DateTimeField("atualizado em", auto_now=True)
+
+    class Meta:
+        verbose_name = "lembretes"
+        verbose_name_plural = "lembretes"
+
+    def __str__(self) -> str:
+        return f"{self.user} · {self.hours}"

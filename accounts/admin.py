@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 
-from accounts.models import User
+from accounts.models import ReminderSettings, User
 
 
 @admin.register(User)
@@ -17,3 +17,9 @@ class UserAdmin(DjangoUserAdmin[User]):
         ("Datas", {"fields": ("last_login", "date_joined")}),
     )
     add_fieldsets = ((None, {"classes": ("wide",), "fields": ("email", "password1", "password2")}),)
+
+
+@admin.register(ReminderSettings)
+class ReminderSettingsAdmin(admin.ModelAdmin[ReminderSettings]):
+    list_display = ("user", "hours", "review_due", "daily_mission", "weekly_summary", "updated_at")
+    search_fields = ("user__email",)

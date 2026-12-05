@@ -102,6 +102,15 @@ class MnemonicOut(BaseModel):
     tip_pt: str
 
 
+class TranslationIn(BaseModel):
+    language: str
+    text: str
+
+
+class TranslationOut(BaseModel):
+    text_pt: str
+
+
 class TutorUnavailableError(Exception):
     """O agent-api não respondeu ou respondeu algo fora do contrato."""
 
@@ -155,3 +164,9 @@ def ask_mission(context: MissionIn) -> MissionOut:
 
 def ask_mnemonic(context: MnemonicIn) -> str:
     return _post("/v1/tutor/mnemonics", context, MnemonicOut).tip_pt
+
+
+def translate(language: str, text: str) -> str:
+    return _post(
+        "/v1/tutor/translations", TranslationIn(language=language, text=text), TranslationOut
+    ).text_pt

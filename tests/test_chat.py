@@ -347,3 +347,36 @@ def test_the_tutor_gets_the_learner_interests(
     send(client, enrolled, "Salut")
 
     assert tutor[-1].interests == ["games"] and tutor[-1].learner_name == "Davi"
+
+
+def test_a_caption_is_translated(
+    client: Client, enrolled: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(api, "translate", lambda language, text: f"[{language}] Que legal!")
+
+    response = client.post(
+        "/api/v1/me/languages/fr/live/translation",
+        {"text": "Ah, sympa !"},
+        content_type="application/json",
+        headers=auth(enrolled),
+    )
+
+    assert response.json() == {"text_pt": "[fr] Que legal!"}
+
+
+def test_without_the_tutor_the_caption_translation_is_503(
+    client: Client, enrolled: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def down(_language: str, _text: str) -> str:
+        raise TutorUnavailableError
+
+    monkeypatch.setattr(api, "translate", down)
+
+    response = client.post(
+        "/api/v1/me/languages/fr/live/translation",
+        {"text": "Ah, sympa !"},
+        content_type="application/json",
+        headers=auth(enrolled),
+    )
+
+    assert response.status_code == 503

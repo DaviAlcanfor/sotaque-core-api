@@ -112,6 +112,14 @@ class MissionOut(ModelSchema):
         fields = ("day", "title", "task", "hint_pt", "target_words", "completed_at")
 
 
+class CaptionIn(Schema):
+    text: str = Field(min_length=1, max_length=2000)
+
+
+class CaptionOut(Schema):
+    text_pt: str
+
+
 class LiveSessionOut(Schema):
     """Chave efêmera do OpenAI Realtime: o app abre o WebSocket em `url` com ela."""
 

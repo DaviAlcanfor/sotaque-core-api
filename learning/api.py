@@ -21,6 +21,8 @@ from learning.progress import Progress, progress, record_study
 from learning.quiz import QuizQuestion, build_quiz
 from learning.schemas import (
     AlphabetTrackOut,
+    CaptionIn,
+    CaptionOut,
     ChatMessageIn,
     ChatMessageOut,
     ChatTurnOut,
@@ -55,6 +57,7 @@ from learning.tutor import (
     correct_call,
     open_live,
     transcribe,
+    translate,
 )
 
 logger = logging.getLogger("learning")
@@ -309,6 +312,16 @@ def start_live(request: HttpRequest, code: str) -> LiveSession:
         return open_live(context)
     except TutorUnavailableError as exc:
         raise HttpError(503, "O modo ao vivo não está disponível agora. Tente de novo.") from exc
+
+
+@router.post("/languages/{code}/live/translation", response=CaptionOut)
+def translate_caption(request: HttpRequest, code: str, payload: CaptionIn) -> CaptionOut:
+    """O aluno tocou na legenda do tutor: a fala em português."""
+    get_object_or_404(Enrollment, user=current_user(request), language_id=code)
+    try:
+        return CaptionOut(text_pt=translate(code, payload.text))
+    except TutorUnavailableError as exc:
+        raise HttpError(503, "A tradução não veio. Tente de novo.") from exc
 
 
 @router.post("/languages/{code}/live/transcript", response=list[CorrectionOut])

@@ -22,7 +22,12 @@ class MeOut(Schema):
     email: str
     first_name: str
     interests: list[str]
+    chat_linked: bool
     enrollments: list[EnrollmentOut]
+
+    @staticmethod
+    def resolve_chat_linked(obj: object) -> bool:
+        return hasattr(obj, "chat_link")
 
 
 class ReviewCardOut(ModelSchema):

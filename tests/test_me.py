@@ -16,6 +16,7 @@ def test_me_after_signup_has_no_languages_yet(client: Client, session_token: str
         "email": "aluno@example.com",
         "first_name": "",
         "interests": [],
+        "chat_linked": False,
         "enrollments": [],
     }
 

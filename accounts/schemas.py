@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from ninja import Field, ModelSchema, Schema
 
 from accounts.models import Interest, ReminderSettings
@@ -27,3 +29,44 @@ class ProfileIn(Schema):
 class ProfileOut(Schema):
     first_name: str
     interests: list[Interest]
+
+
+class ChatLinkOut(Schema):
+    linked: bool
+
+
+class PairingCodeOut(Schema):
+    code: str
+    expires_at: datetime
+
+
+class ChatLearnerIn(Schema):
+    """Um idioma do aluno no chat."""
+
+    language: str = Field(max_length=8)
+    level: str = Field(max_length=2)
+
+
+class ChatCardIn(Schema):
+    language: str = Field(max_length=8)
+    front: str = Field(max_length=200)
+    back: str = Field(max_length=200)
+    symbol: str | None = Field(default=None, max_length=8)  # cartões da trilha de escrita
+    box: int = Field(ge=1, le=5)
+    lapses: int = Field(ge=0, le=10_000)
+    due_at: datetime
+
+
+class ChatLinkIn(Schema):
+    """O que o agents manda quando o aluno escreve `/conectar 123456` no chat."""
+
+    code: str = Field(min_length=6, max_length=6)
+    chat_user_id: str = Field(min_length=1, max_length=100)
+    name: str = Field(default="", max_length=80)
+    learners: list[ChatLearnerIn] = Field(default_factory=list, max_length=10)
+    cards: list[ChatCardIn] = Field(default_factory=list, max_length=5000)
+
+
+class ChatLinkResultOut(Schema):
+    first_name: str
+    cards_imported: int

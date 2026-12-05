@@ -83,3 +83,33 @@ class ReminderSettings(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user} · {self.hours}"
+
+
+class ChatLink(models.Model):
+    """O aluno do WhatsApp/Telegram ligado à conta do app (um chat por conta)."""
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="chat_link")
+    chat_user_id = models.CharField("aluno no chat", max_length=100, unique=True)
+    linked_at = models.DateTimeField("ligado em", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "ligação com o chat"
+        verbose_name_plural = "ligações com o chat"
+
+    def __str__(self) -> str:
+        return f"{self.user} · chat"
+
+
+class PairingCode(models.Model):
+    """Código de 6 dígitos que o app mostra e o aluno manda ao bot (`/conectar 123456`)."""
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="pairing_code")
+    code = models.CharField("código", max_length=6, unique=True)
+    expires_at = models.DateTimeField("vale até")
+
+    class Meta:
+        verbose_name = "código de pareamento"
+        verbose_name_plural = "códigos de pareamento"
+
+    def __str__(self) -> str:
+        return f"{self.user} · código"

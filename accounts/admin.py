@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 
-from accounts.models import ReminderSettings, User
+from accounts.models import ChatLink, ReminderSettings, User
 
 
 @admin.register(User)
@@ -23,3 +23,7 @@ class UserAdmin(DjangoUserAdmin[User]):
 class ReminderSettingsAdmin(admin.ModelAdmin[ReminderSettings]):
     list_display = ("user", "hours", "review_due", "daily_mission", "weekly_summary", "updated_at")
     search_fields = ("user__email",)
+
+
+# Desfazer a ligação com o chat (o aluno pede ao suporte).
+admin.site.register(ChatLink)

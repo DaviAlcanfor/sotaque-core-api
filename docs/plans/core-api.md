@@ -153,8 +153,10 @@ O brief sugere começar com dois módulos no mesmo deploy. Aqui os dois já são
 - **Migração dos dados do chat:**
   1. Backup do Neon com `pg_dump`.
   2. O aluno cria a conta no app.
-  3. Um código de pareamento enviado pelo WhatsApp liga a conta ao `chatId`.
-  4. Um comando `import_chat_learner` copia `learners` e `review_cards` para `Enrollment` e `Card`.
+  3. O app mostra um código (Perfil → Conectar WhatsApp) e o aluno manda `/conectar <código>` ao bot.
+  4. O agents repassa o código com os idiomas, níveis e cartões do aluno
+     (`POST /api/v1/internal/chat-links`); o core liga a conta ao chat (`ChatLink`) e copia tudo
+     (`learning/chat_import.py`). Feito assim em vez de um comando que lesse o banco do agents.
   O agent-api não perde nada; a importação é só leitura do lado dele.
 - **Rollback:**
   - o core é aditivo, então voltar ao deploy anterior no Railway basta;

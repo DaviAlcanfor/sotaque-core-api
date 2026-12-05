@@ -1,8 +1,9 @@
 from datetime import date
+from typing import Literal
 
 from ninja import Field, ModelSchema, Schema
 
-from catalog.models import CefrLevel
+from catalog.models import CefrLevel, Glyph
 from learning.models import ChatMessage, Enrollment, ReviewCard
 from learning.srs import ReviewResult
 
@@ -113,3 +114,32 @@ class QuizQuestionOut(Schema):
     options: list[str]
     answer: int
     note: str
+
+
+class GlyphOut(ModelSchema):
+    class Meta:
+        model = Glyph
+        fields = (
+            "symbol",
+            "name",
+            "hint_pt",
+            "example_word",
+            "example_reading",
+            "example_meaning",
+            "joins_next",
+        )
+
+
+class AlphabetLessonOut(Schema):
+    number: int
+    state: Literal["done", "current", "locked"]
+    due: int
+    glyphs: list[GlyphOut]
+
+
+class AlphabetTrackOut(Schema):
+    """Trilha de escrita do aluno: feita, atual ou bloqueada, de três em três letras."""
+
+    learned: int
+    total: int
+    lessons: list[AlphabetLessonOut]

@@ -1,0 +1,86 @@
+from datetime import timedelta
+
+import pytest
+from django.test import Client
+from django.utils import timezone
+
+from catalog.models import Glyph
+from learning.models import ReviewCard
+
+pytestmark = pytest.mark.django_db
+
+URL = "/api/v1/me/languages/ar/alphabet"
+
+
+def auth(token: str) -> dict[str, str]:
+    return {"X-Session-Token": token}
+
+
+@pytest.fixture
+def arabic(client: Client, session_token: str) -> str:
+    client.put(
+        "/api/v1/me/languages/ar", {"level": "A1"}, "application/json", headers=auth(session_token)
+    )
+    return session_token
+
+
+def test_the_seed_has_the_28_arabic_letters_and_their_joins() -> None:
+    letters = Glyph.objects.filter(language_id="ar")
+
+    assert letters.count() == 28
+    assert letters.first().symbol == "ا"  # type: ignore[union-attr]
+    assert set(letters.filter(joins_next=False).values_list("symbol", flat=True)) == set("ادذرزو")
+    assert letters.get(symbol="خ").example_word == "خبز"
+
+
+def test_a_new_learner_starts_at_lesson_1_with_the_rest_locked(client: Client, arabic: str) -> None:
+    body = client.get(URL, headers=auth(arabic)).json()
+
+    assert (body["learned"], body["total"]) == (0, 28)
+    assert len(body["lessons"]) == 10  # 28 letras de 3 em 3
+    assert [x["state"] for x in body["lessons"][:3]] == ["current", "locked", "locked"]
+    assert [g["symbol"] for g in body["lessons"][0]["glyphs"]] == ["ا", "ب", "ت"]
+
+
+def test_finishing_a_lesson_makes_cards_and_unlocks_the_next(client: Client, arabic: str) -> None:
+    response = client.post(f"{URL}/lessons/1", headers=auth(arabic))
+
+    assert response.status_code == 200
+    body = response.json()
+    assert [x["state"] for x in body["lessons"][:3]] == ["done", "current", "locked"]
+    assert body["learned"] == 3
+    cards = ReviewCard.objects.filter(glyph__isnull=False).order_by("glyph__position")
+    assert [c.front for c in cards] == ["ا", "ب", "ت"]
+    assert cards[1].note == "بيت (bayt) = casa"
+    assert all(c.due_at > timezone.now() for c in cards)  # voltam amanhã
+
+    again = client.post(f"{URL}/lessons/1", headers=auth(arabic))
+    assert again.status_code == 200 and ReviewCard.objects.count() == 3  # sem duplicar
+
+
+def test_due_cards_show_on_their_lesson(client: Client, arabic: str) -> None:
+    client.post(f"{URL}/lessons/1", headers=auth(arabic))
+    ReviewCard.objects.filter(front="ب").update(due_at=timezone.now() - timedelta(minutes=1))
+
+    lesson = client.get(URL, headers=auth(arabic)).json()["lessons"][0]
+
+    assert lesson["due"] == 1
+
+
+def test_a_locked_lesson_cannot_be_finished(client: Client, arabic: str) -> None:
+    assert client.post(f"{URL}/lessons/3", headers=auth(arabic)).status_code == 409
+    assert client.post(f"{URL}/lessons/99", headers=auth(arabic)).status_code == 404
+
+
+def test_the_track_needs_the_enrollment(client: Client, session_token: str) -> None:
+    assert client.get(URL, headers=auth(session_token)).status_code == 404
+
+
+def test_a_latin_language_has_an_empty_track(client: Client, session_token: str) -> None:
+    client.put(
+        "/api/v1/me/languages/fr", {"level": "A1"}, "application/json", headers=auth(session_token)
+    )
+
+    body = client.get("/api/v1/me/languages/fr/alphabet", headers=auth(session_token)).json()
+
+    assert body == {"learned": 0, "total": 0, "lessons": []}

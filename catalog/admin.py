@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from catalog.models import Expression, Language, Lesson
+from catalog.models import Expression, Glyph, Language, Lesson
 
 
 @admin.register(Language)
@@ -30,3 +30,11 @@ class LessonAdmin(admin.ModelAdmin[Lesson]):
     search_fields = ("title", "expressions__text", "expressions__translation_pt")
     prepopulated_fields = {"slug": ("title",)}
     inlines = (ExpressionInline,)
+
+
+@admin.register(Glyph)
+class GlyphAdmin(admin.ModelAdmin[Glyph]):
+    list_display = ("symbol", "name", "language", "position", "hint_pt")
+    list_filter = ("language",)
+    list_editable = ("position",)
+    search_fields = ("symbol", "name", "hint_pt")

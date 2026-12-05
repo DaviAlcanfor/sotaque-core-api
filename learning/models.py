@@ -3,7 +3,7 @@
 from django.conf import settings
 from django.db import models
 
-from catalog.models import CefrLevel, Expression, Language
+from catalog.models import CefrLevel, Expression, Glyph, Language
 
 
 class Enrollment(models.Model):
@@ -32,7 +32,8 @@ class Enrollment(models.Model):
 class ReviewCard(models.Model):
     """Cartão de revisão do aluno.
 
-    Nasce de uma expressão da lição; a próxima data sai das caixas de Leitner (`learning/srs.py`).
+    Nasce de uma expressão da lição, de uma letra da trilha de escrita ou de uma correção;
+    a próxima data sai das caixas de Leitner (`learning/srs.py`).
     """
 
     user = models.ForeignKey(
@@ -41,6 +42,9 @@ class ReviewCard(models.Model):
     language = models.ForeignKey(Language, on_delete=models.PROTECT, related_name="review_cards")
     expression = models.ForeignKey(
         Expression, on_delete=models.SET_NULL, null=True, blank=True, related_name="review_cards"
+    )
+    glyph = models.ForeignKey(
+        Glyph, on_delete=models.SET_NULL, null=True, blank=True, related_name="review_cards"
     )
     front = models.CharField("frente", max_length=200)
     back = models.CharField("verso", max_length=200)
@@ -57,7 +61,8 @@ class ReviewCard(models.Model):
         constraints = [
             models.UniqueConstraint(
                 fields=("user", "expression"), name="unique_card_per_expression"
-            )
+            ),
+            models.UniqueConstraint(fields=("user", "glyph"), name="unique_card_per_glyph"),
         ]
 
     def __str__(self) -> str:

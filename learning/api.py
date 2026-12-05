@@ -15,10 +15,12 @@ from accounts.models import User
 from analytics.events import Properties, app_event, pseudonym, record_all
 from analytics.models import EventType
 from catalog.models import Expression, Language
+from learning.alphabet import AlphabetTrack, LessonLockedError, alphabet_track, complete_lesson
 from learning.models import ChatMessage, Enrollment, ReviewCard
 from learning.progress import Progress, progress, record_study
 from learning.quiz import QuizQuestion, build_quiz
 from learning.schemas import (
+    AlphabetTrackOut,
     ChatMessageIn,
     ChatMessageOut,
     ChatTurnOut,
@@ -168,6 +170,28 @@ def get_quiz(request: HttpRequest, code: str) -> list[QuizQuestion]:
     get_object_or_404(Enrollment, user=user, language_id=code)
 
     return build_quiz(user, code)
+
+
+@router.get("/languages/{code}/alphabet", response=AlphabetTrackOut)
+def get_alphabet(request: HttpRequest, code: str) -> AlphabetTrack:
+    """Trilha de escrita (árabe, chinês). Idioma de alfabeto latino devolve a trilha vazia."""
+    user = current_user(request)
+    get_object_or_404(Enrollment, user=user, language_id=code)
+
+    return alphabet_track(user, code)
+
+
+@router.post("/languages/{code}/alphabet/lessons/{number}", response=AlphabetTrackOut)
+def finish_alphabet_lesson(request: HttpRequest, code: str, number: int) -> AlphabetTrack:
+    """Conclui a lição: as letras dela viram cartões e a próxima é liberada."""
+    user = current_user(request)
+    get_object_or_404(Enrollment, user=user, language_id=code)
+    try:
+        return complete_lesson(user, code, number)
+    except LookupError as exc:
+        raise HttpError(404, "Essa lição não existe.") from exc
+    except LessonLockedError as exc:
+        raise HttpError(409, "Conclua a lição anterior primeiro.") from exc
 
 
 @dataclass(frozen=True)

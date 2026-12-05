@@ -86,3 +86,37 @@ class Expression(models.Model):
 
     def __str__(self) -> str:
         return self.text
+
+
+class Glyph(models.Model):
+    """Letra (árabe) ou caractere (chinês) da trilha de escrita, na ordem em que se aprende.
+
+    A trilha agrupa de `ALPHABET_LESSON_SIZE` em `ALPHABET_LESSON_SIZE` (`learning/alphabet.py`).
+    """
+
+    language = models.ForeignKey(Language, on_delete=models.CASCADE, related_name="glyphs")
+    position = models.PositiveSmallIntegerField("ordem")
+    symbol = models.CharField("símbolo", max_length=4)
+    name = models.CharField(
+        "nome", max_length=40, help_text="Árabe: nome da letra. Chinês: pinyin."
+    )
+    hint_pt = models.CharField(
+        "dica", max_length=200, help_text="Som (árabe) ou significado (chinês)."
+    )
+    example_word = models.CharField("palavra de exemplo", max_length=40, blank=True)
+    example_reading = models.CharField("leitura do exemplo", max_length=40, blank=True)
+    example_meaning = models.CharField("significado do exemplo", max_length=60, blank=True)
+    joins_next = models.BooleanField(
+        "liga à seguinte", default=False, help_text="Árabe: tem forma inicial e medial."
+    )
+
+    class Meta:
+        ordering = ("language", "position")
+        verbose_name = "letra"
+        constraints = [
+            models.UniqueConstraint(fields=("language", "position"), name="unique_glyph_position"),
+            models.UniqueConstraint(fields=("language", "symbol"), name="unique_glyph_symbol"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.symbol} {self.name}"

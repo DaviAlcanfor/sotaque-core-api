@@ -28,7 +28,7 @@ class MeOut(Schema):
 class ReviewCardOut(ModelSchema):
     class Meta:
         model = ReviewCard
-        fields = ("id", "language", "front", "back", "note", "box", "due_at")
+        fields = ("id", "language", "front", "back", "note", "mnemonic", "box", "due_at")
 
 
 class DueReviewsOut(Schema):

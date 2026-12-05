@@ -49,6 +49,7 @@ class ReviewCard(models.Model):
     front = models.CharField("frente", max_length=200)
     back = models.CharField("verso", max_length=200)
     note = models.CharField("nota", max_length=200, blank=True)
+    mnemonic = models.CharField("macete", max_length=300, blank=True)
     box = models.PositiveSmallIntegerField("caixa", default=1)
     lapses = models.PositiveSmallIntegerField("erros", default=0)
     due_at = models.DateTimeField("próxima revisão", db_index=True)

@@ -91,6 +91,17 @@ class MissionOut(BaseModel):
     target_words: list[str] = Field(default_factory=list)
 
 
+class MnemonicIn(BaseModel):
+    language: str
+    level: str
+    card_front: str
+    card_back: str
+
+
+class MnemonicOut(BaseModel):
+    tip_pt: str
+
+
 class TutorUnavailableError(Exception):
     """O agent-api não respondeu ou respondeu algo fora do contrato."""
 
@@ -140,3 +151,7 @@ def correct_call(context: CallCorrectionIn) -> list[Correction]:
 
 def ask_mission(context: MissionIn) -> MissionOut:
     return _post("/v1/tutor/missions", context, MissionOut)
+
+
+def ask_mnemonic(context: MnemonicIn) -> str:
+    return _post("/v1/tutor/mnemonics", context, MnemonicOut).tip_pt

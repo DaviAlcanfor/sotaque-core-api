@@ -8,6 +8,7 @@ from typing import Final, Literal
 
 ReviewResult = Literal["again", "hard", "good"]
 
+LEECH_LAPSES: Final = 3  # a cada 3 erros no mesmo cartão, vale um macete (como no agents)
 FIRST_BOX: Final = 1
 LAST_BOX: Final = 5
 BOX_INTERVALS: Final[dict[int, timedelta]] = {
@@ -32,3 +33,7 @@ def schedule(
         box = min(box + 1, LAST_BOX)
 
     return box, lapses, now + BOX_INTERVALS[box]
+
+
+def needs_mnemonic(lapses: int) -> bool:
+    return lapses > 0 and lapses % LEECH_LAPSES == 0

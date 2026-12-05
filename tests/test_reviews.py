@@ -4,9 +4,12 @@ import pytest
 from django.test import Client
 from django.utils import timezone
 
+from accounts.models import User
 from catalog.models import Expression, Lesson
+from learning import api
 from learning.models import ReviewCard
 from learning.srs import schedule
+from learning.tutor import MnemonicIn, TutorUnavailableError
 
 pytestmark = pytest.mark.django_db
 
@@ -120,3 +123,57 @@ def test_schedule_follows_the_leitner_boxes() -> None:
     assert schedule(3, 0, "hard", now) == (3, 0, now + timedelta(days=4))
     assert schedule(4, 1, "again", now) == (1, 2, now + timedelta(days=1))
     assert schedule(5, 0, "good", now)[0] == 5
+
+
+def test_the_third_miss_brings_a_tip(
+    client: Client, session_token: str, expression: Expression, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    asked: list[MnemonicIn] = []
+
+    def fake(context: MnemonicIn) -> str:
+        asked.append(context)
+        return 'Pense em "sui" de sushi indo a pé.'
+
+    monkeypatch.setattr(api, "ask_mnemonic", fake)
+    card_id = client.post(
+        f"/api/v1/me/expressions/{expression.id}/card", headers=auth(session_token)
+    ).json()["id"]
+    url = f"/api/v1/me/reviews/{card_id}"
+
+    answers = [
+        client.post(
+            url, {"result": "again"}, content_type="application/json", headers=auth(session_token)
+        ).json()
+        for _ in range(3)
+    ]
+
+    assert [a["mnemonic"] for a in answers] == ["", "", 'Pense em "sui" de sushi indo a pé.']
+    assert len(asked) == 1 and asked[0].card_back == "eu fui"
+
+
+def test_without_the_tutor_the_answer_still_counts(
+    client: Client, session_token: str, expression: Expression, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def down(_: MnemonicIn) -> str:
+        raise TutorUnavailableError
+
+    monkeypatch.setattr(api, "ask_mnemonic", down)
+    card = ReviewCard.objects.create(
+        user=User.objects.get(),
+        language_id="fr",
+        front="x",
+        back="y",
+        lapses=2,
+        due_at=timezone.now(),
+    )
+
+    response = client.post(
+        f"/api/v1/me/reviews/{card.id}",
+        {"result": "again"},
+        content_type="application/json",
+        headers=auth(session_token),
+    )
+
+    assert response.status_code == 200
+    assert response.json()["mnemonic"] == ""
+    assert ReviewCard.objects.get(id=card.id).lapses == 3

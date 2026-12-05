@@ -36,7 +36,7 @@ from learning.schemas import (
     ReviewAnswerIn,
     ReviewCardOut,
 )
-from learning.srs import BOX_INTERVALS, FIRST_BOX, schedule
+from learning.srs import BOX_INTERVALS, FIRST_BOX, needs_mnemonic, schedule
 from learning.tutor import (
     CallCorrectionIn,
     Correction,
@@ -44,10 +44,12 @@ from learning.tutor import (
     LiveContext,
     LiveSession,
     MissionIn,
+    MnemonicIn,
     NoSpeechError,
     TurnContext,
     TutorUnavailableError,
     ask_mission,
+    ask_mnemonic,
     ask_tutor,
     correct_call,
     open_live,
@@ -148,13 +150,29 @@ def answer_review(request: HttpRequest, card_id: int, payload: ReviewAnswerIn) -
     card.box, card.lapses, card.due_at = schedule(
         card.box, card.lapses, payload.result, timezone.now()
     )
-    card.save(update_fields=["box", "lapses", "due_at"])
+    if payload.result == "again" and needs_mnemonic(card.lapses):
+        card.mnemonic = leech_tip(card) or card.mnemonic
+    card.save(update_fields=["box", "lapses", "due_at", "mnemonic"])
     remembered = payload.result != "again"
     record_study(card.user, card.language_id, reviews=1, correct=int(remembered))
     correct: Properties = {"correct": remembered}
     record_all([app_event(card.user_id, EventType.CARD_REVIEWED, card.language_id, None, correct)])
 
     return card
+
+
+def leech_tip(card: ReviewCard) -> str:
+    """Macete para o cartão teimoso. Sem o tutor, a resposta segue sem macete."""
+    enrollment = Enrollment.objects.filter(user_id=card.user_id, language_id=card.language_id)
+    level = enrollment.values_list("level", flat=True).first() or "A1"
+    context = MnemonicIn(
+        language=card.language_id, level=level, card_front=card.front, card_back=card.back
+    )
+    try:
+        return ask_mnemonic(context)[:300]
+    except TutorUnavailableError:
+        logger.warning("mnemonic unavailable")
+        return ""
 
 
 @router.get("/languages/{code}/progress", response=ProgressOut)

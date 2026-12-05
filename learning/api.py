@@ -256,6 +256,7 @@ def get_mission(request: HttpRequest, code: str) -> DailyMission:
 class ChatTurn:
     sent: ChatMessage
     reply: ChatMessage
+    mission_completed: bool = False
 
 
 @router.get("/languages/{code}/chat", response=list[ChatMessageOut])
@@ -412,6 +413,10 @@ def chat_turn(
         )
         cards_from_corrections(user, code, proposal.corrections)
         record_study(user, code, messages=1)
+        # Conclui a missão de hoje ainda aberta, se houver (update devolve quantas mudou).
+        completed = DailyMission.objects.filter(
+            user=user, language_id=code, day=timezone.localdate(), completed_at__isnull=True
+        ).update(completed_at=timezone.now())
         size: Properties = {"kind": kind, "chars": len(text)}
         if audio_bytes is not None:
             size["bytes"] = audio_bytes
@@ -424,9 +429,10 @@ def chat_turn(
                 )
                 for c in proposal.corrections
             ]
+            + ([app_event(user.pk, EventType.MISSION_COMPLETED, code, level)] if completed else [])
         )
 
-    return ChatTurn(sent=sent, reply=reply)
+    return ChatTurn(sent=sent, reply=reply, mission_completed=bool(completed))
 
 
 def cards_from_corrections(user: User, code: str, corrections: list[Correction]) -> None:

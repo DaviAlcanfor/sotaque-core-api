@@ -83,6 +83,7 @@ class ChatTurnOut(Schema):
 
     sent: ChatMessageOut
     reply: ChatMessageOut
+    mission_completed: bool = False  # esta fala concluiu a missão do dia
 
 
 class DayActivityOut(Schema):
@@ -108,7 +109,7 @@ class ProgressOut(Schema):
 class MissionOut(ModelSchema):
     class Meta:
         model = DailyMission
-        fields = ("day", "title", "task", "hint_pt", "target_words")
+        fields = ("day", "title", "task", "hint_pt", "target_words", "completed_at")
 
 
 class LiveSessionOut(Schema):

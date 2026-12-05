@@ -134,6 +134,8 @@ class DailyMission(models.Model):
     task = models.TextField("tarefa")
     hint_pt = models.CharField("dica", max_length=300, blank=True)
     target_words = models.JSONField("palavras-alvo", default=list, blank=True)
+    # A primeira fala na conversa depois da missão do dia a conclui (como no WhatsApp).
+    completed_at = models.DateTimeField("concluída em", null=True, blank=True)
 
     class Meta:
         ordering = ("-day",)

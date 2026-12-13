@@ -19,7 +19,7 @@ class LanguageAdmin(admin.ModelAdmin[Language]):
 class ExpressionInline(admin.TabularInline[Expression, Lesson]):
     model = Expression
     extra = 3
-    fields = ("position", "text", "translation_pt", "romanization", "note_pt")
+    fields = ("position", "text", "translation_pt", "romanization", "note_pt", "image")
 
 
 @admin.register(Lesson)

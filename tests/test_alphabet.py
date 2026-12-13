@@ -84,7 +84,7 @@ def test_a_latin_language_has_a_sound_track(client: Client, session_token: str) 
 
     body = client.get("/api/v1/me/languages/fr/alphabet", headers=auth(session_token)).json()
 
-    assert body["total"] == 9 and body["lessons"][0]["state"] == "current"
+    assert body["total"] == 18 and body["lessons"][0]["state"] == "current"
 
 
 def test_chinese_characters_follow_topics_and_a_lesson_never_mixes_them(
@@ -111,7 +111,7 @@ def test_chinese_characters_follow_topics_and_a_lesson_never_mixes_them(
 
 
 def test_every_chinese_character_belongs_to_exactly_one_topic() -> None:
-    listed = "".join(g.symbols for g in glyph_groups("zh"))
+    listed = [s for g in glyph_groups("zh") for s in g.symbols]
 
     assert sorted(listed) == sorted(
         Glyph.objects.filter(language_id="zh").values_list("symbol", flat=True)
@@ -142,7 +142,7 @@ def test_arabic_letters_follow_topics_and_start_with_the_ones_that_do_not_join(
 
 
 def test_every_arabic_letter_belongs_to_exactly_one_topic() -> None:
-    listed = "".join(g.symbols for g in glyph_groups("ar"))
+    listed = [s for g in glyph_groups("ar") for s in g.symbols]
 
     assert list(Glyph.objects.filter(language_id="ar").values_list("symbol", flat=True)) == list(
         listed
@@ -167,3 +167,27 @@ def test_the_last_chinese_topic_teaches_the_time_particles_in_two_lessons(
         ["的", "吧", "呢"],
     ]
     assert body["lessons"][-1]["group"] == "tempo"
+
+
+def test_french_sounds_come_in_topics_with_four_examples_each(
+    client: Client, session_token: str
+) -> None:
+    client.put(
+        "/api/v1/me/languages/fr",
+        {"level": "A1"},
+        "application/json",
+        headers=auth(session_token),
+    )
+    body = client.get("/api/v1/me/languages/fr/alphabet", headers=auth(session_token)).json()
+
+    assert body["total"] == 18
+    assert [g["slug"] for g in body["groups"]][:2] == ["vogais-acento", "vogais-bico"]
+    for lesson in body["lessons"]:
+        symbols = {g["symbol"] for g in lesson["glyphs"]}
+        owners = {g.slug for g in glyph_groups("fr") if symbols & set(g.symbols)}
+        assert owners == {lesson["group"]}, symbols
+        for glyph in lesson["glyphs"]:
+            assert len(glyph["examples"]) == 4
+            assert all(e["word"] and e["meaning"] and e["image"] for e in glyph["examples"])
+    nasal = next(lesson for lesson in body["lessons"] if lesson["group"] == "nasais")
+    assert [g["symbol"] for g in nasal["glyphs"]] == ["an", "on", "in"]

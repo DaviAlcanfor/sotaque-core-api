@@ -1,0 +1,95 @@
+{
+ "_sobre": "Sons do francês: assuntos (em glyph_groups.json, chave fr) e, para cada som, a explicação e 4 exemplos com imagem. As leituras são aproximações para quem fala português do Brasil.",
+ "sounds": [
+  {"symbol": "é", "name": "é fechado", "hint_pt": "som de 'ê', como em 'você'", "examples": [
+   {"word": "café", "reading": "kafê", "meaning": "café", "image": "☕"},
+   {"word": "bébé", "reading": "bêbê", "meaning": "bebê", "image": "👶"},
+   {"word": "clé", "reading": "klê", "meaning": "chave", "image": "🔑"},
+   {"word": "été", "reading": "êtê", "meaning": "verão", "image": "☀️"}]},
+  {"symbol": "è", "name": "è aberto", "hint_pt": "som de 'é', como em 'pé'; ê soa igual", "examples": [
+   {"word": "père", "reading": "pér", "meaning": "pai", "image": "👨"},
+   {"word": "mère", "reading": "mér", "meaning": "mãe", "image": "👩"},
+   {"word": "fête", "reading": "fét", "meaning": "festa", "image": "🎉"},
+   {"word": "tête", "reading": "tét", "meaning": "cabeça", "image": "🙂"}]},
+  {"symbol": "ai", "name": "ai", "hint_pt": "não é 'ai': soa 'é', como em 'pé'", "examples": [
+   {"word": "lait", "reading": "lé", "meaning": "leite", "image": "🥛"},
+   {"word": "fraise", "reading": "fréz", "meaning": "morango", "image": "🍓"},
+   {"word": "maison", "reading": "mezõ", "meaning": "casa", "image": "🏠"},
+   {"word": "neige", "reading": "néj", "meaning": "neve", "image": "❄️"}]},
+  {"symbol": "u", "name": "u francês", "hint_pt": "diga 'i' com a boca em bico de 'u'", "examples": [
+   {"word": "lune", "reading": "lün", "meaning": "lua", "image": "🌙"},
+   {"word": "rue", "reading": "rü", "meaning": "rua", "image": "🛣️"},
+   {"word": "jus", "reading": "jü", "meaning": "suco", "image": "🧃"},
+   {"word": "tortue", "reading": "tortü", "meaning": "tartaruga", "image": "🐢"}]},
+  {"symbol": "eu", "name": "eu", "hint_pt": "diga 'ê' com a boca em bico de 'ô'", "examples": [
+   {"word": "deux", "reading": "dö", "meaning": "dois", "image": "2️⃣"},
+   {"word": "bleu", "reading": "blö", "meaning": "azul", "image": "🔵"},
+   {"word": "feu", "reading": "fö", "meaning": "fogo", "image": "🔥"},
+   {"word": "cheveux", "reading": "chövö", "meaning": "cabelos", "image": "💇"}]},
+  {"symbol": "ou", "name": "ou", "hint_pt": "não é 'ou': soa 'u', como em 'tudo'", "examples": [
+   {"word": "loup", "reading": "lu", "meaning": "lobo", "image": "🐺"},
+   {"word": "poule", "reading": "pul", "meaning": "galinha", "image": "🐔"},
+   {"word": "soupe", "reading": "sup", "meaning": "sopa", "image": "🍲"},
+   {"word": "bouche", "reading": "buch", "meaning": "boca", "image": "👄"}]},
+  {"symbol": "oi", "name": "oi", "hint_pt": "não é 'oi': soa 'uá'", "examples": [
+   {"word": "roi", "reading": "ruá", "meaning": "rei", "image": "👑"},
+   {"word": "poire", "reading": "puár", "meaning": "pera", "image": "🍐"},
+   {"word": "étoile", "reading": "etuál", "meaning": "estrela", "image": "⭐"},
+   {"word": "voiture", "reading": "vuatür", "meaning": "carro", "image": "🚗"}]},
+  {"symbol": "eau", "name": "eau", "hint_pt": "três letras, um som só: 'ô'", "examples": [
+   {"word": "bateau", "reading": "batô", "meaning": "barco", "image": "⛵"},
+   {"word": "gâteau", "reading": "gatô", "meaning": "bolo", "image": "🎂"},
+   {"word": "chapeau", "reading": "chapô", "meaning": "chapéu", "image": "🎩"},
+   {"word": "oiseau", "reading": "uazô", "meaning": "pássaro", "image": "🐦"}]},
+  {"symbol": "an", "name": "an / en", "hint_pt": "som de 'ã' fundo, sem fechar no 'n'", "examples": [
+   {"word": "enfant", "reading": "ãfã", "meaning": "criança", "image": "🧒"},
+   {"word": "dent", "reading": "dã", "meaning": "dente", "image": "🦷"},
+   {"word": "vent", "reading": "vã", "meaning": "vento", "image": "💨"},
+   {"word": "maman", "reading": "mamã", "meaning": "mamãe", "image": "👩"}]},
+  {"symbol": "on", "name": "on", "hint_pt": "som de 'õ', sem fechar no 'n'", "examples": [
+   {"word": "bonbon", "reading": "bõbõ", "meaning": "bala, doce", "image": "🍬"},
+   {"word": "pont", "reading": "põ", "meaning": "ponte", "image": "🌉"},
+   {"word": "poisson", "reading": "puassõ", "meaning": "peixe", "image": "🐟"},
+   {"word": "ballon", "reading": "balõ", "meaning": "bola, balão", "image": "🎈"}]},
+  {"symbol": "in", "name": "in / ain / un", "hint_pt": "som de 'ẽ' bem aberto, quase 'ã'", "examples": [
+   {"word": "pain", "reading": "pẽ", "meaning": "pão", "image": "🥖"},
+   {"word": "lapin", "reading": "lapẽ", "meaning": "coelho", "image": "🐰"},
+   {"word": "vin", "reading": "vẽ", "meaning": "vinho", "image": "🍷"},
+   {"word": "main", "reading": "mẽ", "meaning": "mão", "image": "✋"}]},
+  {"symbol": "r", "name": "r francês", "hint_pt": "na garganta, como o 'r' de 'carro' no Rio, mais suave", "examples": [
+   {"word": "rouge", "reading": "ruj", "meaning": "vermelho", "image": "🔴"},
+   {"word": "robe", "reading": "rób", "meaning": "vestido", "image": "👗"},
+   {"word": "Paris", "reading": "pari", "meaning": "Paris", "image": "🗼"},
+   {"word": "orange", "reading": "orãj", "meaning": "laranja", "image": "🍊"}]},
+  {"symbol": "j", "name": "j / ge", "hint_pt": "som de 'j' de 'janela', nunca 'dj'", "examples": [
+   {"word": "jardin", "reading": "jardẽ", "meaning": "jardim", "image": "🌳"},
+   {"word": "jaune", "reading": "jôn", "meaning": "amarelo", "image": "🟡"},
+   {"word": "plage", "reading": "plaj", "meaning": "praia", "image": "🏖️"},
+   {"word": "fromage", "reading": "fromaj", "meaning": "queijo", "image": "🧀"}]},
+  {"symbol": "ch", "name": "ch", "hint_pt": "som de 'ch' de 'chave', nunca 'tch'", "examples": [
+   {"word": "chat", "reading": "cha", "meaning": "gato", "image": "🐱"},
+   {"word": "chien", "reading": "chiẽ", "meaning": "cachorro", "image": "🐶"},
+   {"word": "chaise", "reading": "chéz", "meaning": "cadeira", "image": "🪑"},
+   {"word": "chocolat", "reading": "chocolá", "meaning": "chocolate", "image": "🍫"}]},
+  {"symbol": "ç", "name": "c cedilha", "hint_pt": "som de 's', como em português", "examples": [
+   {"word": "garçon", "reading": "garsõ", "meaning": "menino, garçom", "image": "👦"},
+   {"word": "leçon", "reading": "lesõ", "meaning": "lição", "image": "📖"},
+   {"word": "glaçon", "reading": "glasõ", "meaning": "cubo de gelo", "image": "🧊"},
+   {"word": "français", "reading": "frãssé", "meaning": "francês", "image": "🇫🇷"}]},
+  {"symbol": "gn", "name": "gn", "hint_pt": "som de 'nh', como em 'banho'", "examples": [
+   {"word": "montagne", "reading": "mõtanh", "meaning": "montanha", "image": "⛰️"},
+   {"word": "champignon", "reading": "chãpinhõ", "meaning": "cogumelo", "image": "🍄"},
+   {"word": "cygne", "reading": "sinh", "meaning": "cisne", "image": "🦢"},
+   {"word": "agneau", "reading": "anhô", "meaning": "cordeiro", "image": "🐑"}]},
+  {"symbol": "ill", "name": "ill / eil", "hint_pt": "quase sempre soa 'i' + 'lh' sem o 'l': 'iê'", "examples": [
+   {"word": "fille", "reading": "fiy", "meaning": "menina, filha", "image": "👧"},
+   {"word": "feuille", "reading": "föy", "meaning": "folha", "image": "🍃"},
+   {"word": "abeille", "reading": "abéy", "meaning": "abelha", "image": "🐝"},
+   {"word": "soleil", "reading": "solêy", "meaning": "sol", "image": "☀️"}]},
+  {"symbol": "qu", "name": "qu", "hint_pt": "som de 'k': o 'u' não se pronuncia", "examples": [
+   {"word": "quatre", "reading": "katr", "meaning": "quatro", "image": "4️⃣"},
+   {"word": "question", "reading": "késtiõ", "meaning": "pergunta", "image": "❓"},
+   {"word": "quai", "reading": "ké", "meaning": "plataforma do trem", "image": "🚉"},
+   {"word": "coq", "reading": "kók", "meaning": "galo", "image": "🐓"}]}
+ ]
+}

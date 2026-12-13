@@ -104,5 +104,67 @@
    "about": "Letras com formas só delas: ك, ل, م e ه.",
    "symbols": "كلمه"
   }
+ ],
+ "fr": [
+  {
+   "slug": "vogais-acento",
+   "title": "O e com acento",
+   "about": "Em francês o acento muda o som do e: é é fechado (ê), è é aberto (é). O ai também soa é.",
+   "symbols": [
+    "é",
+    "è",
+    "ai"
+   ]
+  },
+  {
+   "slug": "vogais-bico",
+   "title": "Vogais de bico",
+   "about": "Sons que o português não tem: faça a boca de u ou ô e diga i ou ê. Treine na frente do espelho.",
+   "symbols": [
+    "u",
+    "eu"
+   ]
+  },
+  {
+   "slug": "juntas",
+   "title": "Vogais que andam juntas",
+   "about": "Duas ou três letras viram um som só: ou é u, oi é uá, eau é ô.",
+   "symbols": [
+    "ou",
+    "oi",
+    "eau"
+   ]
+  },
+  {
+   "slug": "nasais",
+   "title": "Nasais",
+   "about": "O som sai pelo nariz e o n não aparece no fim. Parecidas com ã e õ do português.",
+   "symbols": [
+    "an",
+    "on",
+    "in"
+   ]
+  },
+  {
+   "slug": "consoantes",
+   "title": "Consoantes diferentes",
+   "about": "O r na garganta, o j e o ch sem o t na frente, e o ç, gn e qu que funcionam como no português.",
+   "symbols": [
+    "r",
+    "j",
+    "ch",
+    "ç",
+    "gn",
+    "qu"
+   ]
+  },
+  {
+   "slug": "ill",
+   "title": "O ill",
+   "about": "Na maioria das palavras ill e eil soam como um i curtinho no fim, sem o l.",
+   "symbols": [
+    "ill"
+   ]
+  }
  ]
 }

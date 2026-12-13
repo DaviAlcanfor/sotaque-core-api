@@ -191,3 +191,12 @@ def test_every_published_lesson_has_a_topic_and_the_api_sends_it(client: Client)
     assert by_slug["no-mercado-chines"] == "situacoes"
     assert by_slug["vocab-numeros"] == "dia-a-dia"
     assert by_slug["gramatica-ordem"] == "gramatica"
+
+
+def test_vocabulary_words_come_with_an_image(client: Client) -> None:
+    lesson = Lesson.objects.get(language_id="fr", slug="vocab-comida")
+    body = client.get(f"/api/v1/catalog/lessons/{lesson.pk}").json()
+
+    images = {e["text"]: e["image"] for e in body["expressions"]}
+    assert images["le pain"] == "🥖"
+    assert images["la pomme"] == "🍎"

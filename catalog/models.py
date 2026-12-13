@@ -103,6 +103,12 @@ class Expression(models.Model):
     translation_pt = models.CharField("tradução", max_length=200)
     romanization = models.CharField("romanização", max_length=200, blank=True)
     note_pt = models.CharField("nota", max_length=200, blank=True)
+    image = models.CharField(
+        "imagem",
+        max_length=16,
+        blank=True,
+        help_text="Emoji que mostra o significado (vocabulário). Vazio: sem imagem.",
+    )
     position = models.PositiveSmallIntegerField("ordem", default=0)
     # Lista de {"text", "role", "gloss", "romanization"?}: a frase em blocos, para colorir e montar.
     blocks = models.JSONField("blocos da frase", default=list, blank=True)
@@ -134,11 +140,13 @@ class Glyph(models.Model):
     example_word = models.CharField("palavra de exemplo", max_length=40, blank=True)
     example_reading = models.CharField("leitura do exemplo", max_length=40, blank=True)
     example_meaning = models.CharField("significado do exemplo", max_length=60, blank=True)
+    # Lista de {"word", "reading", "meaning", "image"}: mais exemplos, cada um com imagem (emoji).
+    examples = models.JSONField("exemplos", default=list, blank=True)
     group = models.CharField(
         "assunto",
         max_length=20,
         blank=True,
-        help_text="Chinês: assunto da lição (catalog/data/glyph_groups.json). Vazio: sem grupo.",
+        help_text="Assunto da lição (catalog/data/glyph_groups.json). Vazio: sem grupo.",
     )
     joins_next = models.BooleanField(
         "liga à seguinte", default=False, help_text="Árabe: tem forma inicial e medial."

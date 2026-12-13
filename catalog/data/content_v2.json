@@ -1985,6 +1985,300 @@
      "note_pt": ""
     }
    ]
+  },
+  {
+   "language": "zh",
+   "slug": "no-mercado-chines",
+   "title": "No mercado chinês",
+   "summary": "Perguntar preço, pedir e pagar.",
+   "position": 15,
+   "kind": "phrases",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "你好",
+     "romanization": "nǐ hǎo",
+     "translation_pt": "Oi, olá",
+     "note_pt": ""
+    },
+    {
+     "text": "请问",
+     "romanization": "qǐngwèn",
+     "translation_pt": "Com licença, uma pergunta",
+     "note_pt": "Abre qualquer pergunta com educação."
+    },
+    {
+     "text": "这个多少钱？",
+     "romanization": "zhège duōshao qián?",
+     "translation_pt": "Quanto custa isso?",
+     "note_pt": "Aponte para o produto."
+    },
+    {
+     "text": "有没有鸡蛋？",
+     "romanization": "yǒu méiyǒu jīdàn?",
+     "translation_pt": "Tem ovo?",
+     "note_pt": "有没有 = tem ou não tem. Troque 鸡蛋 pelo que quiser."
+    },
+    {
+     "text": "酱油在哪里？",
+     "romanization": "jiàngyóu zài nǎlǐ?",
+     "translation_pt": "Onde fica o molho de soja?",
+     "note_pt": ""
+    },
+    {
+     "text": "我要这个",
+     "romanization": "wǒ yào zhège",
+     "translation_pt": "Quero este",
+     "note_pt": ""
+    },
+    {
+     "text": "我要两个",
+     "romanization": "wǒ yào liǎng gè",
+     "translation_pt": "Quero dois",
+     "note_pt": "Com quantidade, 2 é 两 (liǎng), não 二."
+    },
+    {
+     "text": "还要别的吗？",
+     "romanization": "hái yào bié de ma?",
+     "translation_pt": "Vai querer mais alguma coisa?",
+     "note_pt": "Você vai OUVIR isso no caixa."
+    },
+    {
+     "text": "不要了，谢谢",
+     "romanization": "bú yào le, xièxie",
+     "translation_pt": "Só isso, obrigado",
+     "note_pt": ""
+    },
+    {
+     "text": "要袋子吗？",
+     "romanization": "yào dàizi ma?",
+     "translation_pt": "Quer sacola?",
+     "note_pt": "Outra que você vai ouvir."
+    },
+    {
+     "text": "可以刷卡吗？",
+     "romanization": "kěyǐ shuā kǎ ma?",
+     "translation_pt": "Posso pagar no cartão?",
+     "note_pt": ""
+    },
+    {
+     "text": "可以用Pix吗？",
+     "romanization": "kěyǐ yòng Pix ma?",
+     "translation_pt": "Posso pagar com Pix?",
+     "note_pt": ""
+    },
+    {
+     "text": "太贵了",
+     "romanization": "tài guì le",
+     "translation_pt": "Está muito caro",
+     "note_pt": ""
+    },
+    {
+     "text": "可以便宜一点吗？",
+     "romanization": "kěyǐ piányi yìdiǎn ma?",
+     "translation_pt": "Pode fazer um pouco mais barato?",
+     "note_pt": ""
+    },
+    {
+     "text": "请再说一遍",
+     "romanization": "qǐng zài shuō yí biàn",
+     "translation_pt": "Pode repetir, por favor?",
+     "note_pt": ""
+    },
+    {
+     "text": "我听不懂",
+     "romanization": "wǒ tīng bu dǒng",
+     "translation_pt": "Não entendi",
+     "note_pt": ""
+    },
+    {
+     "text": "谢谢，再见",
+     "romanization": "xièxie, zàijiàn",
+     "translation_pt": "Obrigado, tchau",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "zh",
+   "slug": "vocab-mercado",
+   "title": "O que tem no mercado",
+   "summary": "Os produtos mais comuns.",
+   "position": 16,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "米",
+     "romanization": "mǐ",
+     "translation_pt": "arroz (cru)",
+     "note_pt": ""
+    },
+    {
+     "text": "面条",
+     "romanization": "miàntiáo",
+     "translation_pt": "macarrão",
+     "note_pt": ""
+    },
+    {
+     "text": "豆腐",
+     "romanization": "dòufu",
+     "translation_pt": "tofu",
+     "note_pt": ""
+    },
+    {
+     "text": "鸡蛋",
+     "romanization": "jīdàn",
+     "translation_pt": "ovo",
+     "note_pt": ""
+    },
+    {
+     "text": "蔬菜",
+     "romanization": "shūcài",
+     "translation_pt": "verduras",
+     "note_pt": ""
+    },
+    {
+     "text": "水果",
+     "romanization": "shuǐguǒ",
+     "translation_pt": "frutas",
+     "note_pt": ""
+    },
+    {
+     "text": "饺子",
+     "romanization": "jiǎozi",
+     "translation_pt": "guioza",
+     "note_pt": ""
+    },
+    {
+     "text": "酱油",
+     "romanization": "jiàngyóu",
+     "translation_pt": "molho de soja",
+     "note_pt": ""
+    },
+    {
+     "text": "辣椒",
+     "romanization": "làjiāo",
+     "translation_pt": "pimenta",
+     "note_pt": ""
+    },
+    {
+     "text": "茶",
+     "romanization": "chá",
+     "translation_pt": "chá",
+     "note_pt": ""
+    },
+    {
+     "text": "猪肉",
+     "romanization": "zhūròu",
+     "translation_pt": "carne de porco",
+     "note_pt": ""
+    },
+    {
+     "text": "鸡肉",
+     "romanization": "jīròu",
+     "translation_pt": "frango",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "zh",
+   "slug": "vocab-numeros",
+   "title": "Números e preços",
+   "summary": "Entender o preço que te falarem.",
+   "position": 17,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "一",
+     "romanization": "yī",
+     "translation_pt": "um",
+     "note_pt": ""
+    },
+    {
+     "text": "二",
+     "romanization": "èr",
+     "translation_pt": "dois",
+     "note_pt": ""
+    },
+    {
+     "text": "两",
+     "romanization": "liǎng",
+     "translation_pt": "dois (quantidade)",
+     "note_pt": ""
+    },
+    {
+     "text": "三",
+     "romanization": "sān",
+     "translation_pt": "três",
+     "note_pt": ""
+    },
+    {
+     "text": "四",
+     "romanization": "sì",
+     "translation_pt": "quatro",
+     "note_pt": ""
+    },
+    {
+     "text": "五",
+     "romanization": "wǔ",
+     "translation_pt": "cinco",
+     "note_pt": ""
+    },
+    {
+     "text": "六",
+     "romanization": "liù",
+     "translation_pt": "seis",
+     "note_pt": ""
+    },
+    {
+     "text": "七",
+     "romanization": "qī",
+     "translation_pt": "sete",
+     "note_pt": ""
+    },
+    {
+     "text": "八",
+     "romanization": "bā",
+     "translation_pt": "oito",
+     "note_pt": ""
+    },
+    {
+     "text": "九",
+     "romanization": "jiǔ",
+     "translation_pt": "nove",
+     "note_pt": ""
+    },
+    {
+     "text": "十",
+     "romanization": "shí",
+     "translation_pt": "dez",
+     "note_pt": ""
+    },
+    {
+     "text": "二十五",
+     "romanization": "èrshíwǔ",
+     "translation_pt": "vinte e cinco",
+     "note_pt": "2 dezenas + 5."
+    },
+    {
+     "text": "一百",
+     "romanization": "yìbǎi",
+     "translation_pt": "cem",
+     "note_pt": ""
+    },
+    {
+     "text": "十五块",
+     "romanization": "shíwǔ kuài",
+     "translation_pt": "quinze (reais)",
+     "note_pt": "块 é o jeito falado de dizer a unidade de dinheiro."
+    }
+   ]
   }
  ],
  "more": [
@@ -2565,6 +2859,424 @@
    "example_word": "notte",
    "example_reading": "nót-te",
    "example_meaning": "noite"
+  },
+  {
+   "language": "zh",
+   "position": 25,
+   "symbol": "四",
+   "name": "sì",
+   "hint_pt": "quatro",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 26,
+   "symbol": "五",
+   "name": "wǔ",
+   "hint_pt": "cinco",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 27,
+   "symbol": "六",
+   "name": "liù",
+   "hint_pt": "seis",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 28,
+   "symbol": "七",
+   "name": "qī",
+   "hint_pt": "sete",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 29,
+   "symbol": "八",
+   "name": "bā",
+   "hint_pt": "oito",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 30,
+   "symbol": "九",
+   "name": "jiǔ",
+   "hint_pt": "nove",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 31,
+   "symbol": "百",
+   "name": "bǎi",
+   "hint_pt": "cem",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 32,
+   "symbol": "两",
+   "name": "liǎng",
+   "hint_pt": "dois (quantidade)",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 33,
+   "symbol": "个",
+   "name": "gè",
+   "hint_pt": "classificador geral (um, uma unidade)",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 34,
+   "symbol": "这",
+   "name": "zhè",
+   "hint_pt": "este, esta",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 35,
+   "symbol": "那",
+   "name": "nà",
+   "hint_pt": "aquele, aquela",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 36,
+   "symbol": "不",
+   "name": "bù",
+   "hint_pt": "não",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 37,
+   "symbol": "是",
+   "name": "shì",
+   "hint_pt": "ser",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 38,
+   "symbol": "有",
+   "name": "yǒu",
+   "hint_pt": "ter",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 39,
+   "symbol": "要",
+   "name": "yào",
+   "hint_pt": "querer",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 40,
+   "symbol": "买",
+   "name": "mǎi",
+   "hint_pt": "comprar",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 41,
+   "symbol": "卖",
+   "name": "mài",
+   "hint_pt": "vender",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 42,
+   "symbol": "钱",
+   "name": "qián",
+   "hint_pt": "dinheiro",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 43,
+   "symbol": "块",
+   "name": "kuài",
+   "hint_pt": "unidade de dinheiro (falado)",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 44,
+   "symbol": "多",
+   "name": "duō",
+   "hint_pt": "muito",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 45,
+   "symbol": "少",
+   "name": "shǎo",
+   "hint_pt": "pouco",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 46,
+   "symbol": "米",
+   "name": "mǐ",
+   "hint_pt": "arroz",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 47,
+   "symbol": "面",
+   "name": "miàn",
+   "hint_pt": "macarrão, farinha",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 48,
+   "symbol": "肉",
+   "name": "ròu",
+   "hint_pt": "carne",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 49,
+   "symbol": "鱼",
+   "name": "yú",
+   "hint_pt": "peixe",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 50,
+   "symbol": "菜",
+   "name": "cài",
+   "hint_pt": "verdura, prato",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 51,
+   "symbol": "果",
+   "name": "guǒ",
+   "hint_pt": "fruta",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 52,
+   "symbol": "茶",
+   "name": "chá",
+   "hint_pt": "chá",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 53,
+   "symbol": "吃",
+   "name": "chī",
+   "hint_pt": "comer",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 54,
+   "symbol": "喝",
+   "name": "hē",
+   "hint_pt": "beber",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 55,
+   "symbol": "店",
+   "name": "diàn",
+   "hint_pt": "loja",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 56,
+   "symbol": "门",
+   "name": "mén",
+   "hint_pt": "porta",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 57,
+   "symbol": "天",
+   "name": "tiān",
+   "hint_pt": "dia, céu",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 58,
+   "symbol": "上",
+   "name": "shàng",
+   "hint_pt": "em cima",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 59,
+   "symbol": "下",
+   "name": "xià",
+   "hint_pt": "embaixo",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 60,
+   "symbol": "吗",
+   "name": "ma",
+   "hint_pt": "partícula de pergunta",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 61,
+   "symbol": "谢",
+   "name": "xiè",
+   "hint_pt": "agradecer",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
+  },
+  {
+   "language": "zh",
+   "position": 62,
+   "symbol": "请",
+   "name": "qǐng",
+   "hint_pt": "por favor",
+   "example_word": "",
+   "example_reading": "",
+   "example_meaning": "",
+   "joins_next": false
   }
  ]
 }

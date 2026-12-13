@@ -130,6 +130,10 @@ GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
 SOCIALACCOUNT_PROVIDERS = {
     "google": {"APPS": [{"client_id": GOOGLE_CLIENT_ID}] if GOOGLE_CLIENT_ID else []}
 }
+# Quem já tem conta com e-mail e senha e entra com o Google cai na mesma conta, em vez de travar
+# num cadastro pela metade. Só vale quando o Google confirma o e-mail (email_verified).
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
 
 HEADLESS_ONLY = True
 HEADLESS_CLIENTS = ("app",)

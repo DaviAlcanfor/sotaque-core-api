@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 from typing import Literal
 
 from ninja import Field, ModelSchema, Schema
@@ -22,6 +22,7 @@ class MeOut(Schema):
     email: str
     first_name: str
     interests: list[str]
+    interest_details: dict[str, list[str]]
     chat_linked: bool
     enrollments: list[EnrollmentOut]
 
@@ -59,11 +60,19 @@ class ChatMessageOut(ModelSchema):
 
     class Meta:
         model = ChatMessage
-        fields = ("id", "role", "text", "created_at")
+        fields = ("id", "role", "text", "created_at", "session")
 
 
 class ChatMessageIn(Schema):
     text: str = Field(min_length=1, max_length=2000)
+    session: int | None = Field(default=None, ge=1)  # sem ela, segue a última conversa
+
+
+class ChatSessionOut(Schema):
+    session: int
+    title: str  # o começo da primeira fala do aluno
+    started_at: datetime
+    messages: int
 
 
 class LiveLineIn(Schema):
@@ -170,3 +179,41 @@ class AlphabetTrackOut(Schema):
     learned: int
     total: int
     lessons: list[AlphabetLessonOut]
+
+
+class OwnCardIn(Schema):
+    """Cartão que o próprio aluno escreve."""
+
+    front: str = Field(min_length=1, max_length=200)
+    back: str = Field(min_length=1, max_length=200)
+
+
+class ChoiceQuestionOut(Schema):
+    area: Literal["reading", "vocabulary"]
+    number: int
+    text: str
+    question: str
+    options: list[str]
+
+
+class PlacementTestOut(Schema):
+    choices: list[ChoiceQuestionOut]
+    writing: list[str]
+    speaking: list[str]
+
+
+class SpeakingOut(Schema):
+    heard: str
+    score: int
+
+
+class PlacementIn(Schema):
+    reading: list[str] = Field(max_length=10)  # o texto da opção escolhida, na ordem
+    vocabulary: list[str] = Field(max_length=10)
+    writing: list[str] = Field(max_length=4)
+    speaking: list[int] = Field(max_length=4)  # as notas que a rota de fala devolveu
+
+
+class PlacementOut(Schema):
+    level: str
+    scores: dict[str, int]

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from allauth.headless.contrib.ninja.security import x_session_token_auth
 from django.db import transaction
+from django.db.models import Count, Max, Min
 from django.http import HttpRequest
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -14,9 +15,23 @@ from ninja.errors import HttpError
 from accounts.models import User
 from analytics.events import Properties, app_event, pseudonym, record_all
 from analytics.models import EventType
-from catalog.models import Expression, Language
+from catalog.models import Expression, Language, Lesson
 from learning.alphabet import AlphabetTrack, LessonLockedError, alphabet_track, complete_lesson
-from learning.models import ChatMessage, DailyMission, Enrollment, ReviewCard
+from learning.models import (
+    ChatMessage,
+    DailyMission,
+    Enrollment,
+    PlacementResult,
+    ReviewCard,
+)
+from learning.placement import (
+    PlacementTest,
+    choice_score,
+    placement_test,
+    speaking_score,
+    suggested_level,
+    writing_score,
+)
 from learning.progress import LessonProgress, Progress, lesson_progress, progress, record_study
 from learning.quiz import QuizQuestion, build_quiz
 from learning.schemas import (
@@ -25,6 +40,7 @@ from learning.schemas import (
     CaptionOut,
     ChatMessageIn,
     ChatMessageOut,
+    ChatSessionOut,
     ChatTurnOut,
     CorrectionOut,
     DueReviewsOut,
@@ -35,10 +51,15 @@ from learning.schemas import (
     LiveTranscriptIn,
     MeOut,
     MissionOut,
+    OwnCardIn,
+    PlacementIn,
+    PlacementOut,
+    PlacementTestOut,
     ProgressOut,
     QuizQuestionOut,
     ReviewAnswerIn,
     ReviewCardOut,
+    SpeakingOut,
 )
 from learning.srs import BOX_INTERVALS, FIRST_BOX, needs_mnemonic, schedule
 from learning.tutor import (
@@ -139,6 +160,125 @@ def save_expression(request: HttpRequest, expression_id: int) -> ReviewCard:
     return card
 
 
+@router.post("/lessons/{lesson_id}/cards", response=list[ReviewCardOut])
+def save_lesson(request: HttpRequest, lesson_id: int) -> list[ReviewCard]:
+    """Abrir a lição guarda tudo dela para revisar; repetir não duplica."""
+    lessons = Lesson.objects.filter(is_published=True)
+    lesson = get_object_or_404(lessons, id=lesson_id)
+    user = current_user(request)
+    ReviewCard.objects.bulk_create(
+        (new_card(user, expression, lesson.language_id) for expression in lesson.expressions.all()),
+        ignore_conflicts=True,
+    )
+    return list(ReviewCard.objects.filter(user=user, expression__lesson=lesson))
+
+
+def new_card(user: User, expression: Expression, language_id: str) -> ReviewCard:
+    return ReviewCard(
+        user=user,
+        expression=expression,
+        language_id=language_id,
+        front=expression.text,
+        back=expression.translation_pt,
+        note=expression.note_pt,
+        box=FIRST_BOX,
+        due_at=timezone.now() + BOX_INTERVALS[FIRST_BOX],
+    )
+
+
+@router.get("/reviews", response=DueReviewsOut)
+def all_due_reviews(request: HttpRequest) -> DueReviews:
+    """A revisão geral: o que venceu em todos os idiomas, do mais atrasado ao mais novo."""
+    due = ReviewCard.objects.filter(user=current_user(request), due_at__lte=timezone.now())
+    return DueReviews(due_total=due.count(), cards=list(due[:DUE_BATCH]))
+
+
+@router.get("/languages/{code}/cards", response=list[ReviewCardOut])
+def list_cards(request: HttpRequest, code: str) -> list[ReviewCard]:
+    """O baralho do aluno nesse idioma, do mais novo ao mais antigo."""
+    cards = ReviewCard.objects.filter(user=current_user(request), language_id=code)
+    return list(cards.order_by("-created_at", "-id"))
+
+
+@router.post("/languages/{code}/cards", response=ReviewCardOut)
+def create_card(request: HttpRequest, code: str, payload: OwnCardIn) -> ReviewCard:
+    user = current_user(request)
+    get_object_or_404(Enrollment, user=user, language_id=code)
+    return ReviewCard.objects.create(
+        user=user,
+        language_id=code,
+        front=payload.front,
+        back=payload.back,
+        due_at=timezone.now(),
+    )
+
+
+@router.delete("/cards/{card_id}", response={204: None})
+def delete_card(request: HttpRequest, card_id: int) -> tuple[int, None]:
+    get_object_or_404(ReviewCard, id=card_id, user=current_user(request)).delete()
+    return 204, None
+
+
+@router.get("/languages/{code}/placement", response=PlacementTestOut)
+def get_placement(request: HttpRequest, code: str) -> PlacementTest:
+    get_object_or_404(Language, code=code, is_available=True)
+    return placement_test(code)
+
+
+@router.post("/languages/{code}/placement/speaking/{number}", response=SpeakingOut)
+def grade_speaking(
+    request: HttpRequest, code: str, number: int, audio: File[UploadedFile]
+) -> SpeakingOut:
+    """O aluno leu a frase `number` em voz alta."""
+    get_object_or_404(Language, code=code, is_available=True)
+    sentences = placement_test(code).speaking
+    if not 0 <= number < len(sentences):
+        raise HttpError(404, "Essa frase não existe.")
+    if audio.size is None or audio.size > MAX_AUDIO_BYTES:
+        raise HttpError(413, "Áudio grande demais (máximo de 10 MB).")
+    try:
+        heard = transcribe(code, audio.name or "audio.m4a", audio.read())
+    except NoSpeechError:
+        return SpeakingOut(heard="", score=0)
+    except TutorUnavailableError as exc:
+        raise HttpError(503, "Não consegui ouvir agora. Tente de novo.") from exc
+
+    return SpeakingOut(heard=heard, score=speaking_score(sentences[number], heard))
+
+
+@router.post("/languages/{code}/placement", response=PlacementOut)
+def submit_placement(request: HttpRequest, code: str, payload: PlacementIn) -> PlacementResult:
+    """Corrige o teste, guarda o perfil por área e já matricula no nível sugerido."""
+    user = current_user(request)
+    language = get_object_or_404(Language, code=code, is_available=True)
+    scores = {
+        "reading": choice_score(code, "reading", payload.reading),
+        "vocabulary": choice_score(code, "vocabulary", payload.vocabulary),
+    }
+
+    written = [line for line in payload.writing if line.strip()]
+    expected = len(placement_test(code).writing)
+    try:
+        corrections = (
+            correct_call(
+                CallCorrectionIn(language=code, level="B1", learner_name="", lines=written)
+            )
+            if written
+            else []
+        )
+        scores["writing"] = writing_score(payload.writing, corrections, expected)
+    except TutorUnavailableError:
+        logger.warning("nivelamento sem a nota de escrita: o tutor não respondeu")
+
+    if payload.speaking:  # pulou a fala (sem microfone): a área fica de fora
+        clamped = [min(100, max(0, score)) for score in payload.speaking]
+        scores["speaking"] = round(sum(clamped) / len(clamped))
+
+    level = suggested_level(scores)
+    Enrollment.objects.update_or_create(user=user, language=language, defaults={"level": level})
+    return PlacementResult.objects.create(user=user, language=language, scores=scores, level=level)
+
+
 @router.get("/languages/{code}/reviews", response=DueReviewsOut)
 def due_reviews(request: HttpRequest, code: str) -> DueReviews:
     due = ReviewCard.objects.filter(
@@ -199,12 +339,17 @@ def get_lesson_progress(request: HttpRequest, code: str) -> list[LessonProgress]
 
 
 @router.get("/languages/{code}/quiz", response=list[QuizQuestionOut])
-def get_quiz(request: HttpRequest, code: str) -> list[QuizQuestion]:
+def get_quiz(
+    request: HttpRequest,
+    code: str,
+    lesson_id: int | None = None,
+    expression_id: int | None = None,
+) -> list[QuizQuestion]:
     """Até 5 perguntas dos cartões do aluno; a resposta vai para POST /me/reviews/{card_id}."""
     user = current_user(request)
     get_object_or_404(Enrollment, user=user, language_id=code)
 
-    return build_quiz(user, code)
+    return build_quiz(user, code, lesson_id=lesson_id, expression_id=expression_id)
 
 
 @router.get("/languages/{code}/alphabet", response=AlphabetTrackOut)
@@ -244,6 +389,7 @@ def get_mission(request: HttpRequest, code: str) -> DailyMission:
         level=enrollment.level,
         learner_name=user.first_name,
         interests=user.interests,
+        interest_details=user.interest_details,
     )
     try:
         plan = ask_mission(context)
@@ -272,10 +418,43 @@ class ChatTurn:
     mission_completed: bool = False
 
 
+def last_session(user: User, code: str) -> int:
+    mine = ChatMessage.objects.filter(user=user, language_id=code)
+    return int(mine.aggregate(last=Max("session"))["last"] or 1)
+
+
+@router.get("/languages/{code}/chat/sessions", response=list[ChatSessionOut])
+def chat_sessions(request: HttpRequest, code: str) -> list[ChatSessionOut]:
+    """As conversas do aluno nesse idioma, da mais nova para a mais antiga."""
+    mine = ChatMessage.objects.filter(user=current_user(request), language_id=code)
+    totals = mine.values("session").annotate(started_at=Min("created_at"), messages=Count("id"))
+    # A primeira fala do aluno em cada conversa vira o título.
+    titles: dict[int, str] = {}
+    for session, text in mine.filter(role="user").values_list("session", "text"):
+        titles.setdefault(session, text[:60])
+    return [
+        ChatSessionOut(title=titles.get(row["session"], ""), **row)
+        for row in totals.order_by("-session")
+    ]
+
+
+@router.get("/languages/{code}/chat/search", response=list[ChatMessageOut])
+def search_chat(request: HttpRequest, code: str, q: str) -> list[ChatMessage]:
+    """Onde uma palavra apareceu, em qualquer conversa; as mais novas primeiro."""
+    term = q.strip()[:100]
+    if not term:
+        return []
+    mine = ChatMessage.objects.filter(user=current_user(request), language_id=code)
+    return list(mine.filter(text__icontains=term).order_by("-created_at", "-id")[:CHAT_PAGE])
+
+
 @router.get("/languages/{code}/chat", response=list[ChatMessageOut])
-def chat_history(request: HttpRequest, code: str) -> list[ChatMessage]:
+def chat_history(request: HttpRequest, code: str, session: int | None = None) -> list[ChatMessage]:
     """As últimas falas da conversa nesse idioma, da mais antiga para a mais nova."""
-    recent = ChatMessage.objects.filter(user=current_user(request), language_id=code)
+    user = current_user(request)
+    recent = ChatMessage.objects.filter(
+        user=user, language_id=code, session=session or last_session(user, code)
+    )
     return list(reversed(recent.order_by("-created_at", "-id")[:CHAT_PAGE]))
 
 
@@ -285,11 +464,13 @@ def send_chat(request: HttpRequest, code: str, payload: ChatMessageIn) -> ChatTu
     user = current_user(request)
     enrollment = get_object_or_404(Enrollment, user=user, language_id=code)
 
-    return chat_turn(enrollment, payload.text, kind="text")
+    return chat_turn(enrollment, payload.text, kind="text", session=payload.session)
 
 
 @router.post("/languages/{code}/chat/audio", response=ChatTurnOut)
-def send_chat_audio(request: HttpRequest, code: str, audio: File[UploadedFile]) -> ChatTurn:
+def send_chat_audio(
+    request: HttpRequest, code: str, audio: File[UploadedFile], session: int | None = None
+) -> ChatTurn:
     """O mesmo turno, falado: o agent-api transcreve e a transcrição vira a fala do aluno."""
     enrollment = get_object_or_404(Enrollment, user=current_user(request), language_id=code)
     if audio.size is None or audio.size > MAX_AUDIO_BYTES:
@@ -302,7 +483,7 @@ def send_chat_audio(request: HttpRequest, code: str, audio: File[UploadedFile]) 
     except TutorUnavailableError as exc:
         raise HttpError(503, "O tutor não respondeu. Tente de novo.") from exc
 
-    return chat_turn(enrollment, text[:2000], kind="audio", audio_bytes=audio.size)
+    return chat_turn(enrollment, text[:2000], kind="audio", audio_bytes=audio.size, session=session)
 
 
 @router.post("/languages/{code}/live", response=LiveSessionOut)
@@ -316,6 +497,7 @@ def start_live(request: HttpRequest, code: str) -> LiveSession:
         level=enrollment.level,
         learner_name=user.first_name,
         interests=user.interests,
+        interest_details=user.interest_details,
         safety_id=pseudonym("app", str(user.pk)),
     )
     try:
@@ -346,8 +528,11 @@ def save_live_transcript(
     said = sum(line.role == ChatMessage.Role.USER for line in payload.lines)
 
     with transaction.atomic():
+        session = last_session(user, code)
         saved = ChatMessage.objects.bulk_create(
-            ChatMessage(user=user, language_id=code, role=line.role, text=line.text)
+            ChatMessage(
+                user=user, language_id=code, role=line.role, text=line.text, session=session
+            )
             for line in payload.lines
         )
         record_study(user, code, messages=said)
@@ -377,6 +562,7 @@ def correct_live_call(enrollment: Enrollment, lines: list[ChatMessage]) -> list[
         level=enrollment.level,
         learner_name=user.first_name,
         interests=user.interests,
+        interest_details=user.interest_details,
         lines=[m.text for m in lines],
     )
     try:
@@ -407,16 +593,23 @@ def correct_live_call(enrollment: Enrollment, lines: list[ChatMessage]) -> list[
 
 
 def chat_turn(
-    enrollment: Enrollment, text: str, kind: str, audio_bytes: int | None = None
+    enrollment: Enrollment,
+    text: str,
+    kind: str,
+    audio_bytes: int | None = None,
+    session: int | None = None,
 ) -> ChatTurn:
     user, code = enrollment.user, enrollment.language_id
-    recent = ChatMessage.objects.filter(user=user, language_id=code).order_by("-created_at", "-id")
+    session = session or last_session(user, code)
+    mine = ChatMessage.objects.filter(user=user, language_id=code, session=session)
+    recent = mine.order_by("-created_at", "-id")
     history = [HistoryLine(role=m.role, text=m.text) for m in reversed(recent[:HISTORY_LIMIT])]
     context = TurnContext(
         language=code,
         level=enrollment.level,
         learner_name=user.first_name,
         interests=user.interests,
+        interest_details=user.interest_details,
         history=history,
         text=text,
     )
@@ -429,10 +622,15 @@ def chat_turn(
     corrections = [c.model_dump() for c in proposal.corrections]
     with transaction.atomic():
         sent = ChatMessage.objects.create(
-            user=user, language_id=code, role="user", text=text, corrections=corrections
+            user=user,
+            language_id=code,
+            session=session,
+            role="user",
+            text=text,
+            corrections=corrections,
         )
         reply = ChatMessage.objects.create(
-            user=user, language_id=code, role="assistant", text=proposal.reply
+            user=user, language_id=code, session=session, role="assistant", text=proposal.reply
         )
         cards_from_corrections(user, code, proposal.corrections)
         record_study(user, code, messages=1)

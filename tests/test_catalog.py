@@ -25,18 +25,24 @@ def test_lists_the_six_seeded_languages_in_order(client: Client) -> None:
     assert arabic["writing_system"] == "different_alphabet"
 
 
+def phrase_slugs(lessons: list[dict[str, str]]) -> list[str]:
+    return [lesson["slug"] for lesson in lessons if lesson["kind"] == "phrases"]
+
+
 def test_lists_only_published_lessons(client: Client) -> None:
     Lesson.objects.create(language_id="fr", slug="rascunho", title="Rascunho")
 
     lessons = client.get("/api/v1/catalog/languages/fr/lessons").json()
 
-    assert [lesson["slug"] for lesson in lessons] == SEEDED_SLUGS
+    assert phrase_slugs(lessons) == SEEDED_SLUGS
+    assert "rascunho" not in {lesson["slug"] for lesson in lessons}
 
 
 def test_every_language_has_seeded_lessons(client: Client) -> None:
     for code in ("en", "fr", "es", "it", "zh", "ar"):
         lessons = client.get(f"/api/v1/catalog/languages/{code}/lessons").json()
-        assert [lesson["slug"] for lesson in lessons] == SEEDED_SLUGS
+        extra = ["no-mercado-chines"] if code == "zh" else []
+        assert phrase_slugs(lessons) == SEEDED_SLUGS + extra
 
 
 def test_lesson_detail_brings_language_and_expressions(client: Client) -> None:

@@ -22,6 +22,12 @@ class WritingSystem(models.TextChoices):
     DIFFERENT = "different_alphabet", "Outro alfabeto"
 
 
+class LessonKind(models.TextChoices):
+    PHRASES = "phrases", "Frases"
+    VOCABULARY = "vocabulary", "Vocabulário"
+    GRAMMAR = "grammar", "Gramática"
+
+
 class Language(models.Model):
     code = models.CharField("código", max_length=2, primary_key=True)
     name_pt = models.CharField("nome", max_length=40)
@@ -53,6 +59,10 @@ class Lesson(models.Model):
     summary = models.CharField("resumo", max_length=200, blank=True)
     level = models.CharField("nível", max_length=2, choices=CefrLevel.choices, default=CefrLevel.A1)
     position = models.PositiveSmallIntegerField("ordem", default=0)
+    kind = models.CharField(
+        "tipo", max_length=10, choices=LessonKind.choices, default=LessonKind.PHRASES
+    )
+    body_pt = models.TextField("explicação", blank=True, help_text="Gramática: a regra.")
     is_published = models.BooleanField("publicada", default=False)
 
     class Meta:
@@ -78,6 +88,8 @@ class Expression(models.Model):
     romanization = models.CharField("romanização", max_length=200, blank=True)
     note_pt = models.CharField("nota", max_length=200, blank=True)
     position = models.PositiveSmallIntegerField("ordem", default=0)
+    # Lista de {"text", "role", "gloss", "romanization"?}: a frase em blocos, para colorir e montar.
+    blocks = models.JSONField("blocos da frase", default=list, blank=True)
 
     class Meta:
         ordering = ("lesson", "position", "id")

@@ -76,11 +76,11 @@ def test_the_track_needs_the_enrollment(client: Client, session_token: str) -> N
     assert client.get(URL, headers=auth(session_token)).status_code == 404
 
 
-def test_a_latin_language_has_an_empty_track(client: Client, session_token: str) -> None:
+def test_a_latin_language_has_a_sound_track(client: Client, session_token: str) -> None:
     client.put(
         "/api/v1/me/languages/fr", {"level": "A1"}, "application/json", headers=auth(session_token)
     )
 
     body = client.get("/api/v1/me/languages/fr/alphabet", headers=auth(session_token)).json()
 
-    assert body == {"learned": 0, "total": 0, "lessons": []}
+    assert body["total"] == 9 and body["lessons"][0]["state"] == "current"

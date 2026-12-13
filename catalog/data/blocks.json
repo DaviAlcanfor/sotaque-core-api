@@ -1,0 +1,1586 @@
+[
+ {
+  "language": "zh",
+  "text": "我喝茶。",
+  "blocks": [
+   {
+    "text": "我",
+    "role": "subject",
+    "gloss": "eu",
+    "romanization": "wǒ"
+   },
+   {
+    "text": "喝",
+    "role": "verb",
+    "gloss": "bebo",
+    "romanization": "hē"
+   },
+   {
+    "text": "茶",
+    "role": "object",
+    "gloss": "chá",
+    "romanization": "chá"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "我今天喝茶。",
+  "blocks": [
+   {
+    "text": "我",
+    "role": "subject",
+    "gloss": "eu",
+    "romanization": "wǒ"
+   },
+   {
+    "text": "今天",
+    "role": "time",
+    "gloss": "hoje",
+    "romanization": "jīntiān"
+   },
+   {
+    "text": "喝",
+    "role": "verb",
+    "gloss": "bebo",
+    "romanization": "hē"
+   },
+   {
+    "text": "茶",
+    "role": "object",
+    "gloss": "chá",
+    "romanization": "chá"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "我在家喝茶。",
+  "blocks": [
+   {
+    "text": "我",
+    "role": "subject",
+    "gloss": "eu",
+    "romanization": "wǒ"
+   },
+   {
+    "text": "在",
+    "role": "preposition",
+    "gloss": "em",
+    "romanization": "zài"
+   },
+   {
+    "text": "家",
+    "role": "place",
+    "gloss": "casa",
+    "romanization": "jiā"
+   },
+   {
+    "text": "喝",
+    "role": "verb",
+    "gloss": "bebo",
+    "romanization": "hē"
+   },
+   {
+    "text": "茶",
+    "role": "object",
+    "gloss": "chá",
+    "romanization": "chá"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "他明天去北京。",
+  "blocks": [
+   {
+    "text": "他",
+    "role": "subject",
+    "gloss": "ele",
+    "romanization": "tā"
+   },
+   {
+    "text": "明天",
+    "role": "time",
+    "gloss": "amanhã",
+    "romanization": "míngtiān"
+   },
+   {
+    "text": "去",
+    "role": "verb",
+    "gloss": "vai",
+    "romanization": "qù"
+   },
+   {
+    "text": "北京",
+    "role": "place",
+    "gloss": "Pequim",
+    "romanization": "Běijīng"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "你好吗？",
+  "blocks": [
+   {
+    "text": "你",
+    "role": "subject",
+    "gloss": "você",
+    "romanization": "nǐ"
+   },
+   {
+    "text": "好",
+    "role": "adjective",
+    "gloss": "bem",
+    "romanization": "hǎo"
+   },
+   {
+    "text": "吗",
+    "role": "particle",
+    "gloss": "pergunta?",
+    "romanization": "ma"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "你是学生吗？",
+  "blocks": [
+   {
+    "text": "你",
+    "role": "subject",
+    "gloss": "você",
+    "romanization": "nǐ"
+   },
+   {
+    "text": "是",
+    "role": "verb",
+    "gloss": "é",
+    "romanization": "shì"
+   },
+   {
+    "text": "学生",
+    "role": "noun",
+    "gloss": "estudante",
+    "romanization": "xuésheng"
+   },
+   {
+    "text": "吗",
+    "role": "particle",
+    "gloss": "pergunta?",
+    "romanization": "ma"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "这是什么？",
+  "blocks": [
+   {
+    "text": "这",
+    "role": "subject",
+    "gloss": "isto",
+    "romanization": "zhè"
+   },
+   {
+    "text": "是",
+    "role": "verb",
+    "gloss": "é",
+    "romanization": "shì"
+   },
+   {
+    "text": "什么",
+    "role": "question",
+    "gloss": "o quê",
+    "romanization": "shénme"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "你去哪儿？",
+  "blocks": [
+   {
+    "text": "你",
+    "role": "subject",
+    "gloss": "você",
+    "romanization": "nǐ"
+   },
+   {
+    "text": "去",
+    "role": "verb",
+    "gloss": "vai",
+    "romanization": "qù"
+   },
+   {
+    "text": "哪儿",
+    "role": "question",
+    "gloss": "onde",
+    "romanization": "nǎr"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "一个人",
+  "blocks": [
+   {
+    "text": "一",
+    "role": "number",
+    "gloss": "um",
+    "romanization": "yí"
+   },
+   {
+    "text": "个",
+    "role": "classifier",
+    "gloss": "classificador",
+    "romanization": "ge"
+   },
+   {
+    "text": "人",
+    "role": "noun",
+    "gloss": "pessoa",
+    "romanization": "rén"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "两杯咖啡",
+  "blocks": [
+   {
+    "text": "两",
+    "role": "number",
+    "gloss": "dois",
+    "romanization": "liǎng"
+   },
+   {
+    "text": "杯",
+    "role": "classifier",
+    "gloss": "xícara",
+    "romanization": "bēi"
+   },
+   {
+    "text": "咖啡",
+    "role": "noun",
+    "gloss": "café",
+    "romanization": "kāfēi"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "三本书",
+  "blocks": [
+   {
+    "text": "三",
+    "role": "number",
+    "gloss": "três",
+    "romanization": "sān"
+   },
+   {
+    "text": "本",
+    "role": "classifier",
+    "gloss": "volume",
+    "romanization": "běn"
+   },
+   {
+    "text": "书",
+    "role": "noun",
+    "gloss": "livro",
+    "romanization": "shū"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "一张票",
+  "blocks": [
+   {
+    "text": "一",
+    "role": "number",
+    "gloss": "um",
+    "romanization": "yì"
+   },
+   {
+    "text": "张",
+    "role": "classifier",
+    "gloss": "folha",
+    "romanization": "zhāng"
+   },
+   {
+    "text": "票",
+    "role": "noun",
+    "gloss": "bilhete",
+    "romanization": "piào"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "这个多少钱？",
+  "blocks": [
+   {
+    "text": "这个",
+    "role": "subject",
+    "gloss": "este",
+    "romanization": "zhège"
+   },
+   {
+    "text": "多少",
+    "role": "question",
+    "gloss": "quanto",
+    "romanization": "duōshao"
+   },
+   {
+    "text": "钱",
+    "role": "noun",
+    "gloss": "dinheiro",
+    "romanization": "qián"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "有没有鸡蛋？",
+  "blocks": [
+   {
+    "text": "有没有",
+    "role": "verb",
+    "gloss": "tem ou não",
+    "romanization": "yǒu méiyǒu"
+   },
+   {
+    "text": "鸡蛋",
+    "role": "object",
+    "gloss": "ovo",
+    "romanization": "jīdàn"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "酱油在哪里？",
+  "blocks": [
+   {
+    "text": "酱油",
+    "role": "subject",
+    "gloss": "shoyu",
+    "romanization": "jiàngyóu"
+   },
+   {
+    "text": "在",
+    "role": "verb",
+    "gloss": "está",
+    "romanization": "zài"
+   },
+   {
+    "text": "哪里",
+    "role": "question",
+    "gloss": "onde",
+    "romanization": "nǎlǐ"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "我要这个",
+  "blocks": [
+   {
+    "text": "我",
+    "role": "subject",
+    "gloss": "eu",
+    "romanization": "wǒ"
+   },
+   {
+    "text": "要",
+    "role": "verb",
+    "gloss": "quero",
+    "romanization": "yào"
+   },
+   {
+    "text": "这个",
+    "role": "object",
+    "gloss": "este",
+    "romanization": "zhège"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "我要两个",
+  "blocks": [
+   {
+    "text": "我",
+    "role": "subject",
+    "gloss": "eu",
+    "romanization": "wǒ"
+   },
+   {
+    "text": "要",
+    "role": "verb",
+    "gloss": "quero",
+    "romanization": "yào"
+   },
+   {
+    "text": "两",
+    "role": "number",
+    "gloss": "dois",
+    "romanization": "liǎng"
+   },
+   {
+    "text": "个",
+    "role": "classifier",
+    "gloss": "unidades",
+    "romanization": "gè"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "还要别的吗？",
+  "blocks": [
+   {
+    "text": "还",
+    "role": "other",
+    "gloss": "ainda",
+    "romanization": "hái"
+   },
+   {
+    "text": "要",
+    "role": "verb",
+    "gloss": "quer",
+    "romanization": "yào"
+   },
+   {
+    "text": "别的",
+    "role": "object",
+    "gloss": "outra coisa",
+    "romanization": "bié de"
+   },
+   {
+    "text": "吗",
+    "role": "particle",
+    "gloss": "pergunta?",
+    "romanization": "ma"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "要袋子吗？",
+  "blocks": [
+   {
+    "text": "要",
+    "role": "verb",
+    "gloss": "quer",
+    "romanization": "yào"
+   },
+   {
+    "text": "袋子",
+    "role": "object",
+    "gloss": "sacola",
+    "romanization": "dàizi"
+   },
+   {
+    "text": "吗",
+    "role": "particle",
+    "gloss": "pergunta?",
+    "romanization": "ma"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "可以刷卡吗？",
+  "blocks": [
+   {
+    "text": "可以",
+    "role": "verb",
+    "gloss": "pode",
+    "romanization": "kěyǐ"
+   },
+   {
+    "text": "刷",
+    "role": "verb",
+    "gloss": "passar",
+    "romanization": "shuā"
+   },
+   {
+    "text": "卡",
+    "role": "object",
+    "gloss": "cartão",
+    "romanization": "kǎ"
+   },
+   {
+    "text": "吗",
+    "role": "particle",
+    "gloss": "pergunta?",
+    "romanization": "ma"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "可以用Pix吗？",
+  "blocks": [
+   {
+    "text": "可以",
+    "role": "verb",
+    "gloss": "pode",
+    "romanization": "kěyǐ"
+   },
+   {
+    "text": "用",
+    "role": "verb",
+    "gloss": "usar",
+    "romanization": "yòng"
+   },
+   {
+    "text": "Pix",
+    "role": "object",
+    "gloss": "Pix",
+    "romanization": "Pix"
+   },
+   {
+    "text": "吗",
+    "role": "particle",
+    "gloss": "pergunta?",
+    "romanization": "ma"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "可以便宜一点吗？",
+  "blocks": [
+   {
+    "text": "可以",
+    "role": "verb",
+    "gloss": "pode",
+    "romanization": "kěyǐ"
+   },
+   {
+    "text": "便宜",
+    "role": "adjective",
+    "gloss": "barato",
+    "romanization": "piányi"
+   },
+   {
+    "text": "一点",
+    "role": "other",
+    "gloss": "um pouco",
+    "romanization": "yìdiǎn"
+   },
+   {
+    "text": "吗",
+    "role": "particle",
+    "gloss": "pergunta?",
+    "romanization": "ma"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "太贵了",
+  "blocks": [
+   {
+    "text": "太",
+    "role": "other",
+    "gloss": "demais",
+    "romanization": "tài"
+   },
+   {
+    "text": "贵",
+    "role": "adjective",
+    "gloss": "caro",
+    "romanization": "guì"
+   },
+   {
+    "text": "了",
+    "role": "particle",
+    "gloss": "ênfase",
+    "romanization": "le"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "请再说一遍",
+  "blocks": [
+   {
+    "text": "请",
+    "role": "other",
+    "gloss": "por favor",
+    "romanization": "qǐng"
+   },
+   {
+    "text": "再",
+    "role": "other",
+    "gloss": "de novo",
+    "romanization": "zài"
+   },
+   {
+    "text": "说",
+    "role": "verb",
+    "gloss": "fale",
+    "romanization": "shuō"
+   },
+   {
+    "text": "一遍",
+    "role": "number",
+    "gloss": "uma vez",
+    "romanization": "yí biàn"
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "text": "我听不懂",
+  "blocks": [
+   {
+    "text": "我",
+    "role": "subject",
+    "gloss": "eu",
+    "romanization": "wǒ"
+   },
+   {
+    "text": "听",
+    "role": "verb",
+    "gloss": "ouço",
+    "romanization": "tīng"
+   },
+   {
+    "text": "不",
+    "role": "negation",
+    "gloss": "não",
+    "romanization": "bu"
+   },
+   {
+    "text": "懂",
+    "role": "verb",
+    "gloss": "entendo",
+    "romanization": "dǒng"
+   }
+  ]
+ },
+ {
+  "language": "fr",
+  "text": "Je ne sais pas.",
+  "blocks": [
+   {
+    "text": "Je",
+    "role": "subject",
+    "gloss": "eu"
+   },
+   {
+    "text": "ne",
+    "role": "negation",
+    "gloss": "não"
+   },
+   {
+    "text": "sais",
+    "role": "verb",
+    "gloss": "sei"
+   },
+   {
+    "text": "pas",
+    "role": "negation",
+    "gloss": "(não)"
+   }
+  ]
+ },
+ {
+  "language": "fr",
+  "text": "Je n'ai pas faim.",
+  "blocks": [
+   {
+    "text": "Je",
+    "role": "subject",
+    "gloss": "eu"
+   },
+   {
+    "text": "n'",
+    "role": "negation",
+    "gloss": "não"
+   },
+   {
+    "text": "ai",
+    "role": "verb",
+    "gloss": "tenho"
+   },
+   {
+    "text": "pas",
+    "role": "negation",
+    "gloss": "(não)"
+   },
+   {
+    "text": "faim",
+    "role": "object",
+    "gloss": "fome"
+   }
+  ]
+ },
+ {
+  "language": "fr",
+  "text": "Je sais pas.",
+  "blocks": [
+   {
+    "text": "Je",
+    "role": "subject",
+    "gloss": "eu"
+   },
+   {
+    "text": "sais",
+    "role": "verb",
+    "gloss": "sei"
+   },
+   {
+    "text": "pas",
+    "role": "negation",
+    "gloss": "não"
+   }
+  ]
+ },
+ {
+  "language": "fr",
+  "text": "Il ne fume jamais.",
+  "blocks": [
+   {
+    "text": "Il",
+    "role": "subject",
+    "gloss": "ele"
+   },
+   {
+    "text": "ne",
+    "role": "negation",
+    "gloss": "não"
+   },
+   {
+    "text": "fume",
+    "role": "verb",
+    "gloss": "fuma"
+   },
+   {
+    "text": "jamais",
+    "role": "negation",
+    "gloss": "nunca"
+   }
+  ]
+ },
+ {
+  "language": "fr",
+  "text": "Je ne veux rien.",
+  "blocks": [
+   {
+    "text": "Je",
+    "role": "subject",
+    "gloss": "eu"
+   },
+   {
+    "text": "ne",
+    "role": "negation",
+    "gloss": "não"
+   },
+   {
+    "text": "veux",
+    "role": "verb",
+    "gloss": "quero"
+   },
+   {
+    "text": "rien",
+    "role": "negation",
+    "gloss": "nada"
+   }
+  ]
+ },
+ {
+  "language": "fr",
+  "text": "un café, une pomme",
+  "blocks": [
+   {
+    "text": "un",
+    "role": "article",
+    "gloss": "um"
+   },
+   {
+    "text": "café",
+    "role": "noun",
+    "gloss": "café"
+   },
+   {
+    "text": "une",
+    "role": "article",
+    "gloss": "uma"
+   },
+   {
+    "text": "pomme",
+    "role": "noun",
+    "gloss": "maçã"
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "text": "I work from home.",
+  "blocks": [
+   {
+    "text": "I",
+    "role": "subject",
+    "gloss": "eu"
+   },
+   {
+    "text": "work",
+    "role": "verb",
+    "gloss": "trabalho"
+   },
+   {
+    "text": "from",
+    "role": "preposition",
+    "gloss": "de"
+   },
+   {
+    "text": "home",
+    "role": "place",
+    "gloss": "casa"
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "text": "She works downtown.",
+  "blocks": [
+   {
+    "text": "She",
+    "role": "subject",
+    "gloss": "ela"
+   },
+   {
+    "text": "works",
+    "role": "verb",
+    "gloss": "trabalha"
+   },
+   {
+    "text": "downtown",
+    "role": "place",
+    "gloss": "no centro"
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "text": "Do you like coffee?",
+  "blocks": [
+   {
+    "text": "Do",
+    "role": "particle",
+    "gloss": "pergunta"
+   },
+   {
+    "text": "you",
+    "role": "subject",
+    "gloss": "você"
+   },
+   {
+    "text": "like",
+    "role": "verb",
+    "gloss": "gosta"
+   },
+   {
+    "text": "coffee",
+    "role": "object",
+    "gloss": "café"
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "text": "He doesn't know.",
+  "blocks": [
+   {
+    "text": "He",
+    "role": "subject",
+    "gloss": "ele"
+   },
+   {
+    "text": "doesn't",
+    "role": "negation",
+    "gloss": "não"
+   },
+   {
+    "text": "know",
+    "role": "verb",
+    "gloss": "sabe"
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "text": "Does it rain a lot?",
+  "blocks": [
+   {
+    "text": "Does",
+    "role": "particle",
+    "gloss": "pergunta"
+   },
+   {
+    "text": "it",
+    "role": "subject",
+    "gloss": "(chuva)"
+   },
+   {
+    "text": "rain",
+    "role": "verb",
+    "gloss": "chove"
+   },
+   {
+    "text": "a lot",
+    "role": "other",
+    "gloss": "muito"
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "text": "I'm studying right now.",
+  "blocks": [
+   {
+    "text": "I'm",
+    "role": "subject",
+    "gloss": "eu estou"
+   },
+   {
+    "text": "studying",
+    "role": "verb",
+    "gloss": "estudando"
+   },
+   {
+    "text": "right now",
+    "role": "time",
+    "gloss": "agora"
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "text": "They're watching a movie.",
+  "blocks": [
+   {
+    "text": "They're",
+    "role": "subject",
+    "gloss": "eles estão"
+   },
+   {
+    "text": "watching",
+    "role": "verb",
+    "gloss": "vendo"
+   },
+   {
+    "text": "a",
+    "role": "article",
+    "gloss": "um"
+   },
+   {
+    "text": "movie",
+    "role": "object",
+    "gloss": "filme"
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "text": "What are you doing?",
+  "blocks": [
+   {
+    "text": "What",
+    "role": "question",
+    "gloss": "o quê"
+   },
+   {
+    "text": "are",
+    "role": "verb",
+    "gloss": "está"
+   },
+   {
+    "text": "you",
+    "role": "subject",
+    "gloss": "você"
+   },
+   {
+    "text": "doing",
+    "role": "verb",
+    "gloss": "fazendo"
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "text": "I'm leaving tomorrow.",
+  "blocks": [
+   {
+    "text": "I'm",
+    "role": "subject",
+    "gloss": "eu estou"
+   },
+   {
+    "text": "leaving",
+    "role": "verb",
+    "gloss": "indo embora"
+   },
+   {
+    "text": "tomorrow",
+    "role": "time",
+    "gloss": "amanhã"
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "text": "I worked yesterday.",
+  "blocks": [
+   {
+    "text": "I",
+    "role": "subject",
+    "gloss": "eu"
+   },
+   {
+    "text": "worked",
+    "role": "verb",
+    "gloss": "trabalhei"
+   },
+   {
+    "text": "yesterday",
+    "role": "time",
+    "gloss": "ontem"
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "text": "We went to the beach.",
+  "blocks": [
+   {
+    "text": "We",
+    "role": "subject",
+    "gloss": "nós"
+   },
+   {
+    "text": "went",
+    "role": "verb",
+    "gloss": "fomos"
+   },
+   {
+    "text": "to",
+    "role": "preposition",
+    "gloss": "a"
+   },
+   {
+    "text": "the",
+    "role": "article",
+    "gloss": "a"
+   },
+   {
+    "text": "beach",
+    "role": "place",
+    "gloss": "praia"
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "text": "Did you sleep well?",
+  "blocks": [
+   {
+    "text": "Did",
+    "role": "particle",
+    "gloss": "pergunta no passado"
+   },
+   {
+    "text": "you",
+    "role": "subject",
+    "gloss": "você"
+   },
+   {
+    "text": "sleep",
+    "role": "verb",
+    "gloss": "dormiu"
+   },
+   {
+    "text": "well",
+    "role": "other",
+    "gloss": "bem"
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "text": "I didn't see it.",
+  "blocks": [
+   {
+    "text": "I",
+    "role": "subject",
+    "gloss": "eu"
+   },
+   {
+    "text": "didn't",
+    "role": "negation",
+    "gloss": "não"
+   },
+   {
+    "text": "see",
+    "role": "verb",
+    "gloss": "vi"
+   },
+   {
+    "text": "it",
+    "role": "object",
+    "gloss": "isso"
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "text": "Soy brasileño.",
+  "blocks": [
+   {
+    "text": "Soy",
+    "role": "verb",
+    "gloss": "(eu) sou"
+   },
+   {
+    "text": "brasileño",
+    "role": "adjective",
+    "gloss": "brasileiro"
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "text": "Estoy cansado.",
+  "blocks": [
+   {
+    "text": "Estoy",
+    "role": "verb",
+    "gloss": "(eu) estou"
+   },
+   {
+    "text": "cansado",
+    "role": "adjective",
+    "gloss": "cansado"
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "text": "La fiesta es en mi casa.",
+  "blocks": [
+   {
+    "text": "La",
+    "role": "article",
+    "gloss": "a"
+   },
+   {
+    "text": "fiesta",
+    "role": "subject",
+    "gloss": "festa"
+   },
+   {
+    "text": "es",
+    "role": "verb",
+    "gloss": "é"
+   },
+   {
+    "text": "en",
+    "role": "preposition",
+    "gloss": "em"
+   },
+   {
+    "text": "mi",
+    "role": "article",
+    "gloss": "minha"
+   },
+   {
+    "text": "casa",
+    "role": "place",
+    "gloss": "casa"
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "text": "El banco está aquí.",
+  "blocks": [
+   {
+    "text": "El",
+    "role": "article",
+    "gloss": "o"
+   },
+   {
+    "text": "banco",
+    "role": "subject",
+    "gloss": "banco"
+   },
+   {
+    "text": "está",
+    "role": "verb",
+    "gloss": "fica"
+   },
+   {
+    "text": "aquí",
+    "role": "place",
+    "gloss": "aqui"
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "text": "Es profesora.",
+  "blocks": [
+   {
+    "text": "Es",
+    "role": "verb",
+    "gloss": "(ela) é"
+   },
+   {
+    "text": "profesora",
+    "role": "noun",
+    "gloss": "professora"
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "text": "Me gusta el café.",
+  "blocks": [
+   {
+    "text": "Me",
+    "role": "object",
+    "gloss": "a mim"
+   },
+   {
+    "text": "gusta",
+    "role": "verb",
+    "gloss": "agrada"
+   },
+   {
+    "text": "el",
+    "role": "article",
+    "gloss": "o"
+   },
+   {
+    "text": "café",
+    "role": "subject",
+    "gloss": "café"
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "text": "Me gustan los perros.",
+  "blocks": [
+   {
+    "text": "Me",
+    "role": "object",
+    "gloss": "a mim"
+   },
+   {
+    "text": "gustan",
+    "role": "verb",
+    "gloss": "agradam"
+   },
+   {
+    "text": "los",
+    "role": "article",
+    "gloss": "os"
+   },
+   {
+    "text": "perros",
+    "role": "subject",
+    "gloss": "cachorros"
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "text": "¿Te gusta bailar?",
+  "blocks": [
+   {
+    "text": "Te",
+    "role": "object",
+    "gloss": "a você"
+   },
+   {
+    "text": "gusta",
+    "role": "verb",
+    "gloss": "agrada"
+   },
+   {
+    "text": "bailar",
+    "role": "subject",
+    "gloss": "dançar"
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "text": "Nos gusta mucho.",
+  "blocks": [
+   {
+    "text": "Nos",
+    "role": "object",
+    "gloss": "a nós"
+   },
+   {
+    "text": "gusta",
+    "role": "verb",
+    "gloss": "agrada"
+   },
+   {
+    "text": "mucho",
+    "role": "other",
+    "gloss": "muito"
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "text": "Ayer trabajé.",
+  "blocks": [
+   {
+    "text": "Ayer",
+    "role": "time",
+    "gloss": "ontem"
+   },
+   {
+    "text": "trabajé",
+    "role": "verb",
+    "gloss": "trabalhei"
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "text": "¿Comiste ya?",
+  "blocks": [
+   {
+    "text": "Comiste",
+    "role": "verb",
+    "gloss": "comeu"
+   },
+   {
+    "text": "ya",
+    "role": "time",
+    "gloss": "já"
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "text": "Él salió temprano.",
+  "blocks": [
+   {
+    "text": "Él",
+    "role": "subject",
+    "gloss": "ele"
+   },
+   {
+    "text": "salió",
+    "role": "verb",
+    "gloss": "saiu"
+   },
+   {
+    "text": "temprano",
+    "role": "time",
+    "gloss": "cedo"
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "text": "Fuimos al cine.",
+  "blocks": [
+   {
+    "text": "Fuimos",
+    "role": "verb",
+    "gloss": "fomos"
+   },
+   {
+    "text": "al",
+    "role": "preposition",
+    "gloss": "ao"
+   },
+   {
+    "text": "cine",
+    "role": "place",
+    "gloss": "cinema"
+   }
+  ]
+ },
+ {
+  "language": "it",
+  "text": "Mi piace la pizza.",
+  "blocks": [
+   {
+    "text": "Mi",
+    "role": "object",
+    "gloss": "a mim"
+   },
+   {
+    "text": "piace",
+    "role": "verb",
+    "gloss": "agrada"
+   },
+   {
+    "text": "la",
+    "role": "article",
+    "gloss": "a"
+   },
+   {
+    "text": "pizza",
+    "role": "subject",
+    "gloss": "pizza"
+   }
+  ]
+ },
+ {
+  "language": "it",
+  "text": "Mi piacciono i gatti.",
+  "blocks": [
+   {
+    "text": "Mi",
+    "role": "object",
+    "gloss": "a mim"
+   },
+   {
+    "text": "piacciono",
+    "role": "verb",
+    "gloss": "agradam"
+   },
+   {
+    "text": "i",
+    "role": "article",
+    "gloss": "os"
+   },
+   {
+    "text": "gatti",
+    "role": "subject",
+    "gloss": "gatos"
+   }
+  ]
+ },
+ {
+  "language": "it",
+  "text": "Ti piace viaggiare?",
+  "blocks": [
+   {
+    "text": "Ti",
+    "role": "object",
+    "gloss": "a você"
+   },
+   {
+    "text": "piace",
+    "role": "verb",
+    "gloss": "agrada"
+   },
+   {
+    "text": "viaggiare",
+    "role": "subject",
+    "gloss": "viajar"
+   }
+  ]
+ },
+ {
+  "language": "it",
+  "text": "Non mi piace.",
+  "blocks": [
+   {
+    "text": "Non",
+    "role": "negation",
+    "gloss": "não"
+   },
+   {
+    "text": "mi",
+    "role": "object",
+    "gloss": "a mim"
+   },
+   {
+    "text": "piace",
+    "role": "verb",
+    "gloss": "agrada"
+   }
+  ]
+ },
+ {
+  "language": "ar",
+  "text": "أنا برازيلي.",
+  "blocks": [
+   {
+    "text": "أنا",
+    "role": "subject",
+    "gloss": "eu",
+    "romanization": "anā"
+   },
+   {
+    "text": "برازيلي",
+    "role": "adjective",
+    "gloss": "brasileiro",
+    "romanization": "barāzīlī"
+   }
+  ]
+ },
+ {
+  "language": "ar",
+  "text": "البيت كبير.",
+  "blocks": [
+   {
+    "text": "البيت",
+    "role": "subject",
+    "gloss": "a casa",
+    "romanization": "al-baytu"
+   },
+   {
+    "text": "كبير",
+    "role": "adjective",
+    "gloss": "grande",
+    "romanization": "kabīr"
+   }
+  ]
+ },
+ {
+  "language": "ar",
+  "text": "هي طالبة.",
+  "blocks": [
+   {
+    "text": "هي",
+    "role": "subject",
+    "gloss": "ela",
+    "romanization": "hiya"
+   },
+   {
+    "text": "طالبة",
+    "role": "noun",
+    "gloss": "estudante",
+    "romanization": "ṭāliba"
+   }
+  ]
+ },
+ {
+  "language": "ar",
+  "text": "نحن هنا.",
+  "blocks": [
+   {
+    "text": "نحن",
+    "role": "subject",
+    "gloss": "nós",
+    "romanization": "naḥnu"
+   },
+   {
+    "text": "هنا",
+    "role": "place",
+    "gloss": "aqui",
+    "romanization": "hunā"
+   }
+  ]
+ }
+]

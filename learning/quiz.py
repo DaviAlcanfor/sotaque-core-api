@@ -25,12 +25,23 @@ class QuizQuestion:
     note: str
 
 
-def build_quiz(user: User, code: str, rng: random.Random | None = None) -> list[QuizQuestion]:
+def build_quiz(
+    user: User,
+    code: str,
+    rng: random.Random | None = None,
+    lesson_id: int | None = None,
+    expression_id: int | None = None,
+) -> list[QuizQuestion]:
     """Até 5 perguntas, dos cartões que vencem antes. As alternativas erradas são do mesmo tipo
     da certa: tradução com tradução (cartão de lição), frase no idioma com frase no idioma
     (cartão de correção). Cartão sem 3 alternativas plausíveis fica de fora."""
     rng = rng or random.Random()
-    cards = list(ReviewCard.objects.filter(user=user, language_id=code).order_by("due_at", "id"))
+    mine = ReviewCard.objects.filter(user=user, language_id=code)
+    if lesson_id is not None:
+        mine = mine.filter(expression__lesson_id=lesson_id)
+    cards = list(mine.order_by("due_at", "id"))
+    # A frase em que o aluno tocou vem primeiro.
+    cards.sort(key=lambda c: expression_id is None or c.expression_id != expression_id)
     published = Expression.objects.filter(lesson__language_id=code, lesson__is_published=True)
     translations = {c.back for c in cards if c.expression_id} | set(
         published.values_list("translation_pt", flat=True)

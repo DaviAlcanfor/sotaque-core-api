@@ -38,9 +38,9 @@ def test_a_new_learner_starts_at_lesson_1_with_the_rest_locked(client: Client, a
     body = client.get(URL, headers=auth(arabic)).json()
 
     assert (body["learned"], body["total"]) == (0, 28)
-    assert len(body["lessons"]) == 10  # 28 letras de 3 em 3
+    assert len(body["lessons"]) == 12  # 28 letras, de 3 em 3 dentro de cada assunto
     assert [x["state"] for x in body["lessons"][:3]] == ["current", "locked", "locked"]
-    assert [g["symbol"] for g in body["lessons"][0]["glyphs"]] == ["ا", "ب", "ت"]
+    assert [g["symbol"] for g in body["lessons"][0]["glyphs"]] == ["ا", "د", "ذ"]
 
 
 def test_finishing_a_lesson_makes_cards_and_unlocks_the_next(client: Client, arabic: str) -> None:
@@ -51,8 +51,8 @@ def test_finishing_a_lesson_makes_cards_and_unlocks_the_next(client: Client, ara
     assert [x["state"] for x in body["lessons"][:3]] == ["done", "current", "locked"]
     assert body["learned"] == 3
     cards = ReviewCard.objects.filter(glyph__isnull=False).order_by("glyph__position")
-    assert [c.front for c in cards] == ["ا", "ب", "ت"]
-    assert cards[1].note == "بيت (bayt) = casa"
+    assert [c.front for c in cards] == ["ا", "د", "ذ"]
+    assert cards[1].note == "دب (dubb) = urso"
     assert all(c.due_at > timezone.now() for c in cards)  # voltam amanhã
 
     again = client.post(f"{URL}/lessons/1", headers=auth(arabic))
@@ -61,7 +61,7 @@ def test_finishing_a_lesson_makes_cards_and_unlocks_the_next(client: Client, ara
 
 def test_due_cards_show_on_their_lesson(client: Client, arabic: str) -> None:
     client.post(f"{URL}/lessons/1", headers=auth(arabic))
-    ReviewCard.objects.filter(front="ب").update(due_at=timezone.now() - timedelta(minutes=1))
+    ReviewCard.objects.filter(front="د").update(due_at=timezone.now() - timedelta(minutes=1))
 
     lesson = client.get(URL, headers=auth(arabic)).json()["lessons"][0]
 
@@ -122,9 +122,29 @@ def test_every_chinese_character_belongs_to_exactly_one_topic() -> None:
     )
 
 
-def test_arabic_has_no_topics_and_keeps_lessons_of_three(client: Client, arabic: str) -> None:
+def test_arabic_letters_follow_topics_and_start_with_the_ones_that_do_not_join(
+    client: Client, arabic: str
+) -> None:
     body = client.get(URL, headers=auth(arabic)).json()
 
-    assert body["groups"] == []
-    assert {x["group"] for x in body["lessons"]} == {""}
-    assert len(body["lessons"]) == 10
+    assert body["total"] == 28
+    assert [g["slug"] for g in body["groups"]][:2] == ["sem-ligacao", "barquinho"]
+    assert [g["symbol"] for g in body["lessons"][0]["glyphs"]] == ["ا", "د", "ذ"]
+    for lesson in body["lessons"]:
+        owners = {
+            g.slug
+            for g in glyph_groups("ar")
+            if {x["symbol"] for x in lesson["glyphs"]} & set(g.symbols)
+        }
+        assert owners == {lesson["group"]}
+    # as seis primeiras são justamente as que não ligam à seguinte
+    assert not any(g["joins_next"] for x in body["lessons"][:2] for g in x["glyphs"])
+
+
+def test_every_arabic_letter_belongs_to_exactly_one_topic() -> None:
+    listed = "".join(g.symbols for g in glyph_groups("ar"))
+
+    assert list(Glyph.objects.filter(language_id="ar").values_list("symbol", flat=True)) == list(
+        listed
+    )
+    assert not Glyph.objects.filter(language_id="ar", group="").exists()

@@ -54,5 +54,49 @@
    "about": "吗 transforma uma frase em pergunta. 好, 谢 e 请 formam \"olá\", \"obrigado\" e \"por favor\".",
    "symbols": "吗好谢请"
   }
+ ],
+ "ar": [
+  {
+   "slug": "sem-ligacao",
+   "title": "Letras que não se ligam",
+   "about": "Seis letras que nunca se grudam na letra seguinte. Comece por elas: são simples e aparecem em muitas palavras.",
+   "symbols": "ادذرزو"
+  },
+  {
+   "slug": "barquinho",
+   "title": "Mesmo barquinho, pontos diferentes",
+   "about": "A forma é a mesma; o que muda é o número e a posição dos pontos.",
+   "symbols": "بتثني"
+  },
+  {
+   "slug": "gancho",
+   "title": "A curva do gancho",
+   "about": "Três letras com a mesma curva. Um ponto dentro, nenhum ou um em cima as separa.",
+   "symbols": "جحخ"
+  },
+  {
+   "slug": "dentes",
+   "title": "Dentinhos e laços",
+   "about": "س e ش têm três dentinhos; ص e ض fecham um laço. Os pontos mudam o som.",
+   "symbols": "سشصض"
+  },
+  {
+   "slug": "mastro",
+   "title": "Laço com mastro",
+   "about": "O mesmo laço, agora com uma haste em pé. ظ é o ط com um ponto.",
+   "symbols": "طظ"
+  },
+  {
+   "slug": "olho",
+   "title": "Olho e bolinha",
+   "about": "ع e غ parecem um olho aberto; ف e ق têm uma bolinha na cabeça.",
+   "symbols": "عغفق"
+  },
+  {
+   "slug": "outras",
+   "title": "As últimas quatro",
+   "about": "Letras com formas só delas: ك, ل, م e ه.",
+   "symbols": "كلمه"
+  }
  ]
 }

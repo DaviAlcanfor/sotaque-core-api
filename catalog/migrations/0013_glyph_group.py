@@ -14,6 +14,8 @@ PARK = 1000  # posições livres enquanto a ordem muda (a posição é única po
 def group(apps: Apps, schema_editor: BaseDatabaseSchemaEditor) -> None:
     glyph_model = apps.get_model("catalog", "Glyph")
     for code, groups in json.loads(DATA.read_text(encoding="utf-8")).items():
+        if code != "zh":  # o árabe entra na 0014
+            continue
         glyphs = {g.symbol: g for g in glyph_model.objects.filter(language_id=code)}
         for glyph in glyphs.values():
             glyph_model.objects.filter(pk=glyph.pk).update(position=glyph.position + PARK)

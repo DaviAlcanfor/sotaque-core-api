@@ -1,0 +1,711 @@
+[
+ {
+  "language": "fr",
+  "kind": "creator",
+  "title": "Easy French",
+  "by": "",
+  "about_pt": "Entrevistas na rua, com legenda em francês.",
+  "interests": []
+ },
+ {
+  "language": "fr",
+  "kind": "creator",
+  "title": "innerFrench",
+  "by": "Hugo",
+  "about_pt": "Francês do dia a dia, falado devagar e explicado.",
+  "interests": []
+ },
+ {
+  "language": "fr",
+  "kind": "creator",
+  "title": "Squeezie",
+  "by": "",
+  "about_pt": "Um dos maiores youtubers da França: games e humor.",
+  "interests": [
+   "games",
+   "esports"
+  ]
+ },
+ {
+  "language": "fr",
+  "kind": "creator",
+  "title": "Gotaga",
+  "by": "",
+  "about_pt": "Streamer de jogos de tiro, com campeonatos.",
+  "interests": [
+   "games",
+   "esports"
+  ]
+ },
+ {
+  "language": "fr",
+  "kind": "creator",
+  "title": "Dr Nozman",
+  "by": "",
+  "about_pt": "Ciência explicada em vídeos curtos.",
+  "interests": [
+   "science",
+   "space"
+  ]
+ },
+ {
+  "language": "fr",
+  "kind": "music",
+  "title": "Stromae",
+  "by": "",
+  "about_pt": "Pop e eletrônica com letras fáceis de seguir.",
+  "interests": [
+   "music",
+   "rap"
+  ]
+ },
+ {
+  "language": "fr",
+  "kind": "music",
+  "title": "Angèle",
+  "by": "",
+  "about_pt": "Pop belga, letras do dia a dia.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "fr",
+  "kind": "music",
+  "title": "Orelsan",
+  "by": "",
+  "about_pt": "Rap francês que conta histórias.",
+  "interests": [
+   "rap",
+   "music"
+  ]
+ },
+ {
+  "language": "fr",
+  "kind": "music",
+  "title": "Indila",
+  "by": "",
+  "about_pt": "Voz lenta e clara, boa para treinar o ouvido.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "fr",
+  "kind": "series",
+  "title": "Lupin",
+  "by": "Netflix",
+  "about_pt": "Ladrão elegante em Paris. Tem áudio em francês.",
+  "interests": [
+   "series"
+  ]
+ },
+ {
+  "language": "fr",
+  "kind": "series",
+  "title": "Dix pour cent",
+  "by": "Netflix",
+  "about_pt": "Agentes de atores famosos, comédia.",
+  "interests": [
+   "series"
+  ]
+ },
+ {
+  "language": "fr",
+  "kind": "movie",
+  "title": "Intouchables",
+  "by": "",
+  "about_pt": "Amizade improvável, francês falado no dia a dia.",
+  "interests": [
+   "movies"
+  ]
+ },
+ {
+  "language": "fr",
+  "kind": "movie",
+  "title": "O fabuloso destino de Amélie Poulain",
+  "by": "",
+  "about_pt": "Paris de um jeito encantado.",
+  "interests": [
+   "movies"
+  ]
+ },
+ {
+  "language": "en",
+  "kind": "creator",
+  "title": "English with Lucy",
+  "by": "",
+  "about_pt": "Pronúncia e expressões do inglês britânico.",
+  "interests": []
+ },
+ {
+  "language": "en",
+  "kind": "creator",
+  "title": "Mark Rober",
+  "by": "",
+  "about_pt": "Engenharia e experimentos malucos.",
+  "interests": [
+   "science",
+   "tech"
+  ]
+ },
+ {
+  "language": "en",
+  "kind": "creator",
+  "title": "Kurzgesagt",
+  "by": "",
+  "about_pt": "Ciência e espaço em animação.",
+  "interests": [
+   "science",
+   "space"
+  ]
+ },
+ {
+  "language": "en",
+  "kind": "creator",
+  "title": "Marques Brownlee",
+  "by": "MKBHD",
+  "about_pt": "Reviews de celular e tecnologia.",
+  "interests": [
+   "tech"
+  ]
+ },
+ {
+  "language": "en",
+  "kind": "creator",
+  "title": "Fireship",
+  "by": "",
+  "about_pt": "Programação em vídeos de 100 segundos.",
+  "interests": [
+   "programming",
+   "tech",
+   "ai"
+  ]
+ },
+ {
+  "language": "en",
+  "kind": "creator",
+  "title": "Markiplier",
+  "by": "",
+  "about_pt": "Gameplays com muita reação.",
+  "interests": [
+   "games"
+  ]
+ },
+ {
+  "language": "en",
+  "kind": "creator",
+  "title": "Joshua Weissman",
+  "by": "",
+  "about_pt": "Receitas em inglês rápido e engraçado.",
+  "interests": [
+   "food",
+   "cooking"
+  ]
+ },
+ {
+  "language": "en",
+  "kind": "music",
+  "title": "Taylor Swift",
+  "by": "",
+  "about_pt": "Letras claras, cheias de histórias.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "en",
+  "kind": "music",
+  "title": "Arctic Monkeys",
+  "by": "",
+  "about_pt": "Rock britânico.",
+  "interests": [
+   "rock",
+   "music"
+  ]
+ },
+ {
+  "language": "en",
+  "kind": "music",
+  "title": "Kendrick Lamar",
+  "by": "",
+  "about_pt": "Rap com letras densas (nível mais alto).",
+  "interests": [
+   "rap"
+  ]
+ },
+ {
+  "language": "en",
+  "kind": "series",
+  "title": "Friends",
+  "by": "",
+  "about_pt": "Clássico para aprender inglês do dia a dia.",
+  "interests": [
+   "series"
+  ]
+ },
+ {
+  "language": "en",
+  "kind": "series",
+  "title": "Breaking Bad",
+  "by": "",
+  "about_pt": "Drama com inglês americano natural.",
+  "interests": [
+   "series"
+  ]
+ },
+ {
+  "language": "en",
+  "kind": "movie",
+  "title": "Interestelar",
+  "by": "",
+  "about_pt": "Ficção científica no espaço.",
+  "interests": [
+   "movies",
+   "space"
+  ]
+ },
+ {
+  "language": "es",
+  "kind": "creator",
+  "title": "Easy Spanish",
+  "by": "",
+  "about_pt": "Entrevistas na rua, com legenda em espanhol.",
+  "interests": []
+ },
+ {
+  "language": "es",
+  "kind": "creator",
+  "title": "Dreaming Spanish",
+  "by": "",
+  "about_pt": "Vídeos só em espanhol, separados por nível.",
+  "interests": []
+ },
+ {
+  "language": "es",
+  "kind": "creator",
+  "title": "Ibai",
+  "by": "",
+  "about_pt": "Streamer espanhol: games, e-sports e futebol.",
+  "interests": [
+   "games",
+   "esports",
+   "football"
+  ]
+ },
+ {
+  "language": "es",
+  "kind": "creator",
+  "title": "TheGrefg",
+  "by": "",
+  "about_pt": "Games, principalmente Fortnite.",
+  "interests": [
+   "games"
+  ]
+ },
+ {
+  "language": "es",
+  "kind": "creator",
+  "title": "QuantumFracture",
+  "by": "",
+  "about_pt": "Física explicada em animação.",
+  "interests": [
+   "science",
+   "space"
+  ]
+ },
+ {
+  "language": "es",
+  "kind": "music",
+  "title": "Bad Bunny",
+  "by": "",
+  "about_pt": "Reggaeton e trap de Porto Rico.",
+  "interests": [
+   "music",
+   "rap"
+  ]
+ },
+ {
+  "language": "es",
+  "kind": "music",
+  "title": "Rosalía",
+  "by": "",
+  "about_pt": "Flamenco misturado com pop.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "es",
+  "kind": "music",
+  "title": "Shakira",
+  "by": "",
+  "about_pt": "Pop latino, fácil de cantar junto.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "es",
+  "kind": "series",
+  "title": "La Casa de Papel",
+  "by": "Netflix",
+  "about_pt": "Assalto à Casa da Moeda, espanhol da Espanha.",
+  "interests": [
+   "series"
+  ]
+ },
+ {
+  "language": "es",
+  "kind": "series",
+  "title": "Élite",
+  "by": "Netflix",
+  "about_pt": "Escola de rico com mistério.",
+  "interests": [
+   "series"
+  ]
+ },
+ {
+  "language": "es",
+  "kind": "movie",
+  "title": "O labirinto do fauno",
+  "by": "",
+  "about_pt": "Fantasia na Espanha dos anos 1940.",
+  "interests": [
+   "movies"
+  ]
+ },
+ {
+  "language": "es",
+  "kind": "movie",
+  "title": "Relatos selvagens",
+  "by": "",
+  "about_pt": "Comédia argentina em seis histórias.",
+  "interests": [
+   "movies"
+  ]
+ },
+ {
+  "language": "it",
+  "kind": "creator",
+  "title": "Easy Italian",
+  "by": "",
+  "about_pt": "Entrevistas na rua, com legenda em italiano.",
+  "interests": []
+ },
+ {
+  "language": "it",
+  "kind": "creator",
+  "title": "Italiano Automatico",
+  "by": "Alberto",
+  "about_pt": "Italiano do dia a dia, falado devagar.",
+  "interests": []
+ },
+ {
+  "language": "it",
+  "kind": "creator",
+  "title": "Favij",
+  "by": "",
+  "about_pt": "Um dos youtubers de games mais antigos da Itália.",
+  "interests": [
+   "games"
+  ]
+ },
+ {
+  "language": "it",
+  "kind": "creator",
+  "title": "Barbascura X",
+  "by": "",
+  "about_pt": "Ciência com humor.",
+  "interests": [
+   "science",
+   "nature"
+  ]
+ },
+ {
+  "language": "it",
+  "kind": "music",
+  "title": "Måneskin",
+  "by": "",
+  "about_pt": "Rock italiano que ganhou o Eurovision.",
+  "interests": [
+   "rock",
+   "music"
+  ]
+ },
+ {
+  "language": "it",
+  "kind": "music",
+  "title": "Laura Pausini",
+  "by": "",
+  "about_pt": "Pop romântico, dicção clara.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "it",
+  "kind": "music",
+  "title": "Eros Ramazzotti",
+  "by": "",
+  "about_pt": "Clássicos do pop italiano.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "it",
+  "kind": "series",
+  "title": "A amiga genial",
+  "by": "HBO",
+  "about_pt": "Duas amigas em Nápoles, baseada nos livros de Elena Ferrante.",
+  "interests": [
+   "series",
+   "books"
+  ]
+ },
+ {
+  "language": "it",
+  "kind": "series",
+  "title": "Gomorra",
+  "by": "",
+  "about_pt": "Máfia em Nápoles (italiano com dialeto).",
+  "interests": [
+   "series"
+  ]
+ },
+ {
+  "language": "it",
+  "kind": "movie",
+  "title": "A vida é bela",
+  "by": "",
+  "about_pt": "Comédia e drama de Roberto Benigni.",
+  "interests": [
+   "movies"
+  ]
+ },
+ {
+  "language": "it",
+  "kind": "movie",
+  "title": "Perfeitos desconhecidos",
+  "by": "",
+  "about_pt": "Jantar entre amigos com os celulares na mesa.",
+  "interests": [
+   "movies"
+  ]
+ },
+ {
+  "language": "it",
+  "kind": "movie",
+  "title": "Cinema Paradiso",
+  "by": "",
+  "about_pt": "Um menino e o cinema da cidade.",
+  "interests": [
+   "movies"
+  ]
+ },
+ {
+  "language": "zh",
+  "kind": "creator",
+  "title": "Mandarin Corner",
+  "by": "",
+  "about_pt": "Entrevistas e vlogs com legenda em chinês e pinyin.",
+  "interests": []
+ },
+ {
+  "language": "zh",
+  "kind": "creator",
+  "title": "李子柒",
+  "by": "Li Ziqi",
+  "about_pt": "Vida no campo e comida, quase sem fala.",
+  "interests": [
+   "food",
+   "cooking",
+   "nature"
+  ]
+ },
+ {
+  "language": "zh",
+  "kind": "music",
+  "title": "周杰伦",
+  "by": "Jay Chou",
+  "about_pt": "O maior nome do pop em mandarim.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "zh",
+  "kind": "music",
+  "title": "邓丽君",
+  "by": "Teresa Teng",
+  "about_pt": "Clássicos lentos, ótimos para o ouvido.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "zh",
+  "kind": "music",
+  "title": "林俊杰",
+  "by": "JJ Lin",
+  "about_pt": "Baladas pop em mandarim.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "zh",
+  "kind": "series",
+  "title": "隐秘的角落",
+  "by": "The Bad Kids",
+  "about_pt": "Suspense curto, 12 episódios.",
+  "interests": [
+   "series"
+  ]
+ },
+ {
+  "language": "zh",
+  "kind": "series",
+  "title": "三体",
+  "by": "Three-Body",
+  "about_pt": "Ficção científica baseada no livro de Liu Cixin.",
+  "interests": [
+   "series",
+   "science",
+   "space",
+   "books"
+  ]
+ },
+ {
+  "language": "zh",
+  "kind": "movie",
+  "title": "流浪地球",
+  "by": "Terra à deriva",
+  "about_pt": "Ficção científica chinesa de ação.",
+  "interests": [
+   "movies",
+   "space"
+  ]
+ },
+ {
+  "language": "zh",
+  "kind": "movie",
+  "title": "霸王别姬",
+  "by": "Adeus, minha concubina",
+  "about_pt": "Clássico sobre a ópera de Pequim.",
+  "interests": [
+   "movies",
+   "history"
+  ]
+ },
+ {
+  "language": "zh",
+  "kind": "movie",
+  "title": "卧虎藏龙",
+  "by": "O tigre e o dragão",
+  "about_pt": "Artes marciais e fantasia.",
+  "interests": [
+   "movies",
+   "martial_arts"
+  ]
+ },
+ {
+  "language": "ar",
+  "kind": "creator",
+  "title": "Ahmad Al Shugairi",
+  "by": "",
+  "about_pt": "Programa Khawater: cultura e bons hábitos.",
+  "interests": []
+ },
+ {
+  "language": "ar",
+  "kind": "music",
+  "title": "فيروز",
+  "by": "Fairuz",
+  "about_pt": "Voz libanesa clássica, fala clara.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "ar",
+  "kind": "music",
+  "title": "أم كلثوم",
+  "by": "Umm Kulthum",
+  "about_pt": "A maior cantora do mundo árabe.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "ar",
+  "kind": "music",
+  "title": "عمرو دياب",
+  "by": "Amr Diab",
+  "about_pt": "Pop egípcio.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "ar",
+  "kind": "music",
+  "title": "نانسي عجرم",
+  "by": "Nancy Ajram",
+  "about_pt": "Pop libanês.",
+  "interests": [
+   "music"
+  ]
+ },
+ {
+  "language": "ar",
+  "kind": "series",
+  "title": "جن",
+  "by": "Jinn",
+  "about_pt": "Série da Netflix gravada na Jordânia.",
+  "interests": [
+   "series"
+  ]
+ },
+ {
+  "language": "ar",
+  "kind": "series",
+  "title": "ما وراء الطبيعة",
+  "by": "Paranormal",
+  "about_pt": "Terror egípcio na Netflix.",
+  "interests": [
+   "series"
+  ]
+ },
+ {
+  "language": "ar",
+  "kind": "movie",
+  "title": "كفرناحوم",
+  "by": "Cafarnaum",
+  "about_pt": "Drama libanês de Nadine Labaki.",
+  "interests": [
+   "movies"
+  ]
+ },
+ {
+  "language": "ar",
+  "kind": "movie",
+  "title": "وجدة",
+  "by": "O sonho de Wadjda",
+  "about_pt": "Uma menina saudita quer uma bicicleta.",
+  "interests": [
+   "movies"
+  ]
+ },
+ {
+  "language": "ar",
+  "kind": "movie",
+  "title": "ذيب",
+  "by": "Theeb",
+  "about_pt": "Aventura no deserto da Jordânia.",
+  "interests": [
+   "movies"
+  ]
+ }
+]

@@ -35,6 +35,7 @@ class LessonTopic(models.TextChoices):
     SITUATIONS = "situacoes", "Situações"
     VOCABULARY = "vocabulario", "Vocabulário"
     GRAMMAR = "gramatica", "Gramática"
+    INTERESTS = "interesses", "Interesses"
 
 
 class Language(models.Model):
@@ -77,6 +78,12 @@ class Lesson(models.Model):
         choices=LessonTopic.choices,
         blank=True,
         help_text="Seção da tela de tópicos. Vazio: o app usa o tipo.",
+    )
+    interests = models.JSONField(
+        "interesses",
+        default=list,
+        blank=True,
+        help_text='Tópico "Interesses": para quem marcou algum destes (valores de Interest).',
     )
     body_pt = models.TextField("explicação", blank=True, help_text="Gramática: a regra.")
     is_published = models.BooleanField("publicada", default=False)
@@ -162,3 +169,41 @@ class Glyph(models.Model):
 
     def __str__(self) -> str:
         return f"{self.symbol} {self.name}"
+
+
+class PickKind(models.TextChoices):
+    CREATOR = "creator", "Criador de conteúdo"
+    MUSIC = "music", "Música"
+    SERIES = "series", "Série"
+    MOVIE = "movie", "Filme"
+
+
+class Pick(models.Model):
+    """Recomendação para ouvir o idioma fora do app: criador, música, série ou filme."""
+
+    language = models.ForeignKey(Language, on_delete=models.CASCADE, related_name="picks")
+    kind = models.CharField("tipo", max_length=8, choices=PickKind.choices)
+    title = models.CharField("nome", max_length=80)
+    by = models.CharField(
+        "complemento",
+        max_length=60,
+        blank=True,
+        help_text="Artista, plataforma ou nome em português.",
+    )
+    about_pt = models.CharField("por que ver", max_length=160)
+    interests = models.JSONField(
+        "interesses",
+        default=list,
+        blank=True,
+        help_text="Valores de Interest. Vazio: vale para todo mundo.",
+    )
+    position = models.PositiveSmallIntegerField("ordem", default=0)
+    is_published = models.BooleanField("publicada", default=True)
+
+    class Meta:
+        ordering = ("language", "position")
+        verbose_name = "recomendação"
+        verbose_name_plural = "recomendações"
+
+    def __str__(self) -> str:
+        return f"{self.language_id} · {self.title}"

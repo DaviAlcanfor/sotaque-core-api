@@ -234,3 +234,28 @@ class PlacementIn(Schema):
 class PlacementOut(Schema):
     level: str
     scores: dict[str, int]
+
+
+class InterestLessonOut(Schema):
+    id: int
+    slug: str
+    title: str
+    summary: str
+    level: str
+    kind: str
+    topic: str
+    for_you: bool
+
+
+class RecommendationOut(Schema):
+    kind: Literal["creator", "music", "series", "movie"]
+    title: str
+    by: str
+    about_pt: str
+    url: str
+    for_you: bool
+
+
+class DiscoverOut(Schema):
+    lessons: list[InterestLessonOut]
+    picks: list[RecommendationOut]

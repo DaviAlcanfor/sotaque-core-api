@@ -17,6 +17,7 @@ from analytics.events import Properties, app_event, pseudonym, record_all
 from analytics.models import EventType
 from catalog.models import Expression, Language, Lesson
 from learning.alphabet import AlphabetTrack, LessonLockedError, alphabet_track, complete_lesson
+from learning.discover import Discover, discover
 from learning.models import (
     ChatMessage,
     DailyMission,
@@ -44,6 +45,7 @@ from learning.schemas import (
     ChatSessionOut,
     ChatTurnOut,
     CorrectionOut,
+    DiscoverOut,
     DueReviewsOut,
     EnrollmentIn,
     EnrollmentOut,
@@ -352,6 +354,15 @@ def get_lesson_progress(request: HttpRequest, code: str) -> list[LessonProgress]
     get_object_or_404(Enrollment, user=user, language_id=code)
 
     return lesson_progress(user, code)
+
+
+@router.get("/languages/{code}/discover", response=DiscoverOut)
+def get_discover(request: HttpRequest, code: str) -> Discover:
+    """Vocabulário e recomendações de criadores, música, séries e filmes pelo gosto do aluno."""
+    user = current_user(request)
+    get_object_or_404(Enrollment, user=user, language_id=code)
+
+    return discover(user, code)
 
 
 @router.get("/languages/{code}/quiz", response=list[QuizQuestionOut])

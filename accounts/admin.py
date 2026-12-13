@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 
-from accounts.models import ChatLink, ReminderSettings, User
+from accounts.models import ChatLink, Device, ReminderSettings, User
 
 
 @admin.register(User)
@@ -27,3 +27,8 @@ class ReminderSettingsAdmin(admin.ModelAdmin[ReminderSettings]):
 
 # Desfazer a ligação com o chat (o aluno pede ao suporte).
 admin.site.register(ChatLink)
+
+
+@admin.register(Device)
+class DeviceAdmin(admin.ModelAdmin[Device]):
+    list_display = ("user", "updated_at")

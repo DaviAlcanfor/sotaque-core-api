@@ -70,3 +70,7 @@ class ChatLinkIn(Schema):
 class ChatLinkResultOut(Schema):
     first_name: str
     cards_imported: int
+
+
+class DeviceIn(Schema):
+    token: str = Field(min_length=1, max_length=512)

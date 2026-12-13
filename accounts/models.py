@@ -64,8 +64,8 @@ def default_reminder_hours() -> list[int]:
 
 
 class ReminderSettings(models.Model):
-    """O que o aluno quer receber e quando. Por enquanto só guarda: o envio por push ainda não
-    existe (o WhatsApp tem os lembretes dele no agents)."""
+    """O que o aluno quer receber e quando. O push sai de `learning/push.py`; os lembretes do
+    WhatsApp ficam no agents."""
 
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="reminders")
     hours = models.JSONField(
@@ -76,6 +76,8 @@ class ReminderSettings(models.Model):
     weekly_summary = models.BooleanField("resumo da semana", default=False)
     voice_replies = models.BooleanField("responder em áudio", default=False)
     updated_at = models.DateTimeField("atualizado em", auto_now=True)
+    last_push_at = models.DateTimeField("último push", null=True, blank=True)
+    pushes_today = models.PositiveSmallIntegerField("pushes no dia do último", default=0)
 
     class Meta:
         verbose_name = "lembretes"
@@ -83,6 +85,20 @@ class ReminderSettings(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user} · {self.hours}"
+
+
+class Device(models.Model):
+    """Um aparelho que recebe push. O token é do FCM e muda de dono se outra conta entrar."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="devices")
+    token = models.CharField("token do FCM", max_length=512, unique=True)
+    updated_at = models.DateTimeField("visto em", auto_now=True)
+
+    class Meta:
+        verbose_name = "aparelho"
+
+    def __str__(self) -> str:
+        return f"{self.user} · {self.token[:12]}…"
 
 
 class ChatLink(models.Model):

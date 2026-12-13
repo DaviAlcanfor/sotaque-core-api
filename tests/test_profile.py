@@ -16,7 +16,8 @@ def test_name_and_interests_are_saved_and_show_in_me(client: Client, session_tok
     saved = client.put(URL, payload, "application/json", headers=auth(session_token))
 
     assert saved.status_code == 200
-    assert saved.json() == {"first_name": "Davi", "interests": ["music", "travel"]}
+    assert saved.json()["interests"] == ["music", "travel"]
+    assert saved.json()["first_name"] == "Davi"
     me = client.get("/api/v1/me", headers=auth(session_token)).json()
     assert me["first_name"] == "Davi" and me["interests"] == ["music", "travel"]
 

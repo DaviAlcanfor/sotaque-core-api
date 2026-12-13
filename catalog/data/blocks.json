@@ -6,17 +6,20 @@
    {
     "text": "我",
     "role": "subject",
-    "gloss": "eu"
+    "gloss": "eu",
+    "romanization": "wǒ"
    },
    {
     "text": "喝",
     "role": "verb",
-    "gloss": "bebo"
+    "gloss": "bebo",
+    "romanization": "hē"
    },
    {
     "text": "茶",
     "role": "object",
-    "gloss": "chá"
+    "gloss": "chá",
+    "romanization": "chá"
    }
   ]
  },
@@ -27,22 +30,26 @@
    {
     "text": "我",
     "role": "subject",
-    "gloss": "eu"
+    "gloss": "eu",
+    "romanization": "wǒ"
    },
    {
     "text": "今天",
     "role": "time",
-    "gloss": "hoje"
+    "gloss": "hoje",
+    "romanization": "jīntiān"
    },
    {
     "text": "喝",
     "role": "verb",
-    "gloss": "bebo"
+    "gloss": "bebo",
+    "romanization": "hē"
    },
    {
     "text": "茶",
     "role": "object",
-    "gloss": "chá"
+    "gloss": "chá",
+    "romanization": "chá"
    }
   ]
  },
@@ -53,27 +60,32 @@
    {
     "text": "我",
     "role": "subject",
-    "gloss": "eu"
+    "gloss": "eu",
+    "romanization": "wǒ"
    },
    {
     "text": "在",
     "role": "preposition",
-    "gloss": "em"
+    "gloss": "em",
+    "romanization": "zài"
    },
    {
     "text": "家",
     "role": "place",
-    "gloss": "casa"
+    "gloss": "casa",
+    "romanization": "jiā"
    },
    {
     "text": "喝",
     "role": "verb",
-    "gloss": "bebo"
+    "gloss": "bebo",
+    "romanization": "hē"
    },
    {
     "text": "茶",
     "role": "object",
-    "gloss": "chá"
+    "gloss": "chá",
+    "romanization": "chá"
    }
   ]
  },
@@ -84,22 +96,26 @@
    {
     "text": "他",
     "role": "subject",
-    "gloss": "ele"
+    "gloss": "ele",
+    "romanization": "tā"
    },
    {
     "text": "明天",
     "role": "time",
-    "gloss": "amanhã"
+    "gloss": "amanhã",
+    "romanization": "míngtiān"
    },
    {
     "text": "去",
     "role": "verb",
-    "gloss": "vai"
+    "gloss": "vai",
+    "romanization": "qù"
    },
    {
     "text": "北京",
     "role": "place",
-    "gloss": "Pequim"
+    "gloss": "Pequim",
+    "romanization": "Běijīng"
    }
   ]
  },
@@ -110,17 +126,20 @@
    {
     "text": "你",
     "role": "subject",
-    "gloss": "você"
+    "gloss": "você",
+    "romanization": "nǐ"
    },
    {
     "text": "好",
     "role": "adjective",
-    "gloss": "bem"
+    "gloss": "bem",
+    "romanization": "hǎo"
    },
    {
     "text": "吗",
     "role": "particle",
-    "gloss": "pergunta?"
+    "gloss": "pergunta?",
+    "romanization": "ma"
    }
   ]
  },
@@ -131,22 +150,26 @@
    {
     "text": "你",
     "role": "subject",
-    "gloss": "você"
+    "gloss": "você",
+    "romanization": "nǐ"
    },
    {
     "text": "是",
     "role": "verb",
-    "gloss": "é"
+    "gloss": "é",
+    "romanization": "shì"
    },
    {
     "text": "学生",
     "role": "noun",
-    "gloss": "estudante"
+    "gloss": "estudante",
+    "romanization": "xuésheng"
    },
    {
     "text": "吗",
     "role": "particle",
-    "gloss": "pergunta?"
+    "gloss": "pergunta?",
+    "romanization": "ma"
    }
   ]
  },
@@ -157,17 +180,20 @@
    {
     "text": "这",
     "role": "subject",
-    "gloss": "isto"
+    "gloss": "isto",
+    "romanization": "zhè"
    },
    {
     "text": "是",
     "role": "verb",
-    "gloss": "é"
+    "gloss": "é",
+    "romanization": "shì"
    },
    {
     "text": "什么",
     "role": "question",
-    "gloss": "o quê"
+    "gloss": "o quê",
+    "romanization": "shénme"
    }
   ]
  },
@@ -178,17 +204,20 @@
    {
     "text": "你",
     "role": "subject",
-    "gloss": "você"
+    "gloss": "você",
+    "romanization": "nǐ"
    },
    {
     "text": "去",
     "role": "verb",
-    "gloss": "vai"
+    "gloss": "vai",
+    "romanization": "qù"
    },
    {
     "text": "哪儿",
     "role": "question",
-    "gloss": "onde"
+    "gloss": "onde",
+    "romanization": "nǎr"
    }
   ]
  },
@@ -199,17 +228,20 @@
    {
     "text": "一",
     "role": "number",
-    "gloss": "um"
+    "gloss": "um",
+    "romanization": "yí"
    },
    {
     "text": "个",
     "role": "classifier",
-    "gloss": "classificador"
+    "gloss": "classificador",
+    "romanization": "ge"
    },
    {
     "text": "人",
     "role": "noun",
-    "gloss": "pessoa"
+    "gloss": "pessoa",
+    "romanization": "rén"
    }
   ]
  },
@@ -220,17 +252,20 @@
    {
     "text": "两",
     "role": "number",
-    "gloss": "dois"
+    "gloss": "dois",
+    "romanization": "liǎng"
    },
    {
     "text": "杯",
     "role": "classifier",
-    "gloss": "xícara"
+    "gloss": "xícara",
+    "romanization": "bēi"
    },
    {
     "text": "咖啡",
     "role": "noun",
-    "gloss": "café"
+    "gloss": "café",
+    "romanization": "kāfēi"
    }
   ]
  },
@@ -241,17 +276,20 @@
    {
     "text": "三",
     "role": "number",
-    "gloss": "três"
+    "gloss": "três",
+    "romanization": "sān"
    },
    {
     "text": "本",
     "role": "classifier",
-    "gloss": "volume"
+    "gloss": "volume",
+    "romanization": "běn"
    },
    {
     "text": "书",
     "role": "noun",
-    "gloss": "livro"
+    "gloss": "livro",
+    "romanization": "shū"
    }
   ]
  },
@@ -262,17 +300,20 @@
    {
     "text": "一",
     "role": "number",
-    "gloss": "um"
+    "gloss": "um",
+    "romanization": "yì"
    },
    {
     "text": "张",
     "role": "classifier",
-    "gloss": "folha"
+    "gloss": "folha",
+    "romanization": "zhāng"
    },
    {
     "text": "票",
     "role": "noun",
-    "gloss": "bilhete"
+    "gloss": "bilhete",
+    "romanization": "piào"
    }
   ]
  },
@@ -283,17 +324,20 @@
    {
     "text": "这个",
     "role": "subject",
-    "gloss": "este"
+    "gloss": "este",
+    "romanization": "zhège"
    },
    {
     "text": "多少",
     "role": "question",
-    "gloss": "quanto"
+    "gloss": "quanto",
+    "romanization": "duōshao"
    },
    {
     "text": "钱",
     "role": "noun",
-    "gloss": "dinheiro"
+    "gloss": "dinheiro",
+    "romanization": "qián"
    }
   ]
  },
@@ -304,12 +348,14 @@
    {
     "text": "有没有",
     "role": "verb",
-    "gloss": "tem ou não"
+    "gloss": "tem ou não",
+    "romanization": "yǒu méiyǒu"
    },
    {
     "text": "鸡蛋",
     "role": "object",
-    "gloss": "ovo"
+    "gloss": "ovo",
+    "romanization": "jīdàn"
    }
   ]
  },
@@ -320,17 +366,20 @@
    {
     "text": "酱油",
     "role": "subject",
-    "gloss": "shoyu"
+    "gloss": "shoyu",
+    "romanization": "jiàngyóu"
    },
    {
     "text": "在",
     "role": "verb",
-    "gloss": "está"
+    "gloss": "está",
+    "romanization": "zài"
    },
    {
     "text": "哪里",
     "role": "question",
-    "gloss": "onde"
+    "gloss": "onde",
+    "romanization": "nǎlǐ"
    }
   ]
  },
@@ -341,17 +390,20 @@
    {
     "text": "我",
     "role": "subject",
-    "gloss": "eu"
+    "gloss": "eu",
+    "romanization": "wǒ"
    },
    {
     "text": "要",
     "role": "verb",
-    "gloss": "quero"
+    "gloss": "quero",
+    "romanization": "yào"
    },
    {
     "text": "这个",
     "role": "object",
-    "gloss": "este"
+    "gloss": "este",
+    "romanization": "zhège"
    }
   ]
  },
@@ -362,22 +414,26 @@
    {
     "text": "我",
     "role": "subject",
-    "gloss": "eu"
+    "gloss": "eu",
+    "romanization": "wǒ"
    },
    {
     "text": "要",
     "role": "verb",
-    "gloss": "quero"
+    "gloss": "quero",
+    "romanization": "yào"
    },
    {
     "text": "两",
     "role": "number",
-    "gloss": "dois"
+    "gloss": "dois",
+    "romanization": "liǎng"
    },
    {
     "text": "个",
     "role": "classifier",
-    "gloss": "unidades"
+    "gloss": "unidades",
+    "romanization": "gè"
    }
   ]
  },
@@ -388,22 +444,26 @@
    {
     "text": "还",
     "role": "other",
-    "gloss": "ainda"
+    "gloss": "ainda",
+    "romanization": "hái"
    },
    {
     "text": "要",
     "role": "verb",
-    "gloss": "quer"
+    "gloss": "quer",
+    "romanization": "yào"
    },
    {
     "text": "别的",
     "role": "object",
-    "gloss": "outra coisa"
+    "gloss": "outra coisa",
+    "romanization": "bié de"
    },
    {
     "text": "吗",
     "role": "particle",
-    "gloss": "pergunta?"
+    "gloss": "pergunta?",
+    "romanization": "ma"
    }
   ]
  },
@@ -414,17 +474,20 @@
    {
     "text": "要",
     "role": "verb",
-    "gloss": "quer"
+    "gloss": "quer",
+    "romanization": "yào"
    },
    {
     "text": "袋子",
     "role": "object",
-    "gloss": "sacola"
+    "gloss": "sacola",
+    "romanization": "dàizi"
    },
    {
     "text": "吗",
     "role": "particle",
-    "gloss": "pergunta?"
+    "gloss": "pergunta?",
+    "romanization": "ma"
    }
   ]
  },
@@ -435,22 +498,26 @@
    {
     "text": "可以",
     "role": "verb",
-    "gloss": "pode"
+    "gloss": "pode",
+    "romanization": "kěyǐ"
    },
    {
     "text": "刷",
     "role": "verb",
-    "gloss": "passar"
+    "gloss": "passar",
+    "romanization": "shuā"
    },
    {
     "text": "卡",
     "role": "object",
-    "gloss": "cartão"
+    "gloss": "cartão",
+    "romanization": "kǎ"
    },
    {
     "text": "吗",
     "role": "particle",
-    "gloss": "pergunta?"
+    "gloss": "pergunta?",
+    "romanization": "ma"
    }
   ]
  },
@@ -461,22 +528,26 @@
    {
     "text": "可以",
     "role": "verb",
-    "gloss": "pode"
+    "gloss": "pode",
+    "romanization": "kěyǐ"
    },
    {
     "text": "用",
     "role": "verb",
-    "gloss": "usar"
+    "gloss": "usar",
+    "romanization": "yòng"
    },
    {
     "text": "Pix",
     "role": "object",
-    "gloss": "Pix"
+    "gloss": "Pix",
+    "romanization": "Pix"
    },
    {
     "text": "吗",
     "role": "particle",
-    "gloss": "pergunta?"
+    "gloss": "pergunta?",
+    "romanization": "ma"
    }
   ]
  },
@@ -487,22 +558,26 @@
    {
     "text": "可以",
     "role": "verb",
-    "gloss": "pode"
+    "gloss": "pode",
+    "romanization": "kěyǐ"
    },
    {
     "text": "便宜",
     "role": "adjective",
-    "gloss": "barato"
+    "gloss": "barato",
+    "romanization": "piányi"
    },
    {
     "text": "一点",
     "role": "other",
-    "gloss": "um pouco"
+    "gloss": "um pouco",
+    "romanization": "yìdiǎn"
    },
    {
     "text": "吗",
     "role": "particle",
-    "gloss": "pergunta?"
+    "gloss": "pergunta?",
+    "romanization": "ma"
    }
   ]
  },
@@ -513,17 +588,20 @@
    {
     "text": "太",
     "role": "other",
-    "gloss": "demais"
+    "gloss": "demais",
+    "romanization": "tài"
    },
    {
     "text": "贵",
     "role": "adjective",
-    "gloss": "caro"
+    "gloss": "caro",
+    "romanization": "guì"
    },
    {
     "text": "了",
     "role": "particle",
-    "gloss": "ênfase"
+    "gloss": "ênfase",
+    "romanization": "le"
    }
   ]
  },
@@ -534,22 +612,26 @@
    {
     "text": "请",
     "role": "other",
-    "gloss": "por favor"
+    "gloss": "por favor",
+    "romanization": "qǐng"
    },
    {
     "text": "再",
     "role": "other",
-    "gloss": "de novo"
+    "gloss": "de novo",
+    "romanization": "zài"
    },
    {
     "text": "说",
     "role": "verb",
-    "gloss": "fale"
+    "gloss": "fale",
+    "romanization": "shuō"
    },
    {
     "text": "一遍",
     "role": "number",
-    "gloss": "uma vez"
+    "gloss": "uma vez",
+    "romanization": "yí biàn"
    }
   ]
  },
@@ -560,22 +642,26 @@
    {
     "text": "我",
     "role": "subject",
-    "gloss": "eu"
+    "gloss": "eu",
+    "romanization": "wǒ"
    },
    {
     "text": "听",
     "role": "verb",
-    "gloss": "ouço"
+    "gloss": "ouço",
+    "romanization": "tīng"
    },
    {
     "text": "不",
     "role": "negation",
-    "gloss": "não"
+    "gloss": "não",
+    "romanization": "bu"
    },
    {
     "text": "懂",
     "role": "verb",
-    "gloss": "entendo"
+    "gloss": "entendo",
+    "romanization": "dǒng"
    }
   ]
  },
@@ -1432,12 +1518,14 @@
    {
     "text": "أنا",
     "role": "subject",
-    "gloss": "eu"
+    "gloss": "eu",
+    "romanization": "anā"
    },
    {
     "text": "برازيلي",
     "role": "adjective",
-    "gloss": "brasileiro"
+    "gloss": "brasileiro",
+    "romanization": "barāzīlī"
    }
   ]
  },
@@ -1448,12 +1536,14 @@
    {
     "text": "البيت",
     "role": "subject",
-    "gloss": "a casa"
+    "gloss": "a casa",
+    "romanization": "al-baytu"
    },
    {
     "text": "كبير",
     "role": "adjective",
-    "gloss": "grande"
+    "gloss": "grande",
+    "romanization": "kabīr"
    }
   ]
  },
@@ -1464,12 +1554,14 @@
    {
     "text": "هي",
     "role": "subject",
-    "gloss": "ela"
+    "gloss": "ela",
+    "romanization": "hiya"
    },
    {
     "text": "طالبة",
     "role": "noun",
-    "gloss": "estudante"
+    "gloss": "estudante",
+    "romanization": "ṭāliba"
    }
   ]
  },
@@ -1480,12 +1572,14 @@
    {
     "text": "نحن",
     "role": "subject",
-    "gloss": "nós"
+    "gloss": "nós",
+    "romanization": "naḥnu"
    },
    {
     "text": "هنا",
     "role": "place",
-    "gloss": "aqui"
+    "gloss": "aqui",
+    "romanization": "hunā"
    }
   ]
  }

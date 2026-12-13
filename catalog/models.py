@@ -88,7 +88,7 @@ class Expression(models.Model):
     romanization = models.CharField("romanização", max_length=200, blank=True)
     note_pt = models.CharField("nota", max_length=200, blank=True)
     position = models.PositiveSmallIntegerField("ordem", default=0)
-    # Lista de {"text", "role", "gloss"}: a frase em blocos, para colorir e montar.
+    # Lista de {"text", "role", "gloss", "romanization"?}: a frase em blocos, para colorir e montar.
     blocks = models.JSONField("blocos da frase", default=list, blank=True)
 
     class Meta:

@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 from typing import Literal
 
 from ninja import Field, ModelSchema, Schema
@@ -60,11 +60,19 @@ class ChatMessageOut(ModelSchema):
 
     class Meta:
         model = ChatMessage
-        fields = ("id", "role", "text", "created_at")
+        fields = ("id", "role", "text", "created_at", "session")
 
 
 class ChatMessageIn(Schema):
     text: str = Field(min_length=1, max_length=2000)
+    session: int | None = Field(default=None, ge=1)  # sem ela, segue a última conversa
+
+
+class ChatSessionOut(Schema):
+    session: int
+    title: str  # o começo da primeira fala do aluno
+    started_at: datetime
+    messages: int
 
 
 class LiveLineIn(Schema):

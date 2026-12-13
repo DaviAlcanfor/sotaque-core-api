@@ -10,7 +10,7 @@ from django.test import Client
 from analytics.models import Event
 from learning import api
 from learning import tutor as tutor_client
-from learning.models import ChatMessage, ReviewCard
+from learning.models import ChatMessage, Enrollment, ReviewCard
 from learning.tutor import (
     Correction,
     LiveContext,
@@ -380,3 +380,25 @@ def test_without_the_tutor_the_caption_translation_is_503(
     )
 
     assert response.status_code == 503
+
+
+def test_conversations_can_be_revisited_and_searched(client: Client, enrolled: str) -> None:
+    user = Enrollment.objects.get().user
+    for session, text in ((1, "bonjour le chat"), (2, "au marché")):
+        ChatMessage.objects.create(
+            user=user, language_id="fr", session=session, role="user", text=text
+        )
+    headers = auth(enrolled)
+
+    sessions = client.get(f"{URL}/sessions", headers=headers).json()
+    latest = client.get(URL, headers=headers).json()
+    first = client.get(f"{URL}?session=1", headers=headers).json()
+    found = client.get(f"{URL}/search?q=chat", headers=headers).json()
+
+    assert [(s["session"], s["title"]) for s in sessions] == [
+        (2, "au marché"),
+        (1, "bonjour le chat"),
+    ]
+    assert [m["text"] for m in latest] == ["au marché"]
+    assert [m["text"] for m in first] == ["bonjour le chat"]
+    assert [(m["session"], m["text"]) for m in found] == [(1, "bonjour le chat")]

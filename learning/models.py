@@ -82,6 +82,8 @@ class ChatMessage(models.Model):
     )
     language = models.ForeignKey(Language, on_delete=models.PROTECT, related_name="chat_messages")
     role = models.CharField("quem fala", max_length=9, choices=Role.choices)
+    # Cada "Nova conversa" do aluno é um número; o tutor só recebe o histórico da mesma.
+    session = models.PositiveIntegerField("conversa", default=1)
     text = models.TextField("texto")
     # Lista de {original, corrected, category, explanation_pt}, como o agent-api devolve.
     corrections = models.JSONField("correções", default=list, blank=True)

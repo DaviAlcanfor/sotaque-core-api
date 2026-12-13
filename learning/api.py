@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from allauth.headless.contrib.ninja.security import x_session_token_auth
 from django.db import transaction
+from django.db.models import Count, Max, Min
 from django.http import HttpRequest
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -39,6 +40,7 @@ from learning.schemas import (
     CaptionOut,
     ChatMessageIn,
     ChatMessageOut,
+    ChatSessionOut,
     ChatTurnOut,
     CorrectionOut,
     DueReviewsOut,
@@ -416,10 +418,43 @@ class ChatTurn:
     mission_completed: bool = False
 
 
+def last_session(user: User, code: str) -> int:
+    mine = ChatMessage.objects.filter(user=user, language_id=code)
+    return int(mine.aggregate(last=Max("session"))["last"] or 1)
+
+
+@router.get("/languages/{code}/chat/sessions", response=list[ChatSessionOut])
+def chat_sessions(request: HttpRequest, code: str) -> list[ChatSessionOut]:
+    """As conversas do aluno nesse idioma, da mais nova para a mais antiga."""
+    mine = ChatMessage.objects.filter(user=current_user(request), language_id=code)
+    totals = mine.values("session").annotate(started_at=Min("created_at"), messages=Count("id"))
+    # A primeira fala do aluno em cada conversa vira o título.
+    titles: dict[int, str] = {}
+    for session, text in mine.filter(role="user").values_list("session", "text"):
+        titles.setdefault(session, text[:60])
+    return [
+        ChatSessionOut(title=titles.get(row["session"], ""), **row)
+        for row in totals.order_by("-session")
+    ]
+
+
+@router.get("/languages/{code}/chat/search", response=list[ChatMessageOut])
+def search_chat(request: HttpRequest, code: str, q: str) -> list[ChatMessage]:
+    """Onde uma palavra apareceu, em qualquer conversa; as mais novas primeiro."""
+    term = q.strip()[:100]
+    if not term:
+        return []
+    mine = ChatMessage.objects.filter(user=current_user(request), language_id=code)
+    return list(mine.filter(text__icontains=term).order_by("-created_at", "-id")[:CHAT_PAGE])
+
+
 @router.get("/languages/{code}/chat", response=list[ChatMessageOut])
-def chat_history(request: HttpRequest, code: str) -> list[ChatMessage]:
+def chat_history(request: HttpRequest, code: str, session: int | None = None) -> list[ChatMessage]:
     """As últimas falas da conversa nesse idioma, da mais antiga para a mais nova."""
-    recent = ChatMessage.objects.filter(user=current_user(request), language_id=code)
+    user = current_user(request)
+    recent = ChatMessage.objects.filter(
+        user=user, language_id=code, session=session or last_session(user, code)
+    )
     return list(reversed(recent.order_by("-created_at", "-id")[:CHAT_PAGE]))
 
 
@@ -429,11 +464,13 @@ def send_chat(request: HttpRequest, code: str, payload: ChatMessageIn) -> ChatTu
     user = current_user(request)
     enrollment = get_object_or_404(Enrollment, user=user, language_id=code)
 
-    return chat_turn(enrollment, payload.text, kind="text")
+    return chat_turn(enrollment, payload.text, kind="text", session=payload.session)
 
 
 @router.post("/languages/{code}/chat/audio", response=ChatTurnOut)
-def send_chat_audio(request: HttpRequest, code: str, audio: File[UploadedFile]) -> ChatTurn:
+def send_chat_audio(
+    request: HttpRequest, code: str, audio: File[UploadedFile], session: int | None = None
+) -> ChatTurn:
     """O mesmo turno, falado: o agent-api transcreve e a transcrição vira a fala do aluno."""
     enrollment = get_object_or_404(Enrollment, user=current_user(request), language_id=code)
     if audio.size is None or audio.size > MAX_AUDIO_BYTES:
@@ -446,7 +483,7 @@ def send_chat_audio(request: HttpRequest, code: str, audio: File[UploadedFile]) 
     except TutorUnavailableError as exc:
         raise HttpError(503, "O tutor não respondeu. Tente de novo.") from exc
 
-    return chat_turn(enrollment, text[:2000], kind="audio", audio_bytes=audio.size)
+    return chat_turn(enrollment, text[:2000], kind="audio", audio_bytes=audio.size, session=session)
 
 
 @router.post("/languages/{code}/live", response=LiveSessionOut)
@@ -491,8 +528,11 @@ def save_live_transcript(
     said = sum(line.role == ChatMessage.Role.USER for line in payload.lines)
 
     with transaction.atomic():
+        session = last_session(user, code)
         saved = ChatMessage.objects.bulk_create(
-            ChatMessage(user=user, language_id=code, role=line.role, text=line.text)
+            ChatMessage(
+                user=user, language_id=code, role=line.role, text=line.text, session=session
+            )
             for line in payload.lines
         )
         record_study(user, code, messages=said)
@@ -553,10 +593,16 @@ def correct_live_call(enrollment: Enrollment, lines: list[ChatMessage]) -> list[
 
 
 def chat_turn(
-    enrollment: Enrollment, text: str, kind: str, audio_bytes: int | None = None
+    enrollment: Enrollment,
+    text: str,
+    kind: str,
+    audio_bytes: int | None = None,
+    session: int | None = None,
 ) -> ChatTurn:
     user, code = enrollment.user, enrollment.language_id
-    recent = ChatMessage.objects.filter(user=user, language_id=code).order_by("-created_at", "-id")
+    session = session or last_session(user, code)
+    mine = ChatMessage.objects.filter(user=user, language_id=code, session=session)
+    recent = mine.order_by("-created_at", "-id")
     history = [HistoryLine(role=m.role, text=m.text) for m in reversed(recent[:HISTORY_LIMIT])]
     context = TurnContext(
         language=code,
@@ -576,10 +622,15 @@ def chat_turn(
     corrections = [c.model_dump() for c in proposal.corrections]
     with transaction.atomic():
         sent = ChatMessage.objects.create(
-            user=user, language_id=code, role="user", text=text, corrections=corrections
+            user=user,
+            language_id=code,
+            session=session,
+            role="user",
+            text=text,
+            corrections=corrections,
         )
         reply = ChatMessage.objects.create(
-            user=user, language_id=code, role="assistant", text=proposal.reply
+            user=user, language_id=code, session=session, role="assistant", text=proposal.reply
         )
         cards_from_corrections(user, code, proposal.corrections)
         record_study(user, code, messages=1)

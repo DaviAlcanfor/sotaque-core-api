@@ -116,3 +116,15 @@ def test_profile_keeps_which_games_only_for_marked_interests(
 
     me = client.get("/api/v1/me", **auth(session_token)).json()
     assert me["interest_details"] == {"games": ["Elden Ring"]}
+
+
+def test_phrases_come_split_into_grammar_blocks(client: Client) -> None:
+    lesson = Lesson.objects.get(language_id="zh", slug="gramatica-ordem")
+
+    detail = client.get(f"/api/v1/catalog/lessons/{lesson.id}").json()
+
+    assert [(b["text"], b["role"]) for b in detail["expressions"][0]["blocks"]] == [
+        ("我", "subject"),
+        ("喝", "verb"),
+        ("茶", "object"),
+    ]

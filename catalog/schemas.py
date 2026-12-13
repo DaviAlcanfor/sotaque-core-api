@@ -1,4 +1,4 @@
-from ninja import ModelSchema
+from ninja import ModelSchema, Schema
 
 from catalog.models import Expression, Language, Lesson
 
@@ -22,7 +22,15 @@ class LessonSummaryOut(ModelSchema):
         fields = ("id", "slug", "title", "summary", "level", "kind")
 
 
+class BlockOut(Schema):
+    text: str
+    role: str  # subject, verb, object, time, place, adjective, article, noun, particle, ...
+    gloss: str
+
+
 class ExpressionOut(ModelSchema):
+    blocks: list[BlockOut]
+
     class Meta:
         model = Expression
         fields = ("id", "text", "translation_pt", "romanization", "note_pt")

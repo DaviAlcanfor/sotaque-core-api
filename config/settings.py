@@ -133,6 +133,9 @@ AGENT_API_URL = os.environ.get("AGENT_API_URL", "http://localhost:8001").rstrip(
 # o core manda ao chamar o agent-api e confere em /internal/events.
 INTERNAL_API_KEY = os.environ.get("INTERNAL_API_KEY", "")
 
+# Push (FCM): o JSON da conta de serviço do Firebase. Vazio = push desligado.
+FIREBASE_SERVICE_ACCOUNT = os.environ.get("FIREBASE_SERVICE_ACCOUNT", "")
+
 # Eventos do BI. A tabela é do sotaque-database (schema `analytics`, com triggers e views);
 # o Django só insere. Os testes usam uma tabela comum no SQLite (ver settings_test).
 ANALYTICS_EVENTS_TABLE = 'analytics"."events'

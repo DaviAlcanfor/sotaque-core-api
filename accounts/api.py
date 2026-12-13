@@ -10,14 +10,15 @@ from django.core.cache import cache
 from django.db import IntegrityError, transaction
 from django.http import HttpRequest
 from django.utils import timezone
-from ninja import Router
+from ninja import Router, Status
 from ninja.errors import HttpError
 
-from accounts.models import ChatLink, PairingCode, ReminderSettings, User
+from accounts.models import ChatLink, Device, PairingCode, ReminderSettings, User
 from accounts.schemas import (
     ChatLinkIn,
     ChatLinkOut,
     ChatLinkResultOut,
+    DeviceIn,
     PairingCodeOut,
     ProfileIn,
     ProfileOut,
@@ -36,6 +37,7 @@ router = Router(tags=["aluno"], auth=x_session_token_auth)
 profile_router = Router(tags=["aluno"], auth=x_session_token_auth)
 chat_link_router = Router(tags=["aluno"], auth=x_session_token_auth)
 internal_router = Router(tags=["interno"], auth=InternalKey())
+device_router = Router(tags=["aluno"], auth=x_session_token_auth)
 
 
 def _user(request: HttpRequest) -> User:
@@ -70,6 +72,20 @@ def put_reminders(request: HttpRequest, payload: RemindersIn) -> ReminderSetting
     settings.save()
 
     return settings
+
+
+@device_router.put("", response={204: None})
+def put_device(request: HttpRequest, payload: DeviceIn) -> Status[None]:
+    """O app registra o aparelho para receber push."""
+    Device.objects.update_or_create(token=payload.token, defaults={"user": _user(request)})
+    return Status(204, None)
+
+
+@device_router.delete("", response={204: None})
+def delete_device(request: HttpRequest, payload: DeviceIn) -> Status[None]:
+    """Ao sair da conta, o aparelho deixa de receber."""
+    Device.objects.filter(token=payload.token, user=_user(request)).delete()
+    return Status(204, None)
 
 
 @profile_router.put("", response=ProfileOut)

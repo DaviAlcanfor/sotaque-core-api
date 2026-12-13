@@ -34,7 +34,7 @@ class ExpressionOut(ModelSchema):
 
     class Meta:
         model = Expression
-        fields = ("id", "text", "translation_pt", "romanization", "note_pt")
+        fields = ("id", "text", "translation_pt", "romanization", "note_pt", "image")
 
 
 class LessonOut(LessonSummaryOut):

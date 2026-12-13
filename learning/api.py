@@ -23,6 +23,7 @@ from learning.models import (
     Enrollment,
     PlacementResult,
     ReviewCard,
+    StudyDay,
 )
 from learning.placement import (
     PlacementTest,
@@ -135,6 +136,21 @@ def enroll(request: HttpRequest, code: str, payload: EnrollmentIn) -> Enrollment
         record_all([app_event(user.pk, EventType.LEVEL_UP, code, enrollment.level, props)])
 
     return enrollment
+
+
+@router.delete("/languages/{code}", response={204: None})
+def leave(request: HttpRequest, code: str) -> tuple[int, None]:
+    """Tira o idioma do aluno: some do progresso, da revisão geral e do histórico desse idioma.
+
+    Não tem volta; o app pede confirmação antes. Chamar de novo é seguro.
+    """
+    user = current_user(request)
+    with transaction.atomic():
+        for model in (ReviewCard, StudyDay, DailyMission, PlacementResult, ChatMessage):
+            model.objects.filter(user=user, language_id=code).delete()
+        Enrollment.objects.filter(user=user, language_id=code).delete()
+
+    return 204, None
 
 
 @router.post("/expressions/{expression_id}/card", response=ReviewCardOut)

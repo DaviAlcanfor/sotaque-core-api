@@ -103,6 +103,12 @@ class Expression(models.Model):
     translation_pt = models.CharField("tradução", max_length=200)
     romanization = models.CharField("romanização", max_length=200, blank=True)
     note_pt = models.CharField("nota", max_length=200, blank=True)
+    image = models.CharField(
+        "imagem",
+        max_length=16,
+        blank=True,
+        help_text="Emoji que mostra o significado (vocabulário). Vazio: sem imagem.",
+    )
     position = models.PositiveSmallIntegerField("ordem", default=0)
     # Lista de {"text", "role", "gloss", "romanization"?}: a frase em blocos, para colorir e montar.
     blocks = models.JSONField("blocos da frase", default=list, blank=True)

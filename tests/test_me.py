@@ -1,6 +1,9 @@
 import pytest
 from django.test import Client
 
+from catalog.models import Expression
+from learning.models import ReviewCard
+
 pytestmark = pytest.mark.django_db
 
 
@@ -43,3 +46,28 @@ def test_cannot_enroll_in_unknown_language(client: Client, session_token: str) -
     )
 
     assert response.status_code == 404
+
+
+def test_leaving_a_language_removes_it_and_its_cards(client: Client, session_token: str) -> None:
+    headers = {"X-Session-Token": session_token}
+    for code in ("fr", "en"):
+        client.put(
+            f"/api/v1/me/languages/{code}",
+            {"level": "A1"},
+            content_type="application/json",
+            headers=headers,
+        )
+    english = Expression.objects.filter(lesson__language_id="en").first()
+    french = Expression.objects.filter(lesson__language_id="fr").first()
+    assert english is not None and french is not None
+    for expression in (english, french):
+        client.post(f"/api/v1/me/expressions/{expression.pk}/card", headers=headers)
+
+    response = client.delete("/api/v1/me/languages/en", headers=headers)
+    again = client.delete("/api/v1/me/languages/en", headers=headers)
+
+    assert response.status_code == 204
+    assert again.status_code == 204
+    enrollments = client.get("/api/v1/me", headers=headers).json()["enrollments"]
+    assert [e["language"] for e in enrollments] == ["fr"]
+    assert list(ReviewCard.objects.values_list("language_id", flat=True)) == ["fr"]

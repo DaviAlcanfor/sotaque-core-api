@@ -97,7 +97,7 @@ O brief sugere começar com dois módulos no mesmo deploy. Aqui os dois já são
   - `PUT /api/v1/me/languages/{code}`;
   - `GET /health`.
 - **Admin:** idiomas, lições com expressões inline e matrículas.
-- **Dados iniciais:** os 6 idiomas vêm por migração, e a lição de exemplo (francês, "Na padaria") vem pela fixture `demo_fr`.
+- **Dados iniciais** (a fixture `demo_fr` foi substituída em 2026-12-12 pela migração `catalog/0006_seed_lessons`): os 6 idiomas vêm por migração, e a lição de exemplo (francês, "Na padaria") vem pela fixture `demo_fr`.
 - **Dependências:**
   - `django`, `django-ninja` e `django-allauth[headless]`: a stack escolhida;
   - `dj-database-url`: `DATABASE_URL` do Railway;

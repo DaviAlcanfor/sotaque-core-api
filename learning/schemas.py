@@ -92,6 +92,12 @@ class DayActivityOut(Schema):
     activities: int
 
 
+class LessonProgressOut(Schema):
+    lesson_id: int
+    saved: int
+    total: int
+
+
 class MistakeCountOut(Schema):
     category: str
     count: int

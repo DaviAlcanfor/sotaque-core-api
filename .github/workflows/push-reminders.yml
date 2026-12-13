@@ -1,0 +1,19 @@
+name: push-reminders
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          CORE_API_URL: https://sotaque-core-api-production.up.railway.app
+          INTERNAL_API_KEY: ${{ secrets.INTERNAL_API_KEY }}
+        run: |
+          if [ -z "$INTERNAL_API_KEY" ]; then
+            echo "::notice::Sem o secret INTERNAL_API_KEY: nada a fazer."
+            exit 0
+          fi
+          curl -fsS -X POST "$CORE_API_URL/api/v1/internal/push/dispatch" \
+            -H "X-Internal-Key: $INTERNAL_API_KEY"

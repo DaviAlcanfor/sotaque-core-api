@@ -17,7 +17,7 @@ from analytics.models import EventType
 from catalog.models import Expression, Language
 from learning.alphabet import AlphabetTrack, LessonLockedError, alphabet_track, complete_lesson
 from learning.models import ChatMessage, DailyMission, Enrollment, ReviewCard
-from learning.progress import Progress, progress, record_study
+from learning.progress import LessonProgress, Progress, lesson_progress, progress, record_study
 from learning.quiz import QuizQuestion, build_quiz
 from learning.schemas import (
     AlphabetTrackOut,
@@ -30,6 +30,7 @@ from learning.schemas import (
     DueReviewsOut,
     EnrollmentIn,
     EnrollmentOut,
+    LessonProgressOut,
     LiveSessionOut,
     LiveTranscriptIn,
     MeOut,
@@ -186,6 +187,15 @@ def get_progress(request: HttpRequest, code: str) -> Progress:
     get_object_or_404(Enrollment, user=user, language_id=code)
 
     return progress(user, code)
+
+
+@router.get("/languages/{code}/lesson-progress", response=list[LessonProgressOut])
+def get_lesson_progress(request: HttpRequest, code: str) -> list[LessonProgress]:
+    """Quantas expressões de cada lição o aluno já salvou."""
+    user = current_user(request)
+    get_object_or_404(Enrollment, user=user, language_id=code)
+
+    return lesson_progress(user, code)
 
 
 @router.get("/languages/{code}/quiz", response=list[QuizQuestionOut])

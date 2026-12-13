@@ -98,3 +98,39 @@ def test_dispatch_needs_the_key_and_the_credential(client: Client) -> None:
 
     assert client.post(url).status_code == 401
     assert client.post(url, headers={"X-Internal-Key": "internal-test"}).status_code == 503
+
+
+def study(user: User, days_ago: int) -> None:
+    day = NINE_AM.date() - timedelta(days=days_ago)
+    StudyDay.objects.create(user=user, language_id="fr", day=day, messages=1)
+
+
+def titles(now: datetime) -> list[str]:
+    sender = FakeSender()
+    dispatch(sender, now)
+    return [title for _, title in sender.sent]
+
+
+def test_streak_at_risk_at_eight_pm(user: User) -> None:
+    for days_ago in (1, 2, 3):
+        study(user, days_ago)
+
+    assert titles(NINE_AM + timedelta(hours=11)) == ["Sua sequência está em risco"]
+
+
+@pytest.mark.parametrize(("days_ago", "expected"), [(3, ["Bora voltar?"]), (4, []), (30, [])])
+def test_comeback_only_on_the_third_and_seventh_day(
+    user: User, days_ago: int, expected: list[str]
+) -> None:
+    ReminderSettings.objects.create(user=user, hours=[13], daily_mission=False)
+    study(user, days_ago)
+
+    assert titles(NINE_AM + timedelta(hours=4)) == expected
+
+
+def test_weekly_summary_goes_out_even_after_studying(user: User) -> None:
+    ReminderSettings.objects.create(user=user, weekly_summary=True)
+    sunday_6pm = NINE_AM + timedelta(days=6, hours=9)
+    StudyDay.objects.create(user=user, language_id="fr", day=sunday_6pm.date(), messages=1)
+
+    assert titles(sunday_6pm) == ["Resumo da semana"]

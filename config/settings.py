@@ -49,6 +49,8 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "allauth",
     "allauth.account",
+    "allauth.socialaccount",
+    "allauth.socialaccount.providers.google",
     "allauth.headless",
     "allauth.usersessions",
     "accounts",
@@ -121,6 +123,13 @@ ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*"]
 ACCOUNT_USER_MODEL_USERNAME_FIELD = None
 ACCOUNT_EMAIL_VERIFICATION = os.environ.get("ACCOUNT_EMAIL_VERIFICATION", "optional")
+
+# Login com Google: o app manda o id_token para /_allauth/app/v1/auth/provider/token. O client ID
+# é o "Web client" do Firebase (não é segredo). Vazio = login com Google desligado.
+GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
+SOCIALACCOUNT_PROVIDERS = {
+    "google": {"APPS": [{"client_id": GOOGLE_CLIENT_ID}] if GOOGLE_CLIENT_ID else []}
+}
 
 HEADLESS_ONLY = True
 HEADLESS_CLIENTS = ("app",)

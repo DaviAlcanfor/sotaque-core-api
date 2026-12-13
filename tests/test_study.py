@@ -183,6 +183,7 @@ def test_every_published_lesson_has_a_topic_and_the_api_sends_it(client: Client)
         "situacoes",
         "vocabulario",
         "gramatica",
+        "interesses",
     }
     assert not lessons.filter(kind="grammar").exclude(topic="gramatica").exists()
 

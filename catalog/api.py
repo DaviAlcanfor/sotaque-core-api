@@ -5,7 +5,7 @@ from django.http import HttpRequest
 from django.shortcuts import get_object_or_404
 from ninja import Router
 
-from catalog.models import Language, Lesson
+from catalog.models import Language, Lesson, LessonTopic
 from catalog.schemas import LanguageOut, LessonOut, LessonSummaryOut
 
 router = Router(tags=["catálogo"])
@@ -24,7 +24,8 @@ def list_languages(request: HttpRequest) -> QuerySet[Language]:
 def list_lessons(request: HttpRequest, code: str) -> QuerySet[Lesson]:
     language = get_object_or_404(Language, code=code, is_available=True)
 
-    return published_lessons().filter(language=language)
+    # As de interesse saem em /me/languages/{code}/discover, filtradas pelo gosto do aluno.
+    return published_lessons().filter(language=language).exclude(topic=LessonTopic.INTERESTS)
 
 
 @router.get("/lessons/{lesson_id}", response=LessonOut)

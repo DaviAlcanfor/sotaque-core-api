@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from catalog.models import Expression, Glyph, Language, Lesson
+from catalog.models import Expression, Glyph, Language, Lesson, Pick
 
 
 @admin.register(Language)
@@ -38,3 +38,11 @@ class GlyphAdmin(admin.ModelAdmin[Glyph]):
     list_filter = ("language", "group")
     list_editable = ("position",)
     search_fields = ("symbol", "name", "hint_pt")
+
+
+@admin.register(Pick)
+class PickAdmin(admin.ModelAdmin[Pick]):
+    list_display = ("title", "by", "language", "kind", "position", "is_published")
+    list_filter = ("language", "kind", "is_published")
+    list_editable = ("position", "is_published")
+    search_fields = ("title", "by", "about_pt")

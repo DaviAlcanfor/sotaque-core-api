@@ -1,0 +1,1982 @@
+[
+ {
+  "language": "en",
+  "slug": "interesse-games",
+  "title": "Games",
+  "summary": "Palavras para jogar e falar de jogo.",
+  "interests": [
+   "games",
+   "esports"
+  ],
+  "words": [
+   {
+    "text": "game",
+    "romanization": "",
+    "translation_pt": "jogo",
+    "image": "🎮",
+    "note_pt": ""
+   },
+   {
+    "text": "match",
+    "romanization": "",
+    "translation_pt": "partida",
+    "image": "🕹️",
+    "note_pt": ""
+   },
+   {
+    "text": "team",
+    "romanization": "",
+    "translation_pt": "time",
+    "image": "👥",
+    "note_pt": ""
+   },
+   {
+    "text": "level",
+    "romanization": "",
+    "translation_pt": "nível",
+    "image": "🪜",
+    "note_pt": ""
+   },
+   {
+    "text": "to win",
+    "romanization": "",
+    "translation_pt": "ganhar",
+    "image": "🏆",
+    "note_pt": ""
+   },
+   {
+    "text": "to lose",
+    "romanization": "",
+    "translation_pt": "perder",
+    "image": "💔",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "fr",
+  "slug": "interesse-games",
+  "title": "Games",
+  "summary": "Palavras para jogar e falar de jogo.",
+  "interests": [
+   "games",
+   "esports"
+  ],
+  "words": [
+   {
+    "text": "le jeu",
+    "romanization": "",
+    "translation_pt": "o jogo",
+    "image": "🎮",
+    "note_pt": ""
+   },
+   {
+    "text": "la partie",
+    "romanization": "",
+    "translation_pt": "a partida",
+    "image": "🕹️",
+    "note_pt": ""
+   },
+   {
+    "text": "l'équipe",
+    "romanization": "",
+    "translation_pt": "o time",
+    "image": "👥",
+    "note_pt": ""
+   },
+   {
+    "text": "le niveau",
+    "romanization": "",
+    "translation_pt": "o nível",
+    "image": "🪜",
+    "note_pt": ""
+   },
+   {
+    "text": "gagner",
+    "romanization": "",
+    "translation_pt": "ganhar",
+    "image": "🏆",
+    "note_pt": ""
+   },
+   {
+    "text": "perdre",
+    "romanization": "",
+    "translation_pt": "perder",
+    "image": "💔",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "slug": "interesse-games",
+  "title": "Games",
+  "summary": "Palavras para jogar e falar de jogo.",
+  "interests": [
+   "games",
+   "esports"
+  ],
+  "words": [
+   {
+    "text": "el juego",
+    "romanization": "",
+    "translation_pt": "o jogo",
+    "image": "🎮",
+    "note_pt": ""
+   },
+   {
+    "text": "la partida",
+    "romanization": "",
+    "translation_pt": "a partida",
+    "image": "🕹️",
+    "note_pt": ""
+   },
+   {
+    "text": "el equipo",
+    "romanization": "",
+    "translation_pt": "o time",
+    "image": "👥",
+    "note_pt": ""
+   },
+   {
+    "text": "el nivel",
+    "romanization": "",
+    "translation_pt": "o nível",
+    "image": "🪜",
+    "note_pt": ""
+   },
+   {
+    "text": "ganar",
+    "romanization": "",
+    "translation_pt": "ganhar",
+    "image": "🏆",
+    "note_pt": ""
+   },
+   {
+    "text": "perder",
+    "romanization": "",
+    "translation_pt": "perder",
+    "image": "💔",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "it",
+  "slug": "interesse-games",
+  "title": "Games",
+  "summary": "Palavras para jogar e falar de jogo.",
+  "interests": [
+   "games",
+   "esports"
+  ],
+  "words": [
+   {
+    "text": "il gioco",
+    "romanization": "",
+    "translation_pt": "o jogo",
+    "image": "🎮",
+    "note_pt": ""
+   },
+   {
+    "text": "la partita",
+    "romanization": "",
+    "translation_pt": "a partida",
+    "image": "🕹️",
+    "note_pt": ""
+   },
+   {
+    "text": "la squadra",
+    "romanization": "",
+    "translation_pt": "o time",
+    "image": "👥",
+    "note_pt": ""
+   },
+   {
+    "text": "il livello",
+    "romanization": "",
+    "translation_pt": "o nível",
+    "image": "🪜",
+    "note_pt": ""
+   },
+   {
+    "text": "vincere",
+    "romanization": "",
+    "translation_pt": "ganhar",
+    "image": "🏆",
+    "note_pt": ""
+   },
+   {
+    "text": "perdere",
+    "romanization": "",
+    "translation_pt": "perder",
+    "image": "💔",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "slug": "interesse-games",
+  "title": "Games",
+  "summary": "Palavras para jogar e falar de jogo.",
+  "interests": [
+   "games",
+   "esports"
+  ],
+  "words": [
+   {
+    "text": "游戏",
+    "romanization": "yóuxì",
+    "translation_pt": "jogo",
+    "image": "🎮",
+    "note_pt": ""
+   },
+   {
+    "text": "一局",
+    "romanization": "yì jú",
+    "translation_pt": "partida",
+    "image": "🕹️",
+    "note_pt": ""
+   },
+   {
+    "text": "队伍",
+    "romanization": "duìwu",
+    "translation_pt": "time",
+    "image": "👥",
+    "note_pt": ""
+   },
+   {
+    "text": "关卡",
+    "romanization": "guānkǎ",
+    "translation_pt": "nível",
+    "image": "🪜",
+    "note_pt": ""
+   },
+   {
+    "text": "赢",
+    "romanization": "yíng",
+    "translation_pt": "ganhar",
+    "image": "🏆",
+    "note_pt": ""
+   },
+   {
+    "text": "输",
+    "romanization": "shū",
+    "translation_pt": "perder",
+    "image": "💔",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "ar",
+  "slug": "interesse-games",
+  "title": "Games",
+  "summary": "Palavras para jogar e falar de jogo.",
+  "interests": [
+   "games",
+   "esports"
+  ],
+  "words": [
+   {
+    "text": "لعبة",
+    "romanization": "luʿba",
+    "translation_pt": "jogo",
+    "image": "🎮",
+    "note_pt": ""
+   },
+   {
+    "text": "جولة",
+    "romanization": "jawla",
+    "translation_pt": "partida",
+    "image": "🕹️",
+    "note_pt": ""
+   },
+   {
+    "text": "فريق",
+    "romanization": "farīq",
+    "translation_pt": "time",
+    "image": "👥",
+    "note_pt": ""
+   },
+   {
+    "text": "مستوى",
+    "romanization": "mustawā",
+    "translation_pt": "nível",
+    "image": "🪜",
+    "note_pt": ""
+   },
+   {
+    "text": "يفوز",
+    "romanization": "yafūz",
+    "translation_pt": "ganhar",
+    "image": "🏆",
+    "note_pt": ""
+   },
+   {
+    "text": "يخسر",
+    "romanization": "yakhsar",
+    "translation_pt": "perder",
+    "image": "💔",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "slug": "interesse-futebol",
+  "title": "Futebol",
+  "summary": "Do estádio à resenha do jogo.",
+  "interests": [
+   "football"
+  ],
+  "words": [
+   {
+    "text": "ball",
+    "romanization": "",
+    "translation_pt": "bola",
+    "image": "⚽",
+    "note_pt": ""
+   },
+   {
+    "text": "goal",
+    "romanization": "",
+    "translation_pt": "gol",
+    "image": "🥅",
+    "note_pt": ""
+   },
+   {
+    "text": "stadium",
+    "romanization": "",
+    "translation_pt": "estádio",
+    "image": "🏟️",
+    "note_pt": ""
+   },
+   {
+    "text": "referee",
+    "romanization": "",
+    "translation_pt": "juiz",
+    "image": "🟨",
+    "note_pt": ""
+   },
+   {
+    "text": "fan",
+    "romanization": "",
+    "translation_pt": "torcedor",
+    "image": "📣",
+    "note_pt": ""
+   },
+   {
+    "text": "to shoot",
+    "romanization": "",
+    "translation_pt": "chutar a gol",
+    "image": "🦶",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "fr",
+  "slug": "interesse-futebol",
+  "title": "Futebol",
+  "summary": "Do estádio à resenha do jogo.",
+  "interests": [
+   "football"
+  ],
+  "words": [
+   {
+    "text": "le ballon",
+    "romanization": "",
+    "translation_pt": "a bola",
+    "image": "⚽",
+    "note_pt": ""
+   },
+   {
+    "text": "le but",
+    "romanization": "",
+    "translation_pt": "o gol",
+    "image": "🥅",
+    "note_pt": ""
+   },
+   {
+    "text": "le stade",
+    "romanization": "",
+    "translation_pt": "o estádio",
+    "image": "🏟️",
+    "note_pt": ""
+   },
+   {
+    "text": "l'arbitre",
+    "romanization": "",
+    "translation_pt": "o juiz",
+    "image": "🟨",
+    "note_pt": ""
+   },
+   {
+    "text": "le supporter",
+    "romanization": "",
+    "translation_pt": "o torcedor",
+    "image": "📣",
+    "note_pt": ""
+   },
+   {
+    "text": "tirer",
+    "romanization": "",
+    "translation_pt": "chutar a gol",
+    "image": "🦶",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "slug": "interesse-futebol",
+  "title": "Futebol",
+  "summary": "Do estádio à resenha do jogo.",
+  "interests": [
+   "football"
+  ],
+  "words": [
+   {
+    "text": "el balón",
+    "romanization": "",
+    "translation_pt": "a bola",
+    "image": "⚽",
+    "note_pt": ""
+   },
+   {
+    "text": "el gol",
+    "romanization": "",
+    "translation_pt": "o gol",
+    "image": "🥅",
+    "note_pt": ""
+   },
+   {
+    "text": "el estadio",
+    "romanization": "",
+    "translation_pt": "o estádio",
+    "image": "🏟️",
+    "note_pt": ""
+   },
+   {
+    "text": "el árbitro",
+    "romanization": "",
+    "translation_pt": "o juiz",
+    "image": "🟨",
+    "note_pt": ""
+   },
+   {
+    "text": "el aficionado",
+    "romanization": "",
+    "translation_pt": "o torcedor",
+    "image": "📣",
+    "note_pt": ""
+   },
+   {
+    "text": "chutar",
+    "romanization": "",
+    "translation_pt": "chutar a gol",
+    "image": "🦶",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "it",
+  "slug": "interesse-futebol",
+  "title": "Futebol",
+  "summary": "Do estádio à resenha do jogo.",
+  "interests": [
+   "football"
+  ],
+  "words": [
+   {
+    "text": "il pallone",
+    "romanization": "",
+    "translation_pt": "a bola",
+    "image": "⚽",
+    "note_pt": ""
+   },
+   {
+    "text": "il gol",
+    "romanization": "",
+    "translation_pt": "o gol",
+    "image": "🥅",
+    "note_pt": ""
+   },
+   {
+    "text": "lo stadio",
+    "romanization": "",
+    "translation_pt": "o estádio",
+    "image": "🏟️",
+    "note_pt": ""
+   },
+   {
+    "text": "l'arbitro",
+    "romanization": "",
+    "translation_pt": "o juiz",
+    "image": "🟨",
+    "note_pt": ""
+   },
+   {
+    "text": "il tifoso",
+    "romanization": "",
+    "translation_pt": "o torcedor",
+    "image": "📣",
+    "note_pt": ""
+   },
+   {
+    "text": "tirare",
+    "romanization": "",
+    "translation_pt": "chutar a gol",
+    "image": "🦶",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "slug": "interesse-futebol",
+  "title": "Futebol",
+  "summary": "Do estádio à resenha do jogo.",
+  "interests": [
+   "football"
+  ],
+  "words": [
+   {
+    "text": "球",
+    "romanization": "qiú",
+    "translation_pt": "bola",
+    "image": "⚽",
+    "note_pt": ""
+   },
+   {
+    "text": "进球",
+    "romanization": "jìnqiú",
+    "translation_pt": "gol",
+    "image": "🥅",
+    "note_pt": ""
+   },
+   {
+    "text": "体育场",
+    "romanization": "tǐyùchǎng",
+    "translation_pt": "estádio",
+    "image": "🏟️",
+    "note_pt": ""
+   },
+   {
+    "text": "裁判",
+    "romanization": "cáipàn",
+    "translation_pt": "juiz",
+    "image": "🟨",
+    "note_pt": ""
+   },
+   {
+    "text": "球迷",
+    "romanization": "qiúmí",
+    "translation_pt": "torcedor",
+    "image": "📣",
+    "note_pt": ""
+   },
+   {
+    "text": "射门",
+    "romanization": "shèmén",
+    "translation_pt": "chutar a gol",
+    "image": "🦶",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "ar",
+  "slug": "interesse-futebol",
+  "title": "Futebol",
+  "summary": "Do estádio à resenha do jogo.",
+  "interests": [
+   "football"
+  ],
+  "words": [
+   {
+    "text": "كرة",
+    "romanization": "kura",
+    "translation_pt": "bola",
+    "image": "⚽",
+    "note_pt": ""
+   },
+   {
+    "text": "هدف",
+    "romanization": "hadaf",
+    "translation_pt": "gol",
+    "image": "🥅",
+    "note_pt": ""
+   },
+   {
+    "text": "ملعب",
+    "romanization": "malʿab",
+    "translation_pt": "estádio",
+    "image": "🏟️",
+    "note_pt": ""
+   },
+   {
+    "text": "حكم",
+    "romanization": "ḥakam",
+    "translation_pt": "juiz",
+    "image": "🟨",
+    "note_pt": ""
+   },
+   {
+    "text": "مشجع",
+    "romanization": "mushajjiʿ",
+    "translation_pt": "torcedor",
+    "image": "📣",
+    "note_pt": ""
+   },
+   {
+    "text": "يسدد",
+    "romanization": "yusaddid",
+    "translation_pt": "chutar a gol",
+    "image": "🦶",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "slug": "interesse-musica",
+  "title": "Música",
+  "summary": "Para falar do que você escuta.",
+  "interests": [
+   "music",
+   "rap",
+   "rock",
+   "kpop",
+   "brazilian_music"
+  ],
+  "words": [
+   {
+    "text": "song",
+    "romanization": "",
+    "translation_pt": "música",
+    "image": "🎵",
+    "note_pt": ""
+   },
+   {
+    "text": "singer",
+    "romanization": "",
+    "translation_pt": "cantor",
+    "image": "🎤",
+    "note_pt": ""
+   },
+   {
+    "text": "band",
+    "romanization": "",
+    "translation_pt": "banda",
+    "image": "🎸",
+    "note_pt": ""
+   },
+   {
+    "text": "concert",
+    "romanization": "",
+    "translation_pt": "show",
+    "image": "🎟️",
+    "note_pt": ""
+   },
+   {
+    "text": "to listen",
+    "romanization": "",
+    "translation_pt": "ouvir",
+    "image": "🎧",
+    "note_pt": ""
+   },
+   {
+    "text": "to sing",
+    "romanization": "",
+    "translation_pt": "cantar",
+    "image": "🎶",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "fr",
+  "slug": "interesse-musica",
+  "title": "Música",
+  "summary": "Para falar do que você escuta.",
+  "interests": [
+   "music",
+   "rap",
+   "rock",
+   "kpop",
+   "brazilian_music"
+  ],
+  "words": [
+   {
+    "text": "la chanson",
+    "romanization": "",
+    "translation_pt": "a música",
+    "image": "🎵",
+    "note_pt": ""
+   },
+   {
+    "text": "le chanteur",
+    "romanization": "",
+    "translation_pt": "o cantor",
+    "image": "🎤",
+    "note_pt": ""
+   },
+   {
+    "text": "le groupe",
+    "romanization": "",
+    "translation_pt": "a banda",
+    "image": "🎸",
+    "note_pt": ""
+   },
+   {
+    "text": "le concert",
+    "romanization": "",
+    "translation_pt": "o show",
+    "image": "🎟️",
+    "note_pt": ""
+   },
+   {
+    "text": "écouter",
+    "romanization": "",
+    "translation_pt": "ouvir",
+    "image": "🎧",
+    "note_pt": ""
+   },
+   {
+    "text": "chanter",
+    "romanization": "",
+    "translation_pt": "cantar",
+    "image": "🎶",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "slug": "interesse-musica",
+  "title": "Música",
+  "summary": "Para falar do que você escuta.",
+  "interests": [
+   "music",
+   "rap",
+   "rock",
+   "kpop",
+   "brazilian_music"
+  ],
+  "words": [
+   {
+    "text": "la canción",
+    "romanization": "",
+    "translation_pt": "a música",
+    "image": "🎵",
+    "note_pt": ""
+   },
+   {
+    "text": "el cantante",
+    "romanization": "",
+    "translation_pt": "o cantor",
+    "image": "🎤",
+    "note_pt": ""
+   },
+   {
+    "text": "el grupo",
+    "romanization": "",
+    "translation_pt": "a banda",
+    "image": "🎸",
+    "note_pt": ""
+   },
+   {
+    "text": "el concierto",
+    "romanization": "",
+    "translation_pt": "o show",
+    "image": "🎟️",
+    "note_pt": ""
+   },
+   {
+    "text": "escuchar",
+    "romanization": "",
+    "translation_pt": "ouvir",
+    "image": "🎧",
+    "note_pt": ""
+   },
+   {
+    "text": "cantar",
+    "romanization": "",
+    "translation_pt": "cantar",
+    "image": "🎶",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "it",
+  "slug": "interesse-musica",
+  "title": "Música",
+  "summary": "Para falar do que você escuta.",
+  "interests": [
+   "music",
+   "rap",
+   "rock",
+   "kpop",
+   "brazilian_music"
+  ],
+  "words": [
+   {
+    "text": "la canzone",
+    "romanization": "",
+    "translation_pt": "a música",
+    "image": "🎵",
+    "note_pt": ""
+   },
+   {
+    "text": "il cantante",
+    "romanization": "",
+    "translation_pt": "o cantor",
+    "image": "🎤",
+    "note_pt": ""
+   },
+   {
+    "text": "il gruppo",
+    "romanization": "",
+    "translation_pt": "a banda",
+    "image": "🎸",
+    "note_pt": ""
+   },
+   {
+    "text": "il concerto",
+    "romanization": "",
+    "translation_pt": "o show",
+    "image": "🎟️",
+    "note_pt": ""
+   },
+   {
+    "text": "ascoltare",
+    "romanization": "",
+    "translation_pt": "ouvir",
+    "image": "🎧",
+    "note_pt": ""
+   },
+   {
+    "text": "cantare",
+    "romanization": "",
+    "translation_pt": "cantar",
+    "image": "🎶",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "slug": "interesse-musica",
+  "title": "Música",
+  "summary": "Para falar do que você escuta.",
+  "interests": [
+   "music",
+   "rap",
+   "rock",
+   "kpop",
+   "brazilian_music"
+  ],
+  "words": [
+   {
+    "text": "歌",
+    "romanization": "gē",
+    "translation_pt": "música",
+    "image": "🎵",
+    "note_pt": ""
+   },
+   {
+    "text": "歌手",
+    "romanization": "gēshǒu",
+    "translation_pt": "cantor",
+    "image": "🎤",
+    "note_pt": ""
+   },
+   {
+    "text": "乐队",
+    "romanization": "yuèduì",
+    "translation_pt": "banda",
+    "image": "🎸",
+    "note_pt": ""
+   },
+   {
+    "text": "演唱会",
+    "romanization": "yǎnchànghuì",
+    "translation_pt": "show",
+    "image": "🎟️",
+    "note_pt": ""
+   },
+   {
+    "text": "听",
+    "romanization": "tīng",
+    "translation_pt": "ouvir",
+    "image": "🎧",
+    "note_pt": ""
+   },
+   {
+    "text": "唱",
+    "romanization": "chàng",
+    "translation_pt": "cantar",
+    "image": "🎶",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "ar",
+  "slug": "interesse-musica",
+  "title": "Música",
+  "summary": "Para falar do que você escuta.",
+  "interests": [
+   "music",
+   "rap",
+   "rock",
+   "kpop",
+   "brazilian_music"
+  ],
+  "words": [
+   {
+    "text": "أغنية",
+    "romanization": "ughniya",
+    "translation_pt": "música",
+    "image": "🎵",
+    "note_pt": ""
+   },
+   {
+    "text": "مغنٍّ",
+    "romanization": "mughannin",
+    "translation_pt": "cantor",
+    "image": "🎤",
+    "note_pt": ""
+   },
+   {
+    "text": "فرقة",
+    "romanization": "firqa",
+    "translation_pt": "banda",
+    "image": "🎸",
+    "note_pt": ""
+   },
+   {
+    "text": "حفلة",
+    "romanization": "ḥafla",
+    "translation_pt": "show",
+    "image": "🎟️",
+    "note_pt": ""
+   },
+   {
+    "text": "يستمع",
+    "romanization": "yastamiʿ",
+    "translation_pt": "ouvir",
+    "image": "🎧",
+    "note_pt": ""
+   },
+   {
+    "text": "يغني",
+    "romanization": "yughannī",
+    "translation_pt": "cantar",
+    "image": "🎶",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "slug": "interesse-telas",
+  "title": "Séries e filmes",
+  "summary": "Para maratonar e comentar depois.",
+  "interests": [
+   "series",
+   "movies",
+   "anime",
+   "books"
+  ],
+  "words": [
+   {
+    "text": "movie",
+    "romanization": "",
+    "translation_pt": "filme",
+    "image": "🎬",
+    "note_pt": ""
+   },
+   {
+    "text": "series",
+    "romanization": "",
+    "translation_pt": "série",
+    "image": "📺",
+    "note_pt": ""
+   },
+   {
+    "text": "episode",
+    "romanization": "",
+    "translation_pt": "episódio",
+    "image": "▶️",
+    "note_pt": ""
+   },
+   {
+    "text": "character",
+    "romanization": "",
+    "translation_pt": "personagem",
+    "image": "🦸",
+    "note_pt": ""
+   },
+   {
+    "text": "subtitles",
+    "romanization": "",
+    "translation_pt": "legenda",
+    "image": "💬",
+    "note_pt": ""
+   },
+   {
+    "text": "to watch",
+    "romanization": "",
+    "translation_pt": "assistir",
+    "image": "🍿",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "fr",
+  "slug": "interesse-telas",
+  "title": "Séries e filmes",
+  "summary": "Para maratonar e comentar depois.",
+  "interests": [
+   "series",
+   "movies",
+   "anime",
+   "books"
+  ],
+  "words": [
+   {
+    "text": "le film",
+    "romanization": "",
+    "translation_pt": "o filme",
+    "image": "🎬",
+    "note_pt": ""
+   },
+   {
+    "text": "la série",
+    "romanization": "",
+    "translation_pt": "a série",
+    "image": "📺",
+    "note_pt": ""
+   },
+   {
+    "text": "l'épisode",
+    "romanization": "",
+    "translation_pt": "o episódio",
+    "image": "▶️",
+    "note_pt": ""
+   },
+   {
+    "text": "le personnage",
+    "romanization": "",
+    "translation_pt": "o personagem",
+    "image": "🦸",
+    "note_pt": ""
+   },
+   {
+    "text": "les sous-titres",
+    "romanization": "",
+    "translation_pt": "a legenda",
+    "image": "💬",
+    "note_pt": ""
+   },
+   {
+    "text": "regarder",
+    "romanization": "",
+    "translation_pt": "assistir",
+    "image": "🍿",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "slug": "interesse-telas",
+  "title": "Séries e filmes",
+  "summary": "Para maratonar e comentar depois.",
+  "interests": [
+   "series",
+   "movies",
+   "anime",
+   "books"
+  ],
+  "words": [
+   {
+    "text": "la película",
+    "romanization": "",
+    "translation_pt": "o filme",
+    "image": "🎬",
+    "note_pt": ""
+   },
+   {
+    "text": "la serie",
+    "romanization": "",
+    "translation_pt": "a série",
+    "image": "📺",
+    "note_pt": ""
+   },
+   {
+    "text": "el episodio",
+    "romanization": "",
+    "translation_pt": "o episódio",
+    "image": "▶️",
+    "note_pt": ""
+   },
+   {
+    "text": "el personaje",
+    "romanization": "",
+    "translation_pt": "o personagem",
+    "image": "🦸",
+    "note_pt": ""
+   },
+   {
+    "text": "los subtítulos",
+    "romanization": "",
+    "translation_pt": "a legenda",
+    "image": "💬",
+    "note_pt": ""
+   },
+   {
+    "text": "ver",
+    "romanization": "",
+    "translation_pt": "assistir",
+    "image": "🍿",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "it",
+  "slug": "interesse-telas",
+  "title": "Séries e filmes",
+  "summary": "Para maratonar e comentar depois.",
+  "interests": [
+   "series",
+   "movies",
+   "anime",
+   "books"
+  ],
+  "words": [
+   {
+    "text": "il film",
+    "romanization": "",
+    "translation_pt": "o filme",
+    "image": "🎬",
+    "note_pt": ""
+   },
+   {
+    "text": "la serie",
+    "romanization": "",
+    "translation_pt": "a série",
+    "image": "📺",
+    "note_pt": ""
+   },
+   {
+    "text": "l'episodio",
+    "romanization": "",
+    "translation_pt": "o episódio",
+    "image": "▶️",
+    "note_pt": ""
+   },
+   {
+    "text": "il personaggio",
+    "romanization": "",
+    "translation_pt": "o personagem",
+    "image": "🦸",
+    "note_pt": ""
+   },
+   {
+    "text": "i sottotitoli",
+    "romanization": "",
+    "translation_pt": "a legenda",
+    "image": "💬",
+    "note_pt": ""
+   },
+   {
+    "text": "guardare",
+    "romanization": "",
+    "translation_pt": "assistir",
+    "image": "🍿",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "slug": "interesse-telas",
+  "title": "Séries e filmes",
+  "summary": "Para maratonar e comentar depois.",
+  "interests": [
+   "series",
+   "movies",
+   "anime",
+   "books"
+  ],
+  "words": [
+   {
+    "text": "电影",
+    "romanization": "diànyǐng",
+    "translation_pt": "filme",
+    "image": "🎬",
+    "note_pt": ""
+   },
+   {
+    "text": "电视剧",
+    "romanization": "diànshìjù",
+    "translation_pt": "série",
+    "image": "📺",
+    "note_pt": ""
+   },
+   {
+    "text": "一集",
+    "romanization": "yì jí",
+    "translation_pt": "episódio",
+    "image": "▶️",
+    "note_pt": ""
+   },
+   {
+    "text": "角色",
+    "romanization": "juésè",
+    "translation_pt": "personagem",
+    "image": "🦸",
+    "note_pt": ""
+   },
+   {
+    "text": "字幕",
+    "romanization": "zìmù",
+    "translation_pt": "legenda",
+    "image": "💬",
+    "note_pt": ""
+   },
+   {
+    "text": "看",
+    "romanization": "kàn",
+    "translation_pt": "assistir",
+    "image": "🍿",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "ar",
+  "slug": "interesse-telas",
+  "title": "Séries e filmes",
+  "summary": "Para maratonar e comentar depois.",
+  "interests": [
+   "series",
+   "movies",
+   "anime",
+   "books"
+  ],
+  "words": [
+   {
+    "text": "فيلم",
+    "romanization": "fīlm",
+    "translation_pt": "filme",
+    "image": "🎬",
+    "note_pt": ""
+   },
+   {
+    "text": "مسلسل",
+    "romanization": "musalsal",
+    "translation_pt": "série",
+    "image": "📺",
+    "note_pt": ""
+   },
+   {
+    "text": "حلقة",
+    "romanization": "ḥalqa",
+    "translation_pt": "episódio",
+    "image": "▶️",
+    "note_pt": ""
+   },
+   {
+    "text": "شخصية",
+    "romanization": "shakhṣiyya",
+    "translation_pt": "personagem",
+    "image": "🦸",
+    "note_pt": ""
+   },
+   {
+    "text": "ترجمة",
+    "romanization": "tarjama",
+    "translation_pt": "legenda",
+    "image": "💬",
+    "note_pt": ""
+   },
+   {
+    "text": "يشاهد",
+    "romanization": "yushāhid",
+    "translation_pt": "assistir",
+    "image": "🍿",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "slug": "interesse-tecnologia",
+  "title": "Tecnologia",
+  "summary": "Celular, computador e internet.",
+  "interests": [
+   "tech",
+   "programming",
+   "data",
+   "ai"
+  ],
+  "words": [
+   {
+    "text": "phone",
+    "romanization": "",
+    "translation_pt": "celular",
+    "image": "📱",
+    "note_pt": ""
+   },
+   {
+    "text": "computer",
+    "romanization": "",
+    "translation_pt": "computador",
+    "image": "💻",
+    "note_pt": ""
+   },
+   {
+    "text": "screen",
+    "romanization": "",
+    "translation_pt": "tela",
+    "image": "🖥️",
+    "note_pt": ""
+   },
+   {
+    "text": "password",
+    "romanization": "",
+    "translation_pt": "senha",
+    "image": "🔑",
+    "note_pt": ""
+   },
+   {
+    "text": "app",
+    "romanization": "",
+    "translation_pt": "aplicativo",
+    "image": "📲",
+    "note_pt": ""
+   },
+   {
+    "text": "to download",
+    "romanization": "",
+    "translation_pt": "baixar",
+    "image": "⬇️",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "fr",
+  "slug": "interesse-tecnologia",
+  "title": "Tecnologia",
+  "summary": "Celular, computador e internet.",
+  "interests": [
+   "tech",
+   "programming",
+   "data",
+   "ai"
+  ],
+  "words": [
+   {
+    "text": "le portable",
+    "romanization": "",
+    "translation_pt": "o celular",
+    "image": "📱",
+    "note_pt": "Também: le téléphone."
+   },
+   {
+    "text": "l'ordinateur",
+    "romanization": "",
+    "translation_pt": "o computador",
+    "image": "💻",
+    "note_pt": "No dia a dia: l'ordi."
+   },
+   {
+    "text": "l'écran",
+    "romanization": "",
+    "translation_pt": "a tela",
+    "image": "🖥️",
+    "note_pt": ""
+   },
+   {
+    "text": "le mot de passe",
+    "romanization": "",
+    "translation_pt": "a senha",
+    "image": "🔑",
+    "note_pt": ""
+   },
+   {
+    "text": "l'application",
+    "romanization": "",
+    "translation_pt": "o aplicativo",
+    "image": "📲",
+    "note_pt": ""
+   },
+   {
+    "text": "télécharger",
+    "romanization": "",
+    "translation_pt": "baixar",
+    "image": "⬇️",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "slug": "interesse-tecnologia",
+  "title": "Tecnologia",
+  "summary": "Celular, computador e internet.",
+  "interests": [
+   "tech",
+   "programming",
+   "data",
+   "ai"
+  ],
+  "words": [
+   {
+    "text": "el móvil",
+    "romanization": "",
+    "translation_pt": "o celular",
+    "image": "📱",
+    "note_pt": "Na América Latina: el celular."
+   },
+   {
+    "text": "el ordenador",
+    "romanization": "",
+    "translation_pt": "o computador",
+    "image": "💻",
+    "note_pt": "Na América Latina: la computadora."
+   },
+   {
+    "text": "la pantalla",
+    "romanization": "",
+    "translation_pt": "a tela",
+    "image": "🖥️",
+    "note_pt": ""
+   },
+   {
+    "text": "la contraseña",
+    "romanization": "",
+    "translation_pt": "a senha",
+    "image": "🔑",
+    "note_pt": ""
+   },
+   {
+    "text": "la aplicación",
+    "romanization": "",
+    "translation_pt": "o aplicativo",
+    "image": "📲",
+    "note_pt": ""
+   },
+   {
+    "text": "descargar",
+    "romanization": "",
+    "translation_pt": "baixar",
+    "image": "⬇️",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "it",
+  "slug": "interesse-tecnologia",
+  "title": "Tecnologia",
+  "summary": "Celular, computador e internet.",
+  "interests": [
+   "tech",
+   "programming",
+   "data",
+   "ai"
+  ],
+  "words": [
+   {
+    "text": "il cellulare",
+    "romanization": "",
+    "translation_pt": "o celular",
+    "image": "📱",
+    "note_pt": ""
+   },
+   {
+    "text": "il computer",
+    "romanization": "",
+    "translation_pt": "o computador",
+    "image": "💻",
+    "note_pt": ""
+   },
+   {
+    "text": "lo schermo",
+    "romanization": "",
+    "translation_pt": "a tela",
+    "image": "🖥️",
+    "note_pt": ""
+   },
+   {
+    "text": "la password",
+    "romanization": "",
+    "translation_pt": "a senha",
+    "image": "🔑",
+    "note_pt": ""
+   },
+   {
+    "text": "l'app",
+    "romanization": "",
+    "translation_pt": "o aplicativo",
+    "image": "📲",
+    "note_pt": ""
+   },
+   {
+    "text": "scaricare",
+    "romanization": "",
+    "translation_pt": "baixar",
+    "image": "⬇️",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "slug": "interesse-tecnologia",
+  "title": "Tecnologia",
+  "summary": "Celular, computador e internet.",
+  "interests": [
+   "tech",
+   "programming",
+   "data",
+   "ai"
+  ],
+  "words": [
+   {
+    "text": "手机",
+    "romanization": "shǒujī",
+    "translation_pt": "celular",
+    "image": "📱",
+    "note_pt": ""
+   },
+   {
+    "text": "电脑",
+    "romanization": "diànnǎo",
+    "translation_pt": "computador",
+    "image": "💻",
+    "note_pt": ""
+   },
+   {
+    "text": "屏幕",
+    "romanization": "píngmù",
+    "translation_pt": "tela",
+    "image": "🖥️",
+    "note_pt": ""
+   },
+   {
+    "text": "密码",
+    "romanization": "mìmǎ",
+    "translation_pt": "senha",
+    "image": "🔑",
+    "note_pt": ""
+   },
+   {
+    "text": "应用",
+    "romanization": "yìngyòng",
+    "translation_pt": "aplicativo",
+    "image": "📲",
+    "note_pt": ""
+   },
+   {
+    "text": "下载",
+    "romanization": "xiàzài",
+    "translation_pt": "baixar",
+    "image": "⬇️",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "ar",
+  "slug": "interesse-tecnologia",
+  "title": "Tecnologia",
+  "summary": "Celular, computador e internet.",
+  "interests": [
+   "tech",
+   "programming",
+   "data",
+   "ai"
+  ],
+  "words": [
+   {
+    "text": "هاتف",
+    "romanization": "hātif",
+    "translation_pt": "celular",
+    "image": "📱",
+    "note_pt": ""
+   },
+   {
+    "text": "حاسوب",
+    "romanization": "ḥāsūb",
+    "translation_pt": "computador",
+    "image": "💻",
+    "note_pt": ""
+   },
+   {
+    "text": "شاشة",
+    "romanization": "shāsha",
+    "translation_pt": "tela",
+    "image": "🖥️",
+    "note_pt": ""
+   },
+   {
+    "text": "كلمة السر",
+    "romanization": "kalimat as-sirr",
+    "translation_pt": "senha",
+    "image": "🔑",
+    "note_pt": ""
+   },
+   {
+    "text": "تطبيق",
+    "romanization": "taṭbīq",
+    "translation_pt": "aplicativo",
+    "image": "📲",
+    "note_pt": ""
+   },
+   {
+    "text": "يحمّل",
+    "romanization": "yuḥammil",
+    "translation_pt": "baixar",
+    "image": "⬇️",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "en",
+  "slug": "interesse-viagem",
+  "title": "Viagem",
+  "summary": "Do aeroporto ao hotel.",
+  "interests": [
+   "travel",
+   "exchange"
+  ],
+  "words": [
+   {
+    "text": "suitcase",
+    "romanization": "",
+    "translation_pt": "mala",
+    "image": "🧳",
+    "note_pt": ""
+   },
+   {
+    "text": "passport",
+    "romanization": "",
+    "translation_pt": "passaporte",
+    "image": "🛂",
+    "note_pt": ""
+   },
+   {
+    "text": "plane",
+    "romanization": "",
+    "translation_pt": "avião",
+    "image": "✈️",
+    "note_pt": ""
+   },
+   {
+    "text": "hotel",
+    "romanization": "",
+    "translation_pt": "hotel",
+    "image": "🏨",
+    "note_pt": ""
+   },
+   {
+    "text": "ticket",
+    "romanization": "",
+    "translation_pt": "passagem",
+    "image": "🎫",
+    "note_pt": ""
+   },
+   {
+    "text": "to travel",
+    "romanization": "",
+    "translation_pt": "viajar",
+    "image": "🌍",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "fr",
+  "slug": "interesse-viagem",
+  "title": "Viagem",
+  "summary": "Do aeroporto ao hotel.",
+  "interests": [
+   "travel",
+   "exchange"
+  ],
+  "words": [
+   {
+    "text": "la valise",
+    "romanization": "",
+    "translation_pt": "a mala",
+    "image": "🧳",
+    "note_pt": ""
+   },
+   {
+    "text": "le passeport",
+    "romanization": "",
+    "translation_pt": "o passaporte",
+    "image": "🛂",
+    "note_pt": ""
+   },
+   {
+    "text": "l'avion",
+    "romanization": "",
+    "translation_pt": "o avião",
+    "image": "✈️",
+    "note_pt": ""
+   },
+   {
+    "text": "l'hôtel",
+    "romanization": "",
+    "translation_pt": "o hotel",
+    "image": "🏨",
+    "note_pt": ""
+   },
+   {
+    "text": "le billet",
+    "romanization": "",
+    "translation_pt": "a passagem",
+    "image": "🎫",
+    "note_pt": ""
+   },
+   {
+    "text": "voyager",
+    "romanization": "",
+    "translation_pt": "viajar",
+    "image": "🌍",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "es",
+  "slug": "interesse-viagem",
+  "title": "Viagem",
+  "summary": "Do aeroporto ao hotel.",
+  "interests": [
+   "travel",
+   "exchange"
+  ],
+  "words": [
+   {
+    "text": "la maleta",
+    "romanization": "",
+    "translation_pt": "a mala",
+    "image": "🧳",
+    "note_pt": ""
+   },
+   {
+    "text": "el pasaporte",
+    "romanization": "",
+    "translation_pt": "o passaporte",
+    "image": "🛂",
+    "note_pt": ""
+   },
+   {
+    "text": "el avión",
+    "romanization": "",
+    "translation_pt": "o avião",
+    "image": "✈️",
+    "note_pt": ""
+   },
+   {
+    "text": "el hotel",
+    "romanization": "",
+    "translation_pt": "o hotel",
+    "image": "🏨",
+    "note_pt": ""
+   },
+   {
+    "text": "el billete",
+    "romanization": "",
+    "translation_pt": "a passagem",
+    "image": "🎫",
+    "note_pt": "Na América Latina: el boleto."
+   },
+   {
+    "text": "viajar",
+    "romanization": "",
+    "translation_pt": "viajar",
+    "image": "🌍",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "it",
+  "slug": "interesse-viagem",
+  "title": "Viagem",
+  "summary": "Do aeroporto ao hotel.",
+  "interests": [
+   "travel",
+   "exchange"
+  ],
+  "words": [
+   {
+    "text": "la valigia",
+    "romanization": "",
+    "translation_pt": "a mala",
+    "image": "🧳",
+    "note_pt": ""
+   },
+   {
+    "text": "il passaporto",
+    "romanization": "",
+    "translation_pt": "o passaporte",
+    "image": "🛂",
+    "note_pt": ""
+   },
+   {
+    "text": "l'aereo",
+    "romanization": "",
+    "translation_pt": "o avião",
+    "image": "✈️",
+    "note_pt": ""
+   },
+   {
+    "text": "l'albergo",
+    "romanization": "",
+    "translation_pt": "o hotel",
+    "image": "🏨",
+    "note_pt": "Também se diz l'hotel."
+   },
+   {
+    "text": "il biglietto",
+    "romanization": "",
+    "translation_pt": "a passagem",
+    "image": "🎫",
+    "note_pt": ""
+   },
+   {
+    "text": "viaggiare",
+    "romanization": "",
+    "translation_pt": "viajar",
+    "image": "🌍",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "zh",
+  "slug": "interesse-viagem",
+  "title": "Viagem",
+  "summary": "Do aeroporto ao hotel.",
+  "interests": [
+   "travel",
+   "exchange"
+  ],
+  "words": [
+   {
+    "text": "行李箱",
+    "romanization": "xínglixiāng",
+    "translation_pt": "mala",
+    "image": "🧳",
+    "note_pt": ""
+   },
+   {
+    "text": "护照",
+    "romanization": "hùzhào",
+    "translation_pt": "passaporte",
+    "image": "🛂",
+    "note_pt": ""
+   },
+   {
+    "text": "飞机",
+    "romanization": "fēijī",
+    "translation_pt": "avião",
+    "image": "✈️",
+    "note_pt": ""
+   },
+   {
+    "text": "酒店",
+    "romanization": "jiǔdiàn",
+    "translation_pt": "hotel",
+    "image": "🏨",
+    "note_pt": ""
+   },
+   {
+    "text": "票",
+    "romanization": "piào",
+    "translation_pt": "passagem",
+    "image": "🎫",
+    "note_pt": ""
+   },
+   {
+    "text": "旅行",
+    "romanization": "lǚxíng",
+    "translation_pt": "viajar",
+    "image": "🌍",
+    "note_pt": ""
+   }
+  ]
+ },
+ {
+  "language": "ar",
+  "slug": "interesse-viagem",
+  "title": "Viagem",
+  "summary": "Do aeroporto ao hotel.",
+  "interests": [
+   "travel",
+   "exchange"
+  ],
+  "words": [
+   {
+    "text": "حقيبة",
+    "romanization": "ḥaqība",
+    "translation_pt": "mala",
+    "image": "🧳",
+    "note_pt": ""
+   },
+   {
+    "text": "جواز السفر",
+    "romanization": "jawāz as-safar",
+    "translation_pt": "passaporte",
+    "image": "🛂",
+    "note_pt": ""
+   },
+   {
+    "text": "طائرة",
+    "romanization": "ṭāʾira",
+    "translation_pt": "avião",
+    "image": "✈️",
+    "note_pt": ""
+   },
+   {
+    "text": "فندق",
+    "romanization": "funduq",
+    "translation_pt": "hotel",
+    "image": "🏨",
+    "note_pt": ""
+   },
+   {
+    "text": "تذكرة",
+    "romanization": "tadhkira",
+    "translation_pt": "passagem",
+    "image": "🎫",
+    "note_pt": ""
+   },
+   {
+    "text": "يسافر",
+    "romanization": "yusāfir",
+    "translation_pt": "viajar",
+    "image": "🌍",
+    "note_pt": ""
+   }
+  ]
+ }
+]

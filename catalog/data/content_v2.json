@@ -1,0 +1,2570 @@
+{
+ "lessons": [
+  {
+   "language": "fr",
+   "slug": "vocab-comida",
+   "title": "Comida e bebida",
+   "summary": "As palavras da mesa.",
+   "position": 20,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "le pain",
+     "translation_pt": "o pão",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "le fromage",
+     "translation_pt": "o queijo",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la pomme",
+     "translation_pt": "a maçã",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "l'eau",
+     "translation_pt": "a água",
+     "romanization": "",
+     "note_pt": "feminino"
+    },
+    {
+     "text": "le poulet",
+     "translation_pt": "o frango",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "le riz",
+     "translation_pt": "o arroz",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "les légumes",
+     "translation_pt": "os legumes",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "le petit-déjeuner",
+     "translation_pt": "o café da manhã",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "l'addition",
+     "translation_pt": "a conta",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "avoir faim",
+     "translation_pt": "estar com fome",
+     "romanization": "",
+     "note_pt": "literalmente \"ter fome\""
+    }
+   ]
+  },
+  {
+   "language": "fr",
+   "slug": "vocab-casa-cidade",
+   "title": "Casa e cidade",
+   "summary": "Lugares e direções.",
+   "position": 21,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "la maison",
+     "translation_pt": "a casa",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la rue",
+     "translation_pt": "a rua",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la gare",
+     "translation_pt": "a estação de trem",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la boulangerie",
+     "translation_pt": "a padaria",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la chambre",
+     "translation_pt": "o quarto",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la cuisine",
+     "translation_pt": "a cozinha",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "le quartier",
+     "translation_pt": "o bairro",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "à gauche",
+     "translation_pt": "à esquerda",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "à droite",
+     "translation_pt": "à direita",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "tout droit",
+     "translation_pt": "sempre em frente",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "fr",
+   "slug": "vocab-verbos",
+   "title": "Verbos do dia a dia",
+   "summary": "Os dez que mais aparecem.",
+   "position": 22,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "être",
+     "translation_pt": "ser, estar",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "avoir",
+     "translation_pt": "ter",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "aller",
+     "translation_pt": "ir",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "faire",
+     "translation_pt": "fazer",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "pouvoir",
+     "translation_pt": "poder",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "vouloir",
+     "translation_pt": "querer",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "savoir",
+     "translation_pt": "saber",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "prendre",
+     "translation_pt": "pegar, tomar",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "venir",
+     "translation_pt": "vir",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "parler",
+     "translation_pt": "falar",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "fr",
+   "slug": "gramatica-artigos",
+   "title": "Artigos: le, la, les",
+   "summary": "Explicação curta com exemplos.",
+   "position": 40,
+   "kind": "grammar",
+   "body_pt": "Todo substantivo em francês tem gênero. Use le (masculino), la (feminino), l' antes de vogal e les no plural. O gênero nem sempre bate com o português: aprenda a palavra junto com o artigo.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "le livre",
+     "translation_pt": "o livro",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la voiture",
+     "translation_pt": "o carro",
+     "romanization": "",
+     "note_pt": "feminino em francês"
+    },
+    {
+     "text": "l'école",
+     "translation_pt": "a escola",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "les amis",
+     "translation_pt": "os amigos",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "un café, une pomme",
+     "translation_pt": "um café, uma maçã",
+     "romanization": "",
+     "note_pt": "un/une são os indefinidos"
+    }
+   ]
+  },
+  {
+   "language": "fr",
+   "slug": "gramatica-presente",
+   "title": "Presente dos verbos em -er",
+   "summary": "Explicação curta com exemplos.",
+   "position": 41,
+   "kind": "grammar",
+   "body_pt": "A maioria dos verbos termina em -er. Tire o -er e junte: -e, -es, -e, -ons, -ez, -ent. As formas com -e, -es e -ent soam iguais, por isso o pronome é obrigatório.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "je parle",
+     "translation_pt": "eu falo",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "tu parles",
+     "translation_pt": "você fala",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "nous parlons",
+     "translation_pt": "nós falamos",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "vous parlez",
+     "translation_pt": "vocês falam / o senhor fala",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "ils parlent",
+     "translation_pt": "eles falam",
+     "romanization": "",
+     "note_pt": "o -ent não se pronuncia"
+    }
+   ]
+  },
+  {
+   "language": "fr",
+   "slug": "gramatica-negacao",
+   "title": "Negação: ne ... pas",
+   "summary": "Explicação curta com exemplos.",
+   "position": 42,
+   "kind": "grammar",
+   "body_pt": "A negação abraça o verbo: ne antes e pas depois. Na fala informal o ne costuma sumir.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "Je ne sais pas.",
+     "translation_pt": "Eu não sei.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Je n'ai pas faim.",
+     "translation_pt": "Não estou com fome.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Je sais pas.",
+     "translation_pt": "Sei não.",
+     "romanization": "",
+     "note_pt": "informal"
+    },
+    {
+     "text": "Il ne fume jamais.",
+     "translation_pt": "Ele nunca fuma.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Je ne veux rien.",
+     "translation_pt": "Não quero nada.",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "en",
+   "slug": "vocab-comida",
+   "title": "Comida e bebida",
+   "summary": "As palavras da mesa.",
+   "position": 20,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "bread",
+     "translation_pt": "pão",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "cheese",
+     "translation_pt": "queijo",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "apple",
+     "translation_pt": "maçã",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "water",
+     "translation_pt": "água",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "chicken",
+     "translation_pt": "frango",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "rice",
+     "translation_pt": "arroz",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "vegetables",
+     "translation_pt": "legumes, verduras",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "breakfast",
+     "translation_pt": "café da manhã",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "the bill",
+     "translation_pt": "a conta",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "to be hungry",
+     "translation_pt": "estar com fome",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "en",
+   "slug": "vocab-casa-cidade",
+   "title": "Casa e cidade",
+   "summary": "Lugares e direções.",
+   "position": 21,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "house",
+     "translation_pt": "casa",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "street",
+     "translation_pt": "rua",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "train station",
+     "translation_pt": "estação de trem",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "bakery",
+     "translation_pt": "padaria",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "bedroom",
+     "translation_pt": "quarto",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "kitchen",
+     "translation_pt": "cozinha",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "neighbourhood",
+     "translation_pt": "bairro",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "on the left",
+     "translation_pt": "à esquerda",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "on the right",
+     "translation_pt": "à direita",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "straight ahead",
+     "translation_pt": "sempre em frente",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "en",
+   "slug": "vocab-verbos",
+   "title": "Verbos do dia a dia",
+   "summary": "Os dez que mais aparecem.",
+   "position": 22,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "to be",
+     "translation_pt": "ser, estar",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "to have",
+     "translation_pt": "ter",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "to go",
+     "translation_pt": "ir",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "to do",
+     "translation_pt": "fazer (tarefa)",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "to make",
+     "translation_pt": "fazer (criar)",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "to get",
+     "translation_pt": "conseguir, pegar",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "to take",
+     "translation_pt": "pegar, levar",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "to come",
+     "translation_pt": "vir",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "to know",
+     "translation_pt": "saber, conhecer",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "to speak",
+     "translation_pt": "falar",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "en",
+   "slug": "gramatica-presente",
+   "title": "Present simple",
+   "summary": "Explicação curta com exemplos.",
+   "position": 40,
+   "kind": "grammar",
+   "body_pt": "Usado para hábitos e fatos. Só he, she e it ganham -s no verbo. Perguntas e negações pedem do ou does.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "I work from home.",
+     "translation_pt": "Eu trabalho de casa.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "She works downtown.",
+     "translation_pt": "Ela trabalha no centro.",
+     "romanization": "",
+     "note_pt": "-s na 3ª pessoa"
+    },
+    {
+     "text": "Do you like coffee?",
+     "translation_pt": "Você gosta de café?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "He doesn't know.",
+     "translation_pt": "Ele não sabe.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Does it rain a lot?",
+     "translation_pt": "Chove muito?",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "en",
+   "slug": "gramatica-continuo",
+   "title": "Present continuous",
+   "summary": "Explicação curta com exemplos.",
+   "position": 41,
+   "kind": "grammar",
+   "body_pt": "Para o que está acontecendo agora ou planos marcados: am, is ou are + verbo com -ing.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "I'm studying right now.",
+     "translation_pt": "Estou estudando agora.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "They're watching a movie.",
+     "translation_pt": "Eles estão vendo um filme.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "What are you doing?",
+     "translation_pt": "O que você está fazendo?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "I'm leaving tomorrow.",
+     "translation_pt": "Vou embora amanhã.",
+     "romanization": "",
+     "note_pt": "plano marcado"
+    }
+   ]
+  },
+  {
+   "language": "en",
+   "slug": "gramatica-passado",
+   "title": "Past simple",
+   "summary": "Explicação curta com exemplos.",
+   "position": 42,
+   "kind": "grammar",
+   "body_pt": "Ações terminadas. Verbos regulares ganham -ed; os irregulares mudam de forma. Negação e pergunta usam did + verbo na forma base.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "I worked yesterday.",
+     "translation_pt": "Trabalhei ontem.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "We went to the beach.",
+     "translation_pt": "Fomos à praia.",
+     "romanization": "",
+     "note_pt": "go → went"
+    },
+    {
+     "text": "Did you sleep well?",
+     "translation_pt": "Dormiu bem?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "I didn't see it.",
+     "translation_pt": "Não vi.",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "es",
+   "slug": "vocab-comida",
+   "title": "Comida e bebida",
+   "summary": "As palavras da mesa.",
+   "position": 20,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "el pan",
+     "translation_pt": "o pão",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "el queso",
+     "translation_pt": "o queijo",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la manzana",
+     "translation_pt": "a maçã",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "el agua",
+     "translation_pt": "a água",
+     "romanization": "",
+     "note_pt": "feminino, mas usa \"el\""
+    },
+    {
+     "text": "el pollo",
+     "translation_pt": "o frango",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "el arroz",
+     "translation_pt": "o arroz",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "las verduras",
+     "translation_pt": "as verduras",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "el desayuno",
+     "translation_pt": "o café da manhã",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la cuenta",
+     "translation_pt": "a conta",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "tener hambre",
+     "translation_pt": "estar com fome",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "es",
+   "slug": "vocab-casa-cidade",
+   "title": "Casa e cidade",
+   "summary": "Lugares e direções.",
+   "position": 21,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "la casa",
+     "translation_pt": "a casa",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la calle",
+     "translation_pt": "a rua",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la estación",
+     "translation_pt": "a estação",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la panadería",
+     "translation_pt": "a padaria",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la habitación",
+     "translation_pt": "o quarto",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la cocina",
+     "translation_pt": "a cozinha",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "el barrio",
+     "translation_pt": "o bairro",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "a la izquierda",
+     "translation_pt": "à esquerda",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "a la derecha",
+     "translation_pt": "à direita",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "todo recto",
+     "translation_pt": "sempre em frente",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "es",
+   "slug": "vocab-verbos",
+   "title": "Verbos do dia a dia",
+   "summary": "Os dez que mais aparecem.",
+   "position": 22,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "ser",
+     "translation_pt": "ser (essência)",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "estar",
+     "translation_pt": "estar",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "tener",
+     "translation_pt": "ter",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "ir",
+     "translation_pt": "ir",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "hacer",
+     "translation_pt": "fazer",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "poder",
+     "translation_pt": "poder",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "querer",
+     "translation_pt": "querer",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "saber",
+     "translation_pt": "saber",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "venir",
+     "translation_pt": "vir",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "hablar",
+     "translation_pt": "falar",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "es",
+   "slug": "gramatica-ser-estar",
+   "title": "Ser ou estar",
+   "summary": "Explicação curta com exemplos.",
+   "position": 40,
+   "kind": "grammar",
+   "body_pt": "Ser fala do que define: identidade, origem, profissão. Estar fala de estado e lugar.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "Soy brasileño.",
+     "translation_pt": "Sou brasileiro.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Estoy cansado.",
+     "translation_pt": "Estou cansado.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "La fiesta es en mi casa.",
+     "translation_pt": "A festa é na minha casa.",
+     "romanization": "",
+     "note_pt": "evento usa ser"
+    },
+    {
+     "text": "El banco está aquí.",
+     "translation_pt": "O banco fica aqui.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Es profesora.",
+     "translation_pt": "Ela é professora.",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "es",
+   "slug": "gramatica-gustar",
+   "title": "Gustar",
+   "summary": "Explicação curta com exemplos.",
+   "position": 41,
+   "kind": "grammar",
+   "body_pt": "Em espanhol, a coisa de que se gosta é o sujeito. Use me, te, le, nos, les + gusta (uma coisa) ou gustan (várias).",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "Me gusta el café.",
+     "translation_pt": "Eu gosto de café.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Me gustan los perros.",
+     "translation_pt": "Gosto de cachorros.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "¿Te gusta bailar?",
+     "translation_pt": "Você gosta de dançar?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Nos gusta mucho.",
+     "translation_pt": "A gente gosta muito.",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "es",
+   "slug": "gramatica-passado",
+   "title": "Pretérito indefinido",
+   "summary": "Explicação curta com exemplos.",
+   "position": 42,
+   "kind": "grammar",
+   "body_pt": "Ações terminadas. Verbos em -ar: -é, -aste, -ó. Verbos em -er e -ir: -í, -iste, -ió.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "Ayer trabajé.",
+     "translation_pt": "Ontem trabalhei.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "¿Comiste ya?",
+     "translation_pt": "Já comeu?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Él salió temprano.",
+     "translation_pt": "Ele saiu cedo.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Fuimos al cine.",
+     "translation_pt": "Fomos ao cinema.",
+     "romanization": "",
+     "note_pt": "irregular"
+    }
+   ]
+  },
+  {
+   "language": "it",
+   "slug": "vocab-comida",
+   "title": "Comida e bebida",
+   "summary": "As palavras da mesa.",
+   "position": 20,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "il pane",
+     "translation_pt": "o pão",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "il formaggio",
+     "translation_pt": "o queijo",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la mela",
+     "translation_pt": "a maçã",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "l'acqua",
+     "translation_pt": "a água",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "il pollo",
+     "translation_pt": "o frango",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "il riso",
+     "translation_pt": "o arroz",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "le verdure",
+     "translation_pt": "as verduras",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la colazione",
+     "translation_pt": "o café da manhã",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "il conto",
+     "translation_pt": "a conta",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "avere fame",
+     "translation_pt": "estar com fome",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "it",
+   "slug": "vocab-casa-cidade",
+   "title": "Casa e cidade",
+   "summary": "Lugares e direções.",
+   "position": 21,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "la casa",
+     "translation_pt": "a casa",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la strada",
+     "translation_pt": "a rua",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la stazione",
+     "translation_pt": "a estação",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "il panificio",
+     "translation_pt": "a padaria",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la camera",
+     "translation_pt": "o quarto",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la cucina",
+     "translation_pt": "a cozinha",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "il quartiere",
+     "translation_pt": "o bairro",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "a sinistra",
+     "translation_pt": "à esquerda",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "a destra",
+     "translation_pt": "à direita",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "sempre dritto",
+     "translation_pt": "sempre em frente",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "it",
+   "slug": "vocab-verbos",
+   "title": "Verbos do dia a dia",
+   "summary": "Os dez que mais aparecem.",
+   "position": 22,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "essere",
+     "translation_pt": "ser, estar",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "avere",
+     "translation_pt": "ter",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "andare",
+     "translation_pt": "ir",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "fare",
+     "translation_pt": "fazer",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "potere",
+     "translation_pt": "poder",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "volere",
+     "translation_pt": "querer",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "sapere",
+     "translation_pt": "saber",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "prendere",
+     "translation_pt": "pegar, tomar",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "venire",
+     "translation_pt": "vir",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "parlare",
+     "translation_pt": "falar",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "it",
+   "slug": "gramatica-artigos",
+   "title": "Artigos",
+   "summary": "Explicação curta com exemplos.",
+   "position": 40,
+   "kind": "grammar",
+   "body_pt": "Masculino: il (lo antes de z ou s + consoante), plural i ou gli. Feminino: la, plural le. Antes de vogal: l'.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "il libro",
+     "translation_pt": "o livro",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "lo zaino",
+     "translation_pt": "a mochila",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "la chiave",
+     "translation_pt": "a chave",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "l'amico",
+     "translation_pt": "o amigo",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "gli studenti",
+     "translation_pt": "os estudantes",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "it",
+   "slug": "gramatica-presente",
+   "title": "Presente dos verbos em -are",
+   "summary": "Explicação curta com exemplos.",
+   "position": 41,
+   "kind": "grammar",
+   "body_pt": "Tire o -are e junte: -o, -i, -a, -iamo, -ate, -ano.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "parlo",
+     "translation_pt": "eu falo",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "parli",
+     "translation_pt": "você fala",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "parliamo",
+     "translation_pt": "nós falamos",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "parlate",
+     "translation_pt": "vocês falam",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "parlano",
+     "translation_pt": "eles falam",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "it",
+   "slug": "gramatica-piacere",
+   "title": "Piacere",
+   "summary": "Explicação curta com exemplos.",
+   "position": 42,
+   "kind": "grammar",
+   "body_pt": "Como no espanhol, a coisa de que se gosta é o sujeito: mi piace (uma) e mi piacciono (várias).",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "Mi piace la pizza.",
+     "translation_pt": "Gosto de pizza.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Mi piacciono i gatti.",
+     "translation_pt": "Gosto de gatos.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Ti piace viaggiare?",
+     "translation_pt": "Você gosta de viajar?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Non mi piace.",
+     "translation_pt": "Não gosto.",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "zh",
+   "slug": "vocab-comida",
+   "title": "Comida e bebida",
+   "summary": "As palavras da mesa.",
+   "position": 20,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "米饭",
+     "translation_pt": "arroz cozido",
+     "romanization": "mǐfàn",
+     "note_pt": ""
+    },
+    {
+     "text": "面条",
+     "translation_pt": "macarrão",
+     "romanization": "miàntiáo",
+     "note_pt": ""
+    },
+    {
+     "text": "鸡肉",
+     "translation_pt": "frango",
+     "romanization": "jīròu",
+     "note_pt": ""
+    },
+    {
+     "text": "蔬菜",
+     "translation_pt": "verduras",
+     "romanization": "shūcài",
+     "note_pt": ""
+    },
+    {
+     "text": "苹果",
+     "translation_pt": "maçã",
+     "romanization": "píngguǒ",
+     "note_pt": ""
+    },
+    {
+     "text": "水",
+     "translation_pt": "água",
+     "romanization": "shuǐ",
+     "note_pt": ""
+    },
+    {
+     "text": "茶",
+     "translation_pt": "chá",
+     "romanization": "chá",
+     "note_pt": ""
+    },
+    {
+     "text": "早饭",
+     "translation_pt": "café da manhã",
+     "romanization": "zǎofàn",
+     "note_pt": ""
+    },
+    {
+     "text": "买单",
+     "translation_pt": "a conta, pagar",
+     "romanization": "mǎidān",
+     "note_pt": ""
+    },
+    {
+     "text": "饿了",
+     "translation_pt": "estou com fome",
+     "romanization": "è le",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "zh",
+   "slug": "vocab-casa-cidade",
+   "title": "Casa e cidade",
+   "summary": "Lugares e direções.",
+   "position": 21,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "家",
+     "translation_pt": "casa, família",
+     "romanization": "jiā",
+     "note_pt": ""
+    },
+    {
+     "text": "路",
+     "translation_pt": "rua, caminho",
+     "romanization": "lù",
+     "note_pt": ""
+    },
+    {
+     "text": "车站",
+     "translation_pt": "estação",
+     "romanization": "chēzhàn",
+     "note_pt": ""
+    },
+    {
+     "text": "面包店",
+     "translation_pt": "padaria",
+     "romanization": "miànbāodiàn",
+     "note_pt": ""
+    },
+    {
+     "text": "房间",
+     "translation_pt": "quarto",
+     "romanization": "fángjiān",
+     "note_pt": ""
+    },
+    {
+     "text": "厨房",
+     "translation_pt": "cozinha",
+     "romanization": "chúfáng",
+     "note_pt": ""
+    },
+    {
+     "text": "学校",
+     "translation_pt": "escola",
+     "romanization": "xuéxiào",
+     "note_pt": ""
+    },
+    {
+     "text": "左边",
+     "translation_pt": "à esquerda",
+     "romanization": "zuǒbian",
+     "note_pt": ""
+    },
+    {
+     "text": "右边",
+     "translation_pt": "à direita",
+     "romanization": "yòubian",
+     "note_pt": ""
+    },
+    {
+     "text": "一直走",
+     "translation_pt": "siga em frente",
+     "romanization": "yìzhí zǒu",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "zh",
+   "slug": "vocab-verbos",
+   "title": "Verbos do dia a dia",
+   "summary": "Os dez que mais aparecem.",
+   "position": 22,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "是",
+     "translation_pt": "ser",
+     "romanization": "shì",
+     "note_pt": ""
+    },
+    {
+     "text": "有",
+     "translation_pt": "ter",
+     "romanization": "yǒu",
+     "note_pt": ""
+    },
+    {
+     "text": "去",
+     "translation_pt": "ir",
+     "romanization": "qù",
+     "note_pt": ""
+    },
+    {
+     "text": "来",
+     "translation_pt": "vir",
+     "romanization": "lái",
+     "note_pt": ""
+    },
+    {
+     "text": "做",
+     "translation_pt": "fazer",
+     "romanization": "zuò",
+     "note_pt": ""
+    },
+    {
+     "text": "想",
+     "translation_pt": "querer, pensar",
+     "romanization": "xiǎng",
+     "note_pt": ""
+    },
+    {
+     "text": "会",
+     "translation_pt": "saber (fazer algo)",
+     "romanization": "huì",
+     "note_pt": ""
+    },
+    {
+     "text": "吃",
+     "translation_pt": "comer",
+     "romanization": "chī",
+     "note_pt": ""
+    },
+    {
+     "text": "喝",
+     "translation_pt": "beber",
+     "romanization": "hē",
+     "note_pt": ""
+    },
+    {
+     "text": "说",
+     "translation_pt": "falar",
+     "romanization": "shuō",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "zh",
+   "slug": "gramatica-ordem",
+   "title": "Ordem da frase",
+   "summary": "Explicação curta com exemplos.",
+   "position": 40,
+   "kind": "grammar",
+   "body_pt": "O chinês não conjuga verbos. A ordem básica é sujeito + tempo + lugar + verbo + objeto.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "我喝茶。",
+     "translation_pt": "Eu bebo chá.",
+     "romanization": "Wǒ hē chá.",
+     "note_pt": ""
+    },
+    {
+     "text": "我今天喝茶。",
+     "translation_pt": "Hoje eu bebo chá.",
+     "romanization": "Wǒ jīntiān hē chá.",
+     "note_pt": "o tempo vem antes do verbo"
+    },
+    {
+     "text": "我在家喝茶。",
+     "translation_pt": "Bebo chá em casa.",
+     "romanization": "Wǒ zài jiā hē chá.",
+     "note_pt": ""
+    },
+    {
+     "text": "他明天去北京。",
+     "translation_pt": "Ele vai a Pequim amanhã.",
+     "romanization": "Tā míngtiān qù Běijīng.",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "zh",
+   "slug": "gramatica-perguntas",
+   "title": "Perguntas com 吗",
+   "summary": "Explicação curta com exemplos.",
+   "position": 41,
+   "kind": "grammar",
+   "body_pt": "Acrescente 吗 no fim de uma afirmação para virar pergunta de sim ou não. Com palavra interrogativa, não use 吗.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "你好吗？",
+     "translation_pt": "Como vai?",
+     "romanization": "Nǐ hǎo ma?",
+     "note_pt": ""
+    },
+    {
+     "text": "你是学生吗？",
+     "translation_pt": "Você é estudante?",
+     "romanization": "Nǐ shì xuésheng ma?",
+     "note_pt": ""
+    },
+    {
+     "text": "这是什么？",
+     "translation_pt": "O que é isto?",
+     "romanization": "Zhè shì shénme?",
+     "note_pt": "sem 吗"
+    },
+    {
+     "text": "你去哪儿？",
+     "translation_pt": "Aonde você vai?",
+     "romanization": "Nǐ qù nǎr?",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "zh",
+   "slug": "gramatica-classificadores",
+   "title": "Classificadores",
+   "summary": "Explicação curta com exemplos.",
+   "position": 42,
+   "kind": "grammar",
+   "body_pt": "Entre o número e o substantivo vai um classificador. 个 é o coringa.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "一个人",
+     "translation_pt": "uma pessoa",
+     "romanization": "yí ge rén",
+     "note_pt": ""
+    },
+    {
+     "text": "两杯咖啡",
+     "translation_pt": "dois cafés",
+     "romanization": "liǎng bēi kāfēi",
+     "note_pt": "杯 para copos"
+    },
+    {
+     "text": "三本书",
+     "translation_pt": "três livros",
+     "romanization": "sān běn shū",
+     "note_pt": "本 para livros"
+    },
+    {
+     "text": "一张票",
+     "translation_pt": "um bilhete",
+     "romanization": "yì zhāng piào",
+     "note_pt": "张 para coisas planas"
+    }
+   ]
+  },
+  {
+   "language": "ar",
+   "slug": "vocab-comida",
+   "title": "Comida e bebida",
+   "summary": "As palavras da mesa.",
+   "position": 20,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "خبز",
+     "translation_pt": "pão",
+     "romanization": "khubz",
+     "note_pt": ""
+    },
+    {
+     "text": "جبن",
+     "translation_pt": "queijo",
+     "romanization": "jubn",
+     "note_pt": ""
+    },
+    {
+     "text": "تفاحة",
+     "translation_pt": "maçã",
+     "romanization": "tuffāḥa",
+     "note_pt": ""
+    },
+    {
+     "text": "ماء",
+     "translation_pt": "água",
+     "romanization": "māʾ",
+     "note_pt": ""
+    },
+    {
+     "text": "دجاج",
+     "translation_pt": "frango",
+     "romanization": "dajāj",
+     "note_pt": ""
+    },
+    {
+     "text": "أرز",
+     "translation_pt": "arroz",
+     "romanization": "aruzz",
+     "note_pt": ""
+    },
+    {
+     "text": "خضروات",
+     "translation_pt": "verduras",
+     "romanization": "khuḍrawāt",
+     "note_pt": ""
+    },
+    {
+     "text": "فطور",
+     "translation_pt": "café da manhã",
+     "romanization": "fuṭūr",
+     "note_pt": ""
+    },
+    {
+     "text": "الحساب",
+     "translation_pt": "a conta",
+     "romanization": "al-ḥisāb",
+     "note_pt": ""
+    },
+    {
+     "text": "أنا جائع",
+     "translation_pt": "estou com fome",
+     "romanization": "anā jāʾiʿ",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "ar",
+   "slug": "vocab-casa-cidade",
+   "title": "Casa e cidade",
+   "summary": "Lugares e direções.",
+   "position": 21,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "بيت",
+     "translation_pt": "casa",
+     "romanization": "bayt",
+     "note_pt": ""
+    },
+    {
+     "text": "شارع",
+     "translation_pt": "rua",
+     "romanization": "shāriʿ",
+     "note_pt": ""
+    },
+    {
+     "text": "محطة",
+     "translation_pt": "estação",
+     "romanization": "maḥaṭṭa",
+     "note_pt": ""
+    },
+    {
+     "text": "مخبز",
+     "translation_pt": "padaria",
+     "romanization": "makhbaz",
+     "note_pt": ""
+    },
+    {
+     "text": "غرفة",
+     "translation_pt": "quarto",
+     "romanization": "ghurfa",
+     "note_pt": ""
+    },
+    {
+     "text": "مطبخ",
+     "translation_pt": "cozinha",
+     "romanization": "maṭbakh",
+     "note_pt": ""
+    },
+    {
+     "text": "حيّ",
+     "translation_pt": "bairro",
+     "romanization": "ḥayy",
+     "note_pt": ""
+    },
+    {
+     "text": "يساراً",
+     "translation_pt": "à esquerda",
+     "romanization": "yasāran",
+     "note_pt": ""
+    },
+    {
+     "text": "يميناً",
+     "translation_pt": "à direita",
+     "romanization": "yamīnan",
+     "note_pt": ""
+    },
+    {
+     "text": "على طول",
+     "translation_pt": "em frente",
+     "romanization": "ʿalā ṭūl",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "ar",
+   "slug": "vocab-verbos",
+   "title": "Verbos do dia a dia",
+   "summary": "Os dez que mais aparecem.",
+   "position": 22,
+   "kind": "vocabulary",
+   "body_pt": "",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "كان",
+     "translation_pt": "ser, estar (passado)",
+     "romanization": "kāna",
+     "note_pt": ""
+    },
+    {
+     "text": "ذهب",
+     "translation_pt": "ir (ele foi)",
+     "romanization": "dhahaba",
+     "note_pt": ""
+    },
+    {
+     "text": "جاء",
+     "translation_pt": "vir (ele veio)",
+     "romanization": "jāʾa",
+     "note_pt": ""
+    },
+    {
+     "text": "فعل",
+     "translation_pt": "fazer (ele fez)",
+     "romanization": "faʿala",
+     "note_pt": ""
+    },
+    {
+     "text": "أراد",
+     "translation_pt": "querer (ele quis)",
+     "romanization": "arāda",
+     "note_pt": ""
+    },
+    {
+     "text": "عرف",
+     "translation_pt": "saber (ele soube)",
+     "romanization": "ʿarafa",
+     "note_pt": ""
+    },
+    {
+     "text": "أكل",
+     "translation_pt": "comer (ele comeu)",
+     "romanization": "akala",
+     "note_pt": ""
+    },
+    {
+     "text": "شرب",
+     "translation_pt": "beber (ele bebeu)",
+     "romanization": "shariba",
+     "note_pt": ""
+    },
+    {
+     "text": "تكلّم",
+     "translation_pt": "falar (ele falou)",
+     "romanization": "takallama",
+     "note_pt": ""
+    },
+    {
+     "text": "أخذ",
+     "translation_pt": "pegar (ele pegou)",
+     "romanization": "akhadha",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "ar",
+   "slug": "gramatica-artigo",
+   "title": "O artigo ال",
+   "summary": "Explicação curta com exemplos.",
+   "position": 40,
+   "kind": "grammar",
+   "body_pt": "ال (al-) é o único artigo definido e gruda na palavra. Antes das letras solares o l não é pronunciado: a consoante seguinte dobra.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "البيت",
+     "translation_pt": "a casa",
+     "romanization": "al-bayt",
+     "note_pt": ""
+    },
+    {
+     "text": "القمر",
+     "translation_pt": "a lua",
+     "romanization": "al-qamar",
+     "note_pt": "letra lunar"
+    },
+    {
+     "text": "الشمس",
+     "translation_pt": "o sol",
+     "romanization": "ash-shams",
+     "note_pt": "letra solar"
+    },
+    {
+     "text": "كتاب",
+     "translation_pt": "um livro",
+     "romanization": "kitāb",
+     "note_pt": "sem artigo = indefinido"
+    }
+   ]
+  },
+  {
+   "language": "ar",
+   "slug": "gramatica-nominal",
+   "title": "Frase sem verbo ser",
+   "summary": "Explicação curta com exemplos.",
+   "position": 41,
+   "kind": "grammar",
+   "body_pt": "No presente não se usa o verbo ser: basta juntar sujeito e qualidade.",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "أنا برازيلي.",
+     "translation_pt": "Eu sou brasileiro.",
+     "romanization": "anā barāzīlī.",
+     "note_pt": ""
+    },
+    {
+     "text": "البيت كبير.",
+     "translation_pt": "A casa é grande.",
+     "romanization": "al-baytu kabīr.",
+     "note_pt": ""
+    },
+    {
+     "text": "هي طالبة.",
+     "translation_pt": "Ela é estudante.",
+     "romanization": "hiya ṭāliba.",
+     "note_pt": ""
+    },
+    {
+     "text": "نحن هنا.",
+     "translation_pt": "Estamos aqui.",
+     "romanization": "naḥnu hunā.",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "ar",
+   "slug": "gramatica-possessivos",
+   "title": "Possessivos colados",
+   "summary": "Explicação curta com exemplos.",
+   "position": 42,
+   "kind": "grammar",
+   "body_pt": "Meu, teu e dele são sufixos: -ī (meu), -ka (teu, a um homem), -ki (a uma mulher), -hu (dele), -hā (dela).",
+   "level": "A1",
+   "expressions": [
+    {
+     "text": "بيتي",
+     "translation_pt": "minha casa",
+     "romanization": "baytī",
+     "note_pt": ""
+    },
+    {
+     "text": "اسمك",
+     "translation_pt": "teu nome",
+     "romanization": "ismuka",
+     "note_pt": ""
+    },
+    {
+     "text": "كتابه",
+     "translation_pt": "o livro dele",
+     "romanization": "kitābuhu",
+     "note_pt": ""
+    },
+    {
+     "text": "أمها",
+     "translation_pt": "a mãe dela",
+     "romanization": "ummuhā",
+     "note_pt": ""
+    }
+   ]
+  }
+ ],
+ "more": [
+  {
+   "language": "fr",
+   "slug": "pedir-um-cafe",
+   "expressions": [
+    {
+     "text": "Bonjour ! Qu'est-ce que vous me conseillez aujourd'hui ?",
+     "translation_pt": "Bom dia! O que você me recomenda hoje?",
+     "romanization": "",
+     "note_pt": "Puxa conversa e soa natural."
+    },
+    {
+     "text": "Je vais me laisser tenter par un croissant aux amandes.",
+     "translation_pt": "Vou me render a um croissant de amêndoas.",
+     "romanization": "",
+     "note_pt": "\"me laisser tenter\": cair na tentação."
+    },
+    {
+     "text": "Ce sera sur place ou à emporter, s'il vous plaît ?",
+     "translation_pt": "É para comer aqui ou para viagem, por favor?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Vous pourriez le réchauffer un peu ?",
+     "translation_pt": "Poderia esquentar um pouquinho?",
+     "romanization": "",
+     "note_pt": "\"pourriez\" é mais delicado que \"pouvez\"."
+    },
+    {
+     "text": "C'était délicieux, je reviendrai !",
+     "translation_pt": "Estava uma delícia, vou voltar!",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "en",
+   "slug": "pedir-um-cafe",
+   "expressions": [
+    {
+     "text": "What would you recommend today?",
+     "translation_pt": "O que você recomenda hoje?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "I think I'll treat myself to a slice of carrot cake.",
+     "translation_pt": "Acho que vou me dar uma fatia de bolo de cenoura.",
+     "romanization": "",
+     "note_pt": "\"treat myself\": me dar um agrado"
+    },
+    {
+     "text": "Is that for here or to go?",
+     "translation_pt": "É para aqui ou para viagem?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Could you warm it up a bit, please?",
+     "translation_pt": "Pode esquentar um pouco, por favor?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "That was lovely, I'll be back!",
+     "translation_pt": "Estava ótimo, vou voltar!",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "es",
+   "slug": "pedir-um-cafe",
+   "expressions": [
+    {
+     "text": "¡Buenas! ¿Qué me recomienda hoy?",
+     "translation_pt": "Olá! O que o senhor me recomenda hoje?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Se me antoja un trozo de tarta de queso.",
+     "translation_pt": "Me deu vontade de um pedaço de torta de queijo.",
+     "romanization": "",
+     "note_pt": "\"se me antoja\": bateu vontade"
+    },
+    {
+     "text": "¿Es para tomar aquí o para llevar?",
+     "translation_pt": "É para comer aqui ou levar?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "¿Me lo puede calentar un poquito?",
+     "translation_pt": "Pode esquentar um pouquinho?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "¡Estaba riquísimo, volveré!",
+     "translation_pt": "Estava uma delícia, vou voltar!",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "it",
+   "slug": "pedir-um-cafe",
+   "expressions": [
+    {
+     "text": "Buongiorno! Cosa mi consiglia oggi?",
+     "translation_pt": "Bom dia! O que me recomenda hoje?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Mi lascio tentare da un cornetto alla crema.",
+     "translation_pt": "Vou cair na tentação de um croissant com creme.",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Da mangiare qui o da portare via?",
+     "translation_pt": "Para comer aqui ou levar?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Me lo può scaldare un pochino?",
+     "translation_pt": "Pode esquentar um pouquinho?",
+     "romanization": "",
+     "note_pt": ""
+    },
+    {
+     "text": "Era buonissimo, tornerò!",
+     "translation_pt": "Estava uma delícia, vou voltar!",
+     "romanization": "",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "zh",
+   "slug": "pedir-um-cafe",
+   "expressions": [
+    {
+     "text": "你好！今天有什么推荐的？",
+     "translation_pt": "Olá! O que você recomenda hoje?",
+     "romanization": "Nǐ hǎo! Jīntiān yǒu shénme tuījiàn de?",
+     "note_pt": ""
+    },
+    {
+     "text": "我想尝尝你们的招牌奶茶。",
+     "translation_pt": "Quero experimentar o chá com leite da casa.",
+     "romanization": "Wǒ xiǎng chángchang nǐmen de zhāopái nǎichá.",
+     "note_pt": "招牌 = especialidade da casa"
+    },
+    {
+     "text": "在这儿喝还是带走？",
+     "translation_pt": "Para tomar aqui ou levar?",
+     "romanization": "Zài zhèr hē háishi dàizǒu?",
+     "note_pt": ""
+    },
+    {
+     "text": "可以少放点糖吗？",
+     "translation_pt": "Pode pôr menos açúcar?",
+     "romanization": "Kěyǐ shǎo fàng diǎn táng ma?",
+     "note_pt": ""
+    },
+    {
+     "text": "太好喝了，下次还来！",
+     "translation_pt": "Muito gostoso, volto da próxima!",
+     "romanization": "Tài hǎohē le, xià cì hái lái!",
+     "note_pt": ""
+    }
+   ]
+  },
+  {
+   "language": "ar",
+   "slug": "pedir-um-cafe",
+   "expressions": [
+    {
+     "text": "صباح الخير! بماذا تنصحني اليوم؟",
+     "translation_pt": "Bom dia! O que você me recomenda hoje?",
+     "romanization": "ṣabāḥ al-khayr! bimādhā tanṣaḥunī al-yawm?",
+     "note_pt": ""
+    },
+    {
+     "text": "أودّ أن أجرّب قطعة من الكنافة.",
+     "translation_pt": "Queria provar um pedaço de kunafa.",
+     "romanization": "awaddu an ujarriba qiṭʿa min al-kunāfa.",
+     "note_pt": ""
+    },
+    {
+     "text": "هل تأكل هنا أم تأخذه معك؟",
+     "translation_pt": "Vai comer aqui ou levar?",
+     "romanization": "hal taʾkulu hunā am taʾkhudhuhu maʿak?",
+     "note_pt": ""
+    },
+    {
+     "text": "ممكن تسخّنها قليلاً؟",
+     "translation_pt": "Pode esquentar um pouco?",
+     "romanization": "mumkin tusakhkhinhā qalīlan?",
+     "note_pt": ""
+    },
+    {
+     "text": "كان لذيذاً جداً، سأعود!",
+     "translation_pt": "Estava uma delícia, volto!",
+     "romanization": "kāna ladhīdhan jiddan, saʾaʿūd!",
+     "note_pt": ""
+    }
+   ]
+  }
+ ],
+ "glyphs": [
+  {
+   "language": "fr",
+   "position": 1,
+   "symbol": "é",
+   "name": "e fechado",
+   "hint_pt": "som de 'ê' (você)",
+   "example_word": "été",
+   "example_reading": "été",
+   "example_meaning": "verão"
+  },
+  {
+   "language": "fr",
+   "position": 2,
+   "symbol": "è",
+   "name": "e aberto",
+   "hint_pt": "som de 'é' (pé)",
+   "example_word": "père",
+   "example_reading": "pèr",
+   "example_meaning": "pai"
+  },
+  {
+   "language": "fr",
+   "position": 3,
+   "symbol": "ç",
+   "name": "c cedilha",
+   "hint_pt": "som de 's'",
+   "example_word": "garçon",
+   "example_reading": "garsõ",
+   "example_meaning": "menino"
+  },
+  {
+   "language": "fr",
+   "position": 4,
+   "symbol": "ou",
+   "name": "ditongo ou",
+   "hint_pt": "som de 'u' (tudo)",
+   "example_word": "vous",
+   "example_reading": "vu",
+   "example_meaning": "vocês"
+  },
+  {
+   "language": "fr",
+   "position": 5,
+   "symbol": "u",
+   "name": "u francês",
+   "hint_pt": "diga 'i' com bico de 'u'",
+   "example_word": "tu",
+   "example_reading": "tü",
+   "example_meaning": "você"
+  },
+  {
+   "language": "fr",
+   "position": 6,
+   "symbol": "oi",
+   "name": "oi",
+   "hint_pt": "soa 'uá'",
+   "example_word": "moi",
+   "example_reading": "muá",
+   "example_meaning": "eu, mim"
+  },
+  {
+   "language": "fr",
+   "position": 7,
+   "symbol": "eau",
+   "name": "eau",
+   "hint_pt": "soa 'ô'",
+   "example_word": "beau",
+   "example_reading": "bô",
+   "example_meaning": "bonito"
+  },
+  {
+   "language": "fr",
+   "position": 8,
+   "symbol": "ch",
+   "name": "ch",
+   "hint_pt": "som de 'ch' (chave)",
+   "example_word": "chat",
+   "example_reading": "cha",
+   "example_meaning": "gato"
+  },
+  {
+   "language": "fr",
+   "position": 9,
+   "symbol": "gn",
+   "name": "gn",
+   "hint_pt": "som de 'nh'",
+   "example_word": "montagne",
+   "example_reading": "mõ-tanh",
+   "example_meaning": "montanha"
+  },
+  {
+   "language": "en",
+   "position": 1,
+   "symbol": "th",
+   "name": "th surdo",
+   "hint_pt": "língua entre os dentes, sem voz",
+   "example_word": "think",
+   "example_reading": "fínk",
+   "example_meaning": "pensar"
+  },
+  {
+   "language": "en",
+   "position": 2,
+   "symbol": "ð",
+   "name": "th sonoro",
+   "hint_pt": "língua entre os dentes, com voz",
+   "example_word": "this",
+   "example_reading": "dis",
+   "example_meaning": "isto"
+  },
+  {
+   "language": "en",
+   "position": 3,
+   "symbol": "r",
+   "name": "r inglês",
+   "hint_pt": "língua não toca o céu da boca",
+   "example_word": "red",
+   "example_reading": "réd",
+   "example_meaning": "vermelho"
+  },
+  {
+   "language": "en",
+   "position": 4,
+   "symbol": "h",
+   "name": "h aspirado",
+   "hint_pt": "solte o ar, como em 'rato'",
+   "example_word": "house",
+   "example_reading": "ráus",
+   "example_meaning": "casa"
+  },
+  {
+   "language": "en",
+   "position": 5,
+   "symbol": "ee",
+   "name": "i longo",
+   "hint_pt": "'i' esticado",
+   "example_word": "sheep",
+   "example_reading": "chíip",
+   "example_meaning": "ovelha"
+  },
+  {
+   "language": "en",
+   "position": 6,
+   "symbol": "i",
+   "name": "i curto",
+   "hint_pt": "entre 'i' e 'ê'",
+   "example_word": "ship",
+   "example_reading": "chip",
+   "example_meaning": "navio"
+  },
+  {
+   "language": "en",
+   "position": 7,
+   "symbol": "sh",
+   "name": "sh",
+   "hint_pt": "som de 'ch' (chave)",
+   "example_word": "shoe",
+   "example_reading": "chu",
+   "example_meaning": "sapato"
+  },
+  {
+   "language": "en",
+   "position": 8,
+   "symbol": "ch",
+   "name": "ch",
+   "hint_pt": "som de 'tch'",
+   "example_word": "chair",
+   "example_reading": "tchér",
+   "example_meaning": "cadeira"
+  },
+  {
+   "language": "en",
+   "position": 9,
+   "symbol": "w",
+   "name": "w",
+   "hint_pt": "som de 'u' curto",
+   "example_word": "water",
+   "example_reading": "uóter",
+   "example_meaning": "água"
+  },
+  {
+   "language": "es",
+   "position": 1,
+   "symbol": "ñ",
+   "name": "eñe",
+   "hint_pt": "som de 'nh'",
+   "example_word": "niño",
+   "example_reading": "nínho",
+   "example_meaning": "menino"
+  },
+  {
+   "language": "es",
+   "position": 2,
+   "symbol": "j",
+   "name": "jota",
+   "hint_pt": "'r' raspado de 'rato'",
+   "example_word": "jamón",
+   "example_reading": "ramôn",
+   "example_meaning": "presunto"
+  },
+  {
+   "language": "es",
+   "position": 3,
+   "symbol": "ll",
+   "name": "elle",
+   "hint_pt": "som próximo de 'j' ou 'i'",
+   "example_word": "llave",
+   "example_reading": "jáve",
+   "example_meaning": "chave"
+  },
+  {
+   "language": "es",
+   "position": 4,
+   "symbol": "rr",
+   "name": "erre",
+   "hint_pt": "'r' vibrante forte",
+   "example_word": "perro",
+   "example_reading": "pérro",
+   "example_meaning": "cachorro"
+  },
+  {
+   "language": "es",
+   "position": 5,
+   "symbol": "h",
+   "name": "hache",
+   "hint_pt": "é muda",
+   "example_word": "hola",
+   "example_reading": "óla",
+   "example_meaning": "olá"
+  },
+  {
+   "language": "es",
+   "position": 6,
+   "symbol": "z",
+   "name": "zeta",
+   "hint_pt": "som de 's' (na América)",
+   "example_word": "zapato",
+   "example_reading": "sapáto",
+   "example_meaning": "sapato"
+  },
+  {
+   "language": "es",
+   "position": 7,
+   "symbol": "ch",
+   "name": "che",
+   "hint_pt": "som de 'tch'",
+   "example_word": "chico",
+   "example_reading": "tchíco",
+   "example_meaning": "garoto"
+  },
+  {
+   "language": "es",
+   "position": 8,
+   "symbol": "g",
+   "name": "ge/gi",
+   "hint_pt": "antes de e/i soa como jota",
+   "example_word": "gente",
+   "example_reading": "rênte",
+   "example_meaning": "gente"
+  },
+  {
+   "language": "es",
+   "position": 9,
+   "symbol": "v",
+   "name": "uve",
+   "hint_pt": "soa quase como 'b'",
+   "example_word": "vino",
+   "example_reading": "bíno",
+   "example_meaning": "vinho"
+  },
+  {
+   "language": "it",
+   "position": 1,
+   "symbol": "gn",
+   "name": "gn",
+   "hint_pt": "som de 'nh'",
+   "example_word": "gnocchi",
+   "example_reading": "nhóqui",
+   "example_meaning": "nhoque"
+  },
+  {
+   "language": "it",
+   "position": 2,
+   "symbol": "gli",
+   "name": "gli",
+   "hint_pt": "som de 'lh'",
+   "example_word": "famiglia",
+   "example_reading": "famílha",
+   "example_meaning": "família"
+  },
+  {
+   "language": "it",
+   "position": 3,
+   "symbol": "ch",
+   "name": "ch",
+   "hint_pt": "som de 'k'",
+   "example_word": "chiave",
+   "example_reading": "quiáve",
+   "example_meaning": "chave"
+  },
+  {
+   "language": "it",
+   "position": 4,
+   "symbol": "ci",
+   "name": "ci",
+   "hint_pt": "soa 'tchi'",
+   "example_word": "ciao",
+   "example_reading": "tcháo",
+   "example_meaning": "oi, tchau"
+  },
+  {
+   "language": "it",
+   "position": 5,
+   "symbol": "gi",
+   "name": "gi",
+   "hint_pt": "soa 'dji'",
+   "example_word": "giorno",
+   "example_reading": "djórno",
+   "example_meaning": "dia"
+  },
+  {
+   "language": "it",
+   "position": 6,
+   "symbol": "sc",
+   "name": "sc + i/e",
+   "hint_pt": "som de 'ch' (chave)",
+   "example_word": "sciarpa",
+   "example_reading": "chárpa",
+   "example_meaning": "cachecol"
+  },
+  {
+   "language": "it",
+   "position": 7,
+   "symbol": "zz",
+   "name": "dupla z",
+   "hint_pt": "'ts' forte",
+   "example_word": "pizza",
+   "example_reading": "pítsa",
+   "example_meaning": "pizza"
+  },
+  {
+   "language": "it",
+   "position": 8,
+   "symbol": "gh",
+   "name": "gh",
+   "hint_pt": "'g' duro",
+   "example_word": "spaghetti",
+   "example_reading": "spaguéti",
+   "example_meaning": "espaguete"
+  },
+  {
+   "language": "it",
+   "position": 9,
+   "symbol": "tt",
+   "name": "consoante dupla",
+   "hint_pt": "segure um instante",
+   "example_word": "notte",
+   "example_reading": "nót-te",
+   "example_meaning": "noite"
+  }
+ ]
+}

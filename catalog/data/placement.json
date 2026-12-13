@@ -1,0 +1,566 @@
+{
+ "en": {
+  "reading": [
+   {
+    "text": "Hello, my name is Ana and I live in Recife.",
+    "question": "Onde a Ana mora?",
+    "options": [
+     "Em Recife",
+     "Em Lisboa",
+     "Em São Paulo",
+     "Não diz"
+    ]
+   },
+   {
+    "text": "Yesterday the shop was closed, so we bought bread at the market.",
+    "question": "Onde compraram o pão?",
+    "options": [
+     "No mercado",
+     "Na loja",
+     "Em casa",
+     "Na padaria"
+    ]
+   },
+   {
+    "text": "I would have joined you, but I had already promised to help my brother move.",
+    "question": "Por que a pessoa não foi?",
+    "options": [
+     "Ia ajudar o irmão na mudança",
+     "Esqueceu",
+     "Estava doente",
+     "Não foi convidada"
+    ]
+   },
+   {
+    "text": "Hardly had the meeting started when the fire alarm went off.",
+    "question": "O que aconteceu?",
+    "options": [
+     "O alarme tocou logo no começo da reunião",
+     "A reunião quase não começou por causa do alarme",
+     "O alarme tocou antes da reunião",
+     "A reunião terminou sem alarme"
+    ]
+   }
+  ],
+  "vocabulary": [
+   {
+    "text": "water",
+    "question": "O que quer dizer?",
+    "options": [
+     "água",
+     "vinho",
+     "leite",
+     "fogo"
+    ]
+   },
+   {
+    "text": "to borrow",
+    "question": "O que quer dizer?",
+    "options": [
+     "pegar emprestado",
+     "emprestar a alguém",
+     "comprar",
+     "perder"
+    ]
+   },
+   {
+    "text": "reliable",
+    "question": "O que quer dizer?",
+    "options": [
+     "confiável",
+     "religioso",
+     "relaxado",
+     "raro"
+    ]
+   },
+   {
+    "text": "to overlook",
+    "question": "O que quer dizer?",
+    "options": [
+     "deixar passar",
+     "supervisionar de perto",
+     "olhar de cima a baixo",
+     "exagerar"
+    ]
+   }
+  ],
+  "writing": [
+   "Eu moro no Brasil e gosto de música.",
+   "Ontem eu fui ao cinema com meus amigos."
+  ],
+  "speaking": [
+   "I would like a glass of water, please.",
+   "I've been learning English for a few months."
+  ]
+ },
+ "fr": {
+  "reading": [
+   {
+    "text": "Salut, je m'appelle Léa et j'habite à Lyon.",
+    "question": "Onde a Léa mora?",
+    "options": [
+     "Em Lyon",
+     "Em Paris",
+     "Em Nice",
+     "Não diz"
+    ]
+   },
+   {
+    "text": "Hier, la boulangerie était fermée, alors nous avons acheté du pain au marché.",
+    "question": "Onde compraram o pão?",
+    "options": [
+     "Na feira",
+     "Na padaria",
+     "No shopping",
+     "Não compraram"
+    ]
+   },
+   {
+    "text": "Je serais venu avec vous, mais j'avais déjà promis d'aider mon frère.",
+    "question": "Por que a pessoa não foi?",
+    "options": [
+     "Tinha prometido ajudar o irmão",
+     "Estava doente",
+     "Não gosta de sair",
+     "Esqueceu"
+    ]
+   },
+   {
+    "text": "Quoiqu'il ait beaucoup travaillé, il n'a pas obtenu le poste.",
+    "question": "O que aconteceu?",
+    "options": [
+     "Trabalhou muito, mas não conseguiu a vaga",
+     "Conseguiu a vaga por trabalhar muito",
+     "Não trabalhou e perdeu a vaga",
+     "Recusou a vaga"
+    ]
+   }
+  ],
+  "vocabulary": [
+   {
+    "text": "l'eau",
+    "question": "O que quer dizer?",
+    "options": [
+     "a água",
+     "o vinho",
+     "o ovo",
+     "o olho"
+    ]
+   },
+   {
+    "text": "emprunter",
+    "question": "O que quer dizer?",
+    "options": [
+     "pegar emprestado",
+     "emprestar a alguém",
+     "empurrar",
+     "estacionar"
+    ]
+   },
+   {
+    "text": "pourtant",
+    "question": "O que quer dizer?",
+    "options": [
+     "no entanto",
+     "portanto",
+     "porque",
+     "por isso"
+    ]
+   },
+   {
+    "text": "se débrouiller",
+    "question": "O que quer dizer?",
+    "options": [
+     "se virar",
+     "se enrolar",
+     "desistir",
+     "brigar"
+    ]
+   }
+  ],
+  "writing": [
+   "Eu moro no Brasil e gosto de música.",
+   "Ontem eu fui ao cinema com meus amigos."
+  ],
+  "speaking": [
+   "Je voudrais un verre d'eau, s'il vous plaît.",
+   "J'apprends le français depuis quelques mois."
+  ]
+ },
+ "es": {
+  "reading": [
+   {
+    "text": "Hola, me llamo Lucía y vivo en Sevilla.",
+    "question": "Onde a Lucía mora?",
+    "options": [
+     "Em Sevilha",
+     "Em Madri",
+     "Em Bogotá",
+     "Não diz"
+    ]
+   },
+   {
+    "text": "Ayer la tienda estaba cerrada, así que compramos el pan en el mercado.",
+    "question": "Onde compraram o pão?",
+    "options": [
+     "No mercado",
+     "Na loja",
+     "Em casa",
+     "Não compraram"
+    ]
+   },
+   {
+    "text": "Habría ido con vosotros, pero ya había quedado con mi hermano.",
+    "question": "Por que a pessoa não foi?",
+    "options": [
+     "Já tinha combinado com o irmão",
+     "Ficou em casa descansando",
+     "Estava sem dinheiro",
+     "Não foi convidada"
+    ]
+   },
+   {
+    "text": "Por mucho que insistas, no pienso cambiar de opinión.",
+    "question": "O que a pessoa diz?",
+    "options": [
+     "Não vai mudar de ideia, mesmo com insistência",
+     "Vai mudar se insistirem muito",
+     "Não entendeu a opinião",
+     "Pede que insistam"
+    ]
+   }
+  ],
+  "vocabulary": [
+   {
+    "text": "el agua",
+    "question": "O que quer dizer?",
+    "options": [
+     "a água",
+     "o vinho",
+     "o azeite",
+     "o fogo"
+    ]
+   },
+   {
+    "text": "pedir prestado",
+    "question": "O que quer dizer?",
+    "options": [
+     "pegar emprestado",
+     "emprestar a alguém",
+     "devolver",
+     "cobrar"
+    ]
+   },
+   {
+    "text": "todavía",
+    "question": "O que quer dizer?",
+    "options": [
+     "ainda",
+     "todavia",
+     "sempre",
+     "nunca"
+    ]
+   },
+   {
+    "text": "aprovechar",
+    "question": "O que quer dizer?",
+    "options": [
+     "aproveitar",
+     "aprovar",
+     "provar",
+     "abusar de comida"
+    ]
+   }
+  ],
+  "writing": [
+   "Eu moro no Brasil e gosto de música.",
+   "Ontem eu fui ao cinema com meus amigos."
+  ],
+  "speaking": [
+   "Quisiera un vaso de agua, por favor.",
+   "Llevo unos meses aprendiendo español."
+  ]
+ },
+ "it": {
+  "reading": [
+   {
+    "text": "Ciao, mi chiamo Marco e abito a Torino.",
+    "question": "Onde o Marco mora?",
+    "options": [
+     "Em Turim",
+     "Em Roma",
+     "Em Milão",
+     "Não diz"
+    ]
+   },
+   {
+    "text": "Ieri il negozio era chiuso, quindi abbiamo comprato il pane al mercato.",
+    "question": "Onde compraram o pão?",
+    "options": [
+     "No mercado",
+     "Na loja",
+     "Em casa",
+     "Não compraram"
+    ]
+   },
+   {
+    "text": "Sarei venuto con voi, ma avevo già promesso di aiutare mio fratello.",
+    "question": "Por que a pessoa não foi?",
+    "options": [
+     "Tinha prometido ajudar o irmão",
+     "Estava doente",
+     "Chegou tarde",
+     "Não quis"
+    ]
+   },
+   {
+    "text": "Benché piovesse a dirotto, siamo usciti lo stesso.",
+    "question": "O que aconteceu?",
+    "options": [
+     "Saíram mesmo com chuva forte",
+     "Ficaram por causa da chuva",
+     "Saíram quando a chuva parou",
+     "Não choveu"
+    ]
+   }
+  ],
+  "vocabulary": [
+   {
+    "text": "l'acqua",
+    "question": "O que quer dizer?",
+    "options": [
+     "a água",
+     "o vinho",
+     "o óleo",
+     "o ar"
+    ]
+   },
+   {
+    "text": "prendere in prestito",
+    "question": "O que quer dizer?",
+    "options": [
+     "pegar emprestado",
+     "emprestar a alguém",
+     "prender",
+     "apostar"
+    ]
+   },
+   {
+    "text": "tuttavia",
+    "question": "O que quer dizer?",
+    "options": [
+     "no entanto",
+     "todos os dias",
+     "portanto",
+     "talvez"
+    ]
+   },
+   {
+    "text": "cavarsela",
+    "question": "O que quer dizer?",
+    "options": [
+     "se virar",
+     "cavar",
+     "se esconder",
+     "reclamar"
+    ]
+   }
+  ],
+  "writing": [
+   "Eu moro no Brasil e gosto de música.",
+   "Ontem eu fui ao cinema com meus amigos."
+  ],
+  "speaking": [
+   "Vorrei un bicchiere d'acqua, per favore.",
+   "Studio l'italiano da qualche mese."
+  ]
+ },
+ "zh": {
+  "reading": [
+   {
+    "text": "我叫小明，我住在北京。",
+    "question": "Onde Xiao Ming mora?",
+    "options": [
+     "Em Pequim",
+     "Em Xangai",
+     "No Japão",
+     "Não diz"
+    ]
+   },
+   {
+    "text": "昨天商店关门了，所以我们在市场买了面包。",
+    "question": "Onde compraram o pão?",
+    "options": [
+     "No mercado",
+     "Na loja",
+     "Em casa",
+     "No trem"
+    ]
+   },
+   {
+    "text": "我本来想跟你们一起去，可是我已经答应帮哥哥了。",
+    "question": "Por que a pessoa não foi?",
+    "options": [
+     "Tinha prometido ajudar o irmão",
+     "Estava doente",
+     "Não tinha dinheiro",
+     "Esqueceu"
+    ]
+   },
+   {
+    "text": "虽然下着大雨，他还是坚持跑步。",
+    "question": "O que ele fez?",
+    "options": [
+     "Correu mesmo com chuva forte",
+     "Desistiu de correr",
+     "Esperou a chuva passar",
+     "Correu porque não chovia"
+    ]
+   }
+  ],
+  "vocabulary": [
+   {
+    "text": "水",
+    "question": "O que quer dizer?",
+    "options": [
+     "água",
+     "fogo",
+     "chá",
+     "árvore"
+    ]
+   },
+   {
+    "text": "便宜",
+    "question": "O que quer dizer?",
+    "options": [
+     "barato",
+     "caro",
+     "conveniente",
+     "bonito"
+    ]
+   },
+   {
+    "text": "经验",
+    "question": "O que quer dizer?",
+    "options": [
+     "experiência",
+     "experimento",
+     "economia",
+     "exemplo"
+    ]
+   },
+   {
+    "text": "马马虎虎",
+    "question": "O que quer dizer?",
+    "options": [
+     "mais ou menos",
+     "muito rápido",
+     "com cavalos",
+     "excelente"
+    ]
+   }
+  ],
+  "writing": [
+   "Eu moro no Brasil e gosto de música.",
+   "Ontem eu fui ao cinema com meus amigos."
+  ],
+  "speaking": [
+   "请给我一杯水。",
+   "我学中文学了几个月了。"
+  ]
+ },
+ "ar": {
+  "reading": [
+   {
+    "text": "اسمي سارة وأسكن في القاهرة.",
+    "question": "Onde Sara mora?",
+    "options": [
+     "No Cairo",
+     "Em Beirute",
+     "Em Dubai",
+     "Não diz"
+    ]
+   },
+   {
+    "text": "أمس كان المتجر مغلقاً، فاشترينا الخبز من السوق.",
+    "question": "Onde compraram o pão?",
+    "options": [
+     "No mercado",
+     "Na loja",
+     "Em casa",
+     "Não compraram"
+    ]
+   },
+   {
+    "text": "كنت سأذهب معكم، لكني وعدت أخي بمساعدته.",
+    "question": "Por que a pessoa não foi?",
+    "options": [
+     "Prometeu ajudar o irmão",
+     "Estava doente",
+     "Chegou tarde",
+     "Não quis"
+    ]
+   },
+   {
+    "text": "رغم المطر الشديد، خرج الأولاد للعب.",
+    "question": "O que as crianças fizeram?",
+    "options": [
+     "Saíram para brincar apesar da chuva",
+     "Ficaram em casa por causa da chuva",
+     "Esperaram a chuva parar",
+     "Brincaram dentro de casa"
+    ]
+   }
+  ],
+  "vocabulary": [
+   {
+    "text": "ماء",
+    "question": "O que quer dizer?",
+    "options": [
+     "água",
+     "fogo",
+     "ar",
+     "terra"
+    ]
+   },
+   {
+    "text": "رخيص",
+    "question": "O que quer dizer?",
+    "options": [
+     "barato",
+     "caro",
+     "leve",
+     "novo"
+    ]
+   },
+   {
+    "text": "تجربة",
+    "question": "O que quer dizer?",
+    "options": [
+     "experiência",
+     "comércio",
+     "tradução",
+     "árvore"
+    ]
+   },
+   {
+    "text": "على الرغم من",
+    "question": "O que quer dizer?",
+    "options": [
+     "apesar de",
+     "por causa de",
+     "a fim de",
+     "antes de"
+    ]
+   }
+  ],
+  "writing": [
+   "Eu moro no Brasil e gosto de música.",
+   "Ontem eu fui ao cinema com meus amigos."
+  ],
+  "speaking": [
+   "أريد كوباً من الماء من فضلك.",
+   "أتعلم العربية منذ عدة أشهر."
+  ]
+ }
+}

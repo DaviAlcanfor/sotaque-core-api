@@ -14,9 +14,23 @@ from ninja.errors import HttpError
 from accounts.models import User
 from analytics.events import Properties, app_event, pseudonym, record_all
 from analytics.models import EventType
-from catalog.models import Expression, Language
+from catalog.models import Expression, Language, Lesson
 from learning.alphabet import AlphabetTrack, LessonLockedError, alphabet_track, complete_lesson
-from learning.models import ChatMessage, DailyMission, Enrollment, ReviewCard
+from learning.models import (
+    ChatMessage,
+    DailyMission,
+    Enrollment,
+    PlacementResult,
+    ReviewCard,
+)
+from learning.placement import (
+    PlacementTest,
+    choice_score,
+    placement_test,
+    speaking_score,
+    suggested_level,
+    writing_score,
+)
 from learning.progress import LessonProgress, Progress, lesson_progress, progress, record_study
 from learning.quiz import QuizQuestion, build_quiz
 from learning.schemas import (
@@ -35,10 +49,15 @@ from learning.schemas import (
     LiveTranscriptIn,
     MeOut,
     MissionOut,
+    OwnCardIn,
+    PlacementIn,
+    PlacementOut,
+    PlacementTestOut,
     ProgressOut,
     QuizQuestionOut,
     ReviewAnswerIn,
     ReviewCardOut,
+    SpeakingOut,
 )
 from learning.srs import BOX_INTERVALS, FIRST_BOX, needs_mnemonic, schedule
 from learning.tutor import (
@@ -139,6 +158,125 @@ def save_expression(request: HttpRequest, expression_id: int) -> ReviewCard:
     return card
 
 
+@router.post("/lessons/{lesson_id}/cards", response=list[ReviewCardOut])
+def save_lesson(request: HttpRequest, lesson_id: int) -> list[ReviewCard]:
+    """Abrir a lição guarda tudo dela para revisar; repetir não duplica."""
+    lessons = Lesson.objects.filter(is_published=True)
+    lesson = get_object_or_404(lessons, id=lesson_id)
+    user = current_user(request)
+    ReviewCard.objects.bulk_create(
+        (new_card(user, expression, lesson.language_id) for expression in lesson.expressions.all()),
+        ignore_conflicts=True,
+    )
+    return list(ReviewCard.objects.filter(user=user, expression__lesson=lesson))
+
+
+def new_card(user: User, expression: Expression, language_id: str) -> ReviewCard:
+    return ReviewCard(
+        user=user,
+        expression=expression,
+        language_id=language_id,
+        front=expression.text,
+        back=expression.translation_pt,
+        note=expression.note_pt,
+        box=FIRST_BOX,
+        due_at=timezone.now() + BOX_INTERVALS[FIRST_BOX],
+    )
+
+
+@router.get("/reviews", response=DueReviewsOut)
+def all_due_reviews(request: HttpRequest) -> DueReviews:
+    """A revisão geral: o que venceu em todos os idiomas, do mais atrasado ao mais novo."""
+    due = ReviewCard.objects.filter(user=current_user(request), due_at__lte=timezone.now())
+    return DueReviews(due_total=due.count(), cards=list(due[:DUE_BATCH]))
+
+
+@router.get("/languages/{code}/cards", response=list[ReviewCardOut])
+def list_cards(request: HttpRequest, code: str) -> list[ReviewCard]:
+    """O baralho do aluno nesse idioma, do mais novo ao mais antigo."""
+    cards = ReviewCard.objects.filter(user=current_user(request), language_id=code)
+    return list(cards.order_by("-created_at", "-id"))
+
+
+@router.post("/languages/{code}/cards", response=ReviewCardOut)
+def create_card(request: HttpRequest, code: str, payload: OwnCardIn) -> ReviewCard:
+    user = current_user(request)
+    get_object_or_404(Enrollment, user=user, language_id=code)
+    return ReviewCard.objects.create(
+        user=user,
+        language_id=code,
+        front=payload.front,
+        back=payload.back,
+        due_at=timezone.now(),
+    )
+
+
+@router.delete("/cards/{card_id}", response={204: None})
+def delete_card(request: HttpRequest, card_id: int) -> tuple[int, None]:
+    get_object_or_404(ReviewCard, id=card_id, user=current_user(request)).delete()
+    return 204, None
+
+
+@router.get("/languages/{code}/placement", response=PlacementTestOut)
+def get_placement(request: HttpRequest, code: str) -> PlacementTest:
+    get_object_or_404(Language, code=code, is_available=True)
+    return placement_test(code)
+
+
+@router.post("/languages/{code}/placement/speaking/{number}", response=SpeakingOut)
+def grade_speaking(
+    request: HttpRequest, code: str, number: int, audio: File[UploadedFile]
+) -> SpeakingOut:
+    """O aluno leu a frase `number` em voz alta."""
+    get_object_or_404(Language, code=code, is_available=True)
+    sentences = placement_test(code).speaking
+    if not 0 <= number < len(sentences):
+        raise HttpError(404, "Essa frase não existe.")
+    if audio.size is None or audio.size > MAX_AUDIO_BYTES:
+        raise HttpError(413, "Áudio grande demais (máximo de 10 MB).")
+    try:
+        heard = transcribe(code, audio.name or "audio.m4a", audio.read())
+    except NoSpeechError:
+        return SpeakingOut(heard="", score=0)
+    except TutorUnavailableError as exc:
+        raise HttpError(503, "Não consegui ouvir agora. Tente de novo.") from exc
+
+    return SpeakingOut(heard=heard, score=speaking_score(sentences[number], heard))
+
+
+@router.post("/languages/{code}/placement", response=PlacementOut)
+def submit_placement(request: HttpRequest, code: str, payload: PlacementIn) -> PlacementResult:
+    """Corrige o teste, guarda o perfil por área e já matricula no nível sugerido."""
+    user = current_user(request)
+    language = get_object_or_404(Language, code=code, is_available=True)
+    scores = {
+        "reading": choice_score(code, "reading", payload.reading),
+        "vocabulary": choice_score(code, "vocabulary", payload.vocabulary),
+    }
+
+    written = [line for line in payload.writing if line.strip()]
+    expected = len(placement_test(code).writing)
+    try:
+        corrections = (
+            correct_call(
+                CallCorrectionIn(language=code, level="B1", learner_name="", lines=written)
+            )
+            if written
+            else []
+        )
+        scores["writing"] = writing_score(payload.writing, corrections, expected)
+    except TutorUnavailableError:
+        logger.warning("nivelamento sem a nota de escrita: o tutor não respondeu")
+
+    if payload.speaking:  # pulou a fala (sem microfone): a área fica de fora
+        clamped = [min(100, max(0, score)) for score in payload.speaking]
+        scores["speaking"] = round(sum(clamped) / len(clamped))
+
+    level = suggested_level(scores)
+    Enrollment.objects.update_or_create(user=user, language=language, defaults={"level": level})
+    return PlacementResult.objects.create(user=user, language=language, scores=scores, level=level)
+
+
 @router.get("/languages/{code}/reviews", response=DueReviewsOut)
 def due_reviews(request: HttpRequest, code: str) -> DueReviews:
     due = ReviewCard.objects.filter(
@@ -199,12 +337,17 @@ def get_lesson_progress(request: HttpRequest, code: str) -> list[LessonProgress]
 
 
 @router.get("/languages/{code}/quiz", response=list[QuizQuestionOut])
-def get_quiz(request: HttpRequest, code: str) -> list[QuizQuestion]:
+def get_quiz(
+    request: HttpRequest,
+    code: str,
+    lesson_id: int | None = None,
+    expression_id: int | None = None,
+) -> list[QuizQuestion]:
     """Até 5 perguntas dos cartões do aluno; a resposta vai para POST /me/reviews/{card_id}."""
     user = current_user(request)
     get_object_or_404(Enrollment, user=user, language_id=code)
 
-    return build_quiz(user, code)
+    return build_quiz(user, code, lesson_id=lesson_id, expression_id=expression_id)
 
 
 @router.get("/languages/{code}/alphabet", response=AlphabetTrackOut)

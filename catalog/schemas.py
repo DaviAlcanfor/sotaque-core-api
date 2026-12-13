@@ -19,7 +19,7 @@ class LanguageOut(ModelSchema):
 class LessonSummaryOut(ModelSchema):
     class Meta:
         model = Lesson
-        fields = ("id", "slug", "title", "summary", "level")
+        fields = ("id", "slug", "title", "summary", "level", "kind")
 
 
 class ExpressionOut(ModelSchema):
@@ -29,5 +29,6 @@ class ExpressionOut(ModelSchema):
 
 
 class LessonOut(LessonSummaryOut):
+    body_pt: str
     language: LanguageOut
     expressions: list[ExpressionOut]

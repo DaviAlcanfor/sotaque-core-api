@@ -24,8 +24,8 @@ class ExpressionInline(admin.TabularInline[Expression, Lesson]):
 
 @admin.register(Lesson)
 class LessonAdmin(admin.ModelAdmin[Lesson]):
-    list_display = ("title", "language", "level", "position", "is_published")
-    list_filter = ("language", "level", "is_published")
+    list_display = ("title", "language", "kind", "level", "position", "is_published")
+    list_filter = ("language", "kind", "level", "is_published")
     list_editable = ("position", "is_published")
     search_fields = ("title", "expressions__text", "expressions__translation_pt")
     prepopulated_fields = {"slug": ("title",)}

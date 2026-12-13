@@ -22,7 +22,7 @@ def test_name_and_interests_are_saved_and_show_in_me(client: Client, session_tok
 
 
 def test_unknown_interest_is_refused(client: Client, session_token: str) -> None:
-    payload = {"first_name": "Davi", "interests": ["cooking"]}
+    payload = {"first_name": "Davi", "interests": ["astrologia"]}
 
     assert (
         client.put(URL, payload, "application/json", headers=auth(session_token)).status_code == 422

@@ -147,3 +147,24 @@ class DailyMission(models.Model):
 
     def __str__(self) -> str:
         return f"{self.user} · {self.language_id} {self.day}: {self.title}"
+
+
+class PlacementResult(models.Model):
+    """Um teste de nivelamento: a nota de 0 a 100 de cada área e o nível sugerido."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="placements"
+    )
+    language = models.ForeignKey(Language, on_delete=models.PROTECT, related_name="placements")
+    # {"reading": 75, "vocabulary": 50, ...}; área que não deu para avaliar fica de fora.
+    scores = models.JSONField("notas", default=dict)
+    level = models.CharField("nível", max_length=2, choices=CefrLevel.choices)
+    created_at = models.DateTimeField("feito em", auto_now_add=True)
+
+    class Meta:
+        ordering = ("-created_at",)
+        verbose_name = "teste de nivelamento"
+        verbose_name_plural = "testes de nivelamento"
+
+    def __str__(self) -> str:
+        return f"{self.user} · {self.language_id} {self.level}"

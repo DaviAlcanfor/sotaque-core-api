@@ -9,7 +9,7 @@ from django.db.models import Count, Max, Min
 from django.http import HttpRequest
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from ninja import File, Router, UploadedFile
+from ninja import File, Router, Status, UploadedFile
 from ninja.errors import HttpError
 
 from accounts.models import User
@@ -139,7 +139,7 @@ def enroll(request: HttpRequest, code: str, payload: EnrollmentIn) -> Enrollment
 
 
 @router.delete("/languages/{code}", response={204: None})
-def leave(request: HttpRequest, code: str) -> tuple[int, None]:
+def leave(request: HttpRequest, code: str) -> Status[None]:
     """Tira o idioma do aluno: some do progresso, da revisão geral e do histórico desse idioma.
 
     Não tem volta; o app pede confirmação antes. Chamar de novo é seguro.
@@ -150,7 +150,7 @@ def leave(request: HttpRequest, code: str) -> tuple[int, None]:
             model.objects.filter(user=user, language_id=code).delete()
         Enrollment.objects.filter(user=user, language_id=code).delete()
 
-    return 204, None
+    return Status(204, None)
 
 
 @router.post("/expressions/{expression_id}/card", response=ReviewCardOut)

@@ -152,7 +152,16 @@ class QuizQuestionOut(Schema):
     note: str
 
 
+class GlyphExampleOut(Schema):
+    word: str
+    reading: str
+    meaning: str
+    image: str = ""  # emoji do significado
+
+
 class GlyphOut(ModelSchema):
+    examples: list[GlyphExampleOut]
+
     class Meta:
         model = Glyph
         fields = (

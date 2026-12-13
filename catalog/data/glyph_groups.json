@@ -1,0 +1,58 @@
+{
+ "zh": [
+  {
+   "slug": "numeros",
+   "title": "Números",
+   "about": "Contar de 1 a 100. Para contar coisas se usa 两 no lugar de 二, e isso aparece no grupo de tamanho e quantidade.",
+   "symbols": "一二三四五六七八九十百"
+  },
+  {
+   "slug": "pessoas",
+   "title": "Pessoas e corpo",
+   "about": "Quem fala e de quem se fala: eu, você, ele, a pessoa, a mulher, a criança e a boca.",
+   "symbols": "人口女子我你他"
+  },
+  {
+   "slug": "natureza",
+   "title": "Natureza",
+   "about": "Os caracteres mais antigos, nascidos de desenhos: sol, lua, montanha, água, fogo, árvore.",
+   "symbols": "日月山水火木土天"
+  },
+  {
+   "slug": "quantidade",
+   "title": "Tamanho e quantidade",
+   "about": "Grande, pequeno, muito, pouco. 个 e 块 são classificadores: o \"contador\" que vem depois do número (两个, 三块).",
+   "symbols": "大小多少两个块"
+  },
+  {
+   "slug": "verbos",
+   "title": "Verbos e negação",
+   "about": "O chinês não conjuga: o verbo é sempre o mesmo. O tempo vem do contexto ou de partículas pequenas. 不 nega o verbo.",
+   "symbols": "是有要不吃喝买卖学爱"
+  },
+  {
+   "slug": "comida",
+   "title": "Comida",
+   "about": "O que você pede no mercado ou no restaurante.",
+   "symbols": "米面肉鱼菜果茶"
+  },
+  {
+   "slug": "dinheiro",
+   "title": "Dinheiro e lojas",
+   "about": "Comprar, vender e perguntar quanto custa.",
+   "symbols": "钱店门"
+  },
+  {
+   "slug": "lugar",
+   "title": "Apontar e lugar",
+   "about": "Isto, aquilo, em cima, embaixo, no meio.",
+   "symbols": "这那上下中"
+  },
+  {
+   "slug": "particulas",
+   "title": "Partículas e cortesia",
+   "about": "吗 transforma uma frase em pergunta. 好, 谢 e 请 formam \"olá\", \"obrigado\" e \"por favor\".",
+   "symbols": "吗好谢请"
+  }
+ ]
+}

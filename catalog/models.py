@@ -28,6 +28,15 @@ class LessonKind(models.TextChoices):
     GRAMMAR = "grammar", "Gramática"
 
 
+class LessonTopic(models.TextChoices):
+    """Em que seção da tela de tópicos a lição aparece; vazio cai pelo `kind`."""
+
+    DAILY = "dia-a-dia", "Dia a dia"
+    SITUATIONS = "situacoes", "Situações"
+    VOCABULARY = "vocabulario", "Vocabulário"
+    GRAMMAR = "gramatica", "Gramática"
+
+
 class Language(models.Model):
     code = models.CharField("código", max_length=2, primary_key=True)
     name_pt = models.CharField("nome", max_length=40)
@@ -61,6 +70,13 @@ class Lesson(models.Model):
     position = models.PositiveSmallIntegerField("ordem", default=0)
     kind = models.CharField(
         "tipo", max_length=10, choices=LessonKind.choices, default=LessonKind.PHRASES
+    )
+    topic = models.CharField(
+        "tópico",
+        max_length=12,
+        choices=LessonTopic.choices,
+        blank=True,
+        help_text="Seção da tela de tópicos. Vazio: o app usa o tipo.",
     )
     body_pt = models.TextField("explicação", blank=True, help_text="Gramática: a regra.")
     is_published = models.BooleanField("publicada", default=False)
@@ -118,6 +134,12 @@ class Glyph(models.Model):
     example_word = models.CharField("palavra de exemplo", max_length=40, blank=True)
     example_reading = models.CharField("leitura do exemplo", max_length=40, blank=True)
     example_meaning = models.CharField("significado do exemplo", max_length=60, blank=True)
+    group = models.CharField(
+        "assunto",
+        max_length=20,
+        blank=True,
+        help_text="Chinês: assunto da lição (catalog/data/glyph_groups.json). Vazio: sem grupo.",
+    )
     joins_next = models.BooleanField(
         "liga à seguinte", default=False, help_text="Árabe: tem forma inicial e medial."
     )

@@ -166,8 +166,15 @@ class GlyphOut(ModelSchema):
         )
 
 
+class GlyphGroupOut(Schema):
+    slug: str
+    title: str
+    about: str
+
+
 class AlphabetLessonOut(Schema):
     number: int
+    group: str  # slug do assunto; vazio no árabe
     state: Literal["done", "current", "locked"]
     due: int
     glyphs: list[GlyphOut]
@@ -179,6 +186,7 @@ class AlphabetTrackOut(Schema):
     learned: int
     total: int
     lessons: list[AlphabetLessonOut]
+    groups: list[GlyphGroupOut]  # os assuntos da trilha, em ordem; vazio no árabe
 
 
 class OwnCardIn(Schema):

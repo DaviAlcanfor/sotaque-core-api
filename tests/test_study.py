@@ -172,3 +172,22 @@ def test_migration_adds_romanization_to_old_blocks_but_keeps_admin_edits() -> No
     edited.refresh_from_db()
     assert [b["romanization"] for b in old.blocks] == ["wǒ", "hē", "chá"]
     assert edited.blocks[0]["gloss"] == "editado no admin"
+
+
+def test_every_published_lesson_has_a_topic_and_the_api_sends_it(client: Client) -> None:
+    lessons = Lesson.objects.filter(is_published=True)
+
+    assert not lessons.filter(topic="").exists()
+    assert set(lessons.values_list("topic", flat=True)) == {
+        "dia-a-dia",
+        "situacoes",
+        "vocabulario",
+        "gramatica",
+    }
+    assert not lessons.filter(kind="grammar").exclude(topic="gramatica").exists()
+
+    body = client.get("/api/v1/catalog/languages/zh/lessons").json()
+    by_slug = {row["slug"]: row["topic"] for row in body}
+    assert by_slug["no-mercado-chines"] == "situacoes"
+    assert by_slug["vocab-numeros"] == "dia-a-dia"
+    assert by_slug["gramatica-ordem"] == "gramatica"

@@ -49,7 +49,6 @@ Pré-requisitos: [uv](https://docs.astral.sh/uv/) e Python 3.12+.
 uv sync
 export DJANGO_DEBUG=1                      # SQLite e chave de desenvolvimento
 uv run python manage.py migrate
-uv run python manage.py loaddata demo_fr   # lição de exemplo em francês
 uv run python manage.py createsuperuser
 uv run python manage.py runserver
 ```

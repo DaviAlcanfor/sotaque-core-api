@@ -5,14 +5,7 @@ from catalog.models import Lesson
 
 pytestmark = pytest.mark.django_db
 
-
-@pytest.fixture
-def demo_lesson(django_db_setup: None, django_db_blocker: object) -> Lesson:
-    from django.core.management import call_command
-
-    call_command("loaddata", "demo_fr")
-
-    return Lesson.objects.get(slug="na-padaria")
+SEEDED_SLUGS = ["apresentacoes", "pedir-um-cafe", "na-padaria", "no-metro"]
 
 
 def test_lists_the_six_seeded_languages_in_order(client: Client) -> None:
@@ -32,19 +25,28 @@ def test_lists_the_six_seeded_languages_in_order(client: Client) -> None:
     assert arabic["writing_system"] == "different_alphabet"
 
 
-def test_lists_only_published_lessons(client: Client, demo_lesson: Lesson) -> None:
+def test_lists_only_published_lessons(client: Client) -> None:
     Lesson.objects.create(language_id="fr", slug="rascunho", title="Rascunho")
 
     lessons = client.get("/api/v1/catalog/languages/fr/lessons").json()
 
-    assert [lesson["slug"] for lesson in lessons] == ["na-padaria"]
+    assert [lesson["slug"] for lesson in lessons] == SEEDED_SLUGS
 
 
-def test_lesson_detail_brings_language_and_expressions(client: Client, demo_lesson: Lesson) -> None:
-    lesson = client.get(f"/api/v1/catalog/lessons/{demo_lesson.id}").json()
+def test_every_language_has_seeded_lessons(client: Client) -> None:
+    for code in ("en", "fr", "es", "it", "zh", "ar"):
+        lessons = client.get(f"/api/v1/catalog/languages/{code}/lessons").json()
+        assert [lesson["slug"] for lesson in lessons] == SEEDED_SLUGS
 
-    assert lesson["language"]["tutor_name"] == "Camille"
-    assert lesson["expressions"][2]["text"] == "C'est combien ?"
+
+def test_lesson_detail_brings_language_and_expressions(client: Client) -> None:
+    seeded = Lesson.objects.get(language_id="zh", slug="pedir-um-cafe")
+
+    lesson = client.get(f"/api/v1/catalog/lessons/{seeded.id}").json()
+
+    assert lesson["language"]["tutor_name"] == "Lin"
+    assert lesson["expressions"][2]["text"] == "多少钱？"
+    assert lesson["expressions"][2]["romanization"] == "Duōshao qián?"
 
 
 def test_unknown_language_is_404(client: Client) -> None:

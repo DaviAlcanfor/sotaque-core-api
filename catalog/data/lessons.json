@@ -1,0 +1,818 @@
+[
+  {
+    "language": "en",
+    "slug": "apresentacoes",
+    "title": "Apresentações",
+    "summary": "Cumprimentar, dizer seu nome e de onde você é.",
+    "position": 1,
+    "expressions": [
+      {
+        "text": "Hi! How are you?",
+        "translation_pt": "Oi! Tudo bem?",
+        "romanization": ""
+      },
+      {
+        "text": "My name is Davi.",
+        "translation_pt": "Meu nome é Davi.",
+        "romanization": ""
+      },
+      {
+        "text": "I'm from Brazil.",
+        "translation_pt": "Eu sou do Brasil.",
+        "romanization": ""
+      },
+      {
+        "text": "Nice to meet you.",
+        "translation_pt": "Prazer em conhecer você.",
+        "romanization": ""
+      },
+      {
+        "text": "Could you say that again, please?",
+        "translation_pt": "Pode repetir, por favor?",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "en",
+    "slug": "pedir-um-cafe",
+    "title": "Pedir um café",
+    "summary": "Fazer o pedido, perguntar o preço e pagar.",
+    "position": 2,
+    "expressions": [
+      {
+        "text": "I'd like a coffee, please.",
+        "translation_pt": "Eu queria um café, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "With milk, please.",
+        "translation_pt": "Com leite, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "How much is it?",
+        "translation_pt": "Quanto é?",
+        "romanization": ""
+      },
+      {
+        "text": "Can I pay by card?",
+        "translation_pt": "Posso pagar no cartão?",
+        "romanization": ""
+      },
+      {
+        "text": "Thank you so much!",
+        "translation_pt": "Muito obrigado!",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "en",
+    "slug": "na-padaria",
+    "title": "Na padaria",
+    "summary": "Pedir pão e um doce, e se despedir.",
+    "position": 3,
+    "expressions": [
+      {
+        "text": "Good morning!",
+        "translation_pt": "Bom dia!",
+        "romanization": ""
+      },
+      {
+        "text": "I'd like two bread rolls, please.",
+        "translation_pt": "Eu queria dois pães, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "Do you have chocolate cake?",
+        "translation_pt": "Vocês têm bolo de chocolate?",
+        "romanization": ""
+      },
+      {
+        "text": "That's all, thanks.",
+        "translation_pt": "Só isso, obrigado.",
+        "romanization": ""
+      },
+      {
+        "text": "Have a nice day!",
+        "translation_pt": "Tenha um bom dia!",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "en",
+    "slug": "no-metro",
+    "title": "No metrô",
+    "summary": "Perguntar o caminho e entender a resposta.",
+    "position": 4,
+    "expressions": [
+      {
+        "text": "Excuse me, where is the subway?",
+        "translation_pt": "Com licença, onde fica o metrô?",
+        "romanization": ""
+      },
+      {
+        "text": "One ticket, please.",
+        "translation_pt": "Um bilhete, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "Does this train go downtown?",
+        "translation_pt": "Este trem vai para o centro?",
+        "romanization": ""
+      },
+      {
+        "text": "Where do I get off?",
+        "translation_pt": "Onde eu desço?",
+        "romanization": ""
+      },
+      {
+        "text": "It's the next station.",
+        "translation_pt": "É a próxima estação.",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "fr",
+    "slug": "apresentacoes",
+    "title": "Apresentações",
+    "summary": "Cumprimentar, dizer seu nome e de onde você é.",
+    "position": 1,
+    "expressions": [
+      {
+        "text": "Salut ! Ça va ?",
+        "translation_pt": "Oi! Tudo bem?",
+        "romanization": ""
+      },
+      {
+        "text": "Je m'appelle Davi.",
+        "translation_pt": "Meu nome é Davi.",
+        "romanization": ""
+      },
+      {
+        "text": "Je viens du Brésil.",
+        "translation_pt": "Eu sou do Brasil.",
+        "romanization": ""
+      },
+      {
+        "text": "Enchanté.",
+        "translation_pt": "Prazer em conhecer você.",
+        "romanization": ""
+      },
+      {
+        "text": "Vous pouvez répéter, s'il vous plaît ?",
+        "translation_pt": "Pode repetir, por favor?",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "fr",
+    "slug": "pedir-um-cafe",
+    "title": "Pedir um café",
+    "summary": "Fazer o pedido, perguntar o preço e pagar.",
+    "position": 2,
+    "expressions": [
+      {
+        "text": "Je voudrais un café, s'il vous plaît.",
+        "translation_pt": "Eu queria um café, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "Avec du lait, s'il vous plaît.",
+        "translation_pt": "Com leite, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "C'est combien ?",
+        "translation_pt": "Quanto é?",
+        "romanization": ""
+      },
+      {
+        "text": "Je peux payer par carte ?",
+        "translation_pt": "Posso pagar no cartão?",
+        "romanization": ""
+      },
+      {
+        "text": "Merci beaucoup !",
+        "translation_pt": "Muito obrigado!",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "fr",
+    "slug": "na-padaria",
+    "title": "Na padaria",
+    "summary": "Pedir pão e um doce, e se despedir.",
+    "position": 3,
+    "expressions": [
+      {
+        "text": "Bonjour !",
+        "translation_pt": "Bom dia!",
+        "romanization": ""
+      },
+      {
+        "text": "Je voudrais deux petits pains, s'il vous plaît.",
+        "translation_pt": "Eu queria dois pães, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "Vous avez du gâteau au chocolat ?",
+        "translation_pt": "Vocês têm bolo de chocolate?",
+        "romanization": ""
+      },
+      {
+        "text": "C'est tout, merci.",
+        "translation_pt": "Só isso, obrigado.",
+        "romanization": ""
+      },
+      {
+        "text": "Bonne journée !",
+        "translation_pt": "Tenha um bom dia!",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "fr",
+    "slug": "no-metro",
+    "title": "No metrô",
+    "summary": "Perguntar o caminho e entender a resposta.",
+    "position": 4,
+    "expressions": [
+      {
+        "text": "Excusez-moi, où est le métro ?",
+        "translation_pt": "Com licença, onde fica o metrô?",
+        "romanization": ""
+      },
+      {
+        "text": "Un ticket, s'il vous plaît.",
+        "translation_pt": "Um bilhete, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "Ce train va au centre-ville ?",
+        "translation_pt": "Este trem vai para o centro?",
+        "romanization": ""
+      },
+      {
+        "text": "Où est-ce que je descends ?",
+        "translation_pt": "Onde eu desço?",
+        "romanization": ""
+      },
+      {
+        "text": "C'est la prochaine station.",
+        "translation_pt": "É a próxima estação.",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "es",
+    "slug": "apresentacoes",
+    "title": "Apresentações",
+    "summary": "Cumprimentar, dizer seu nome e de onde você é.",
+    "position": 1,
+    "expressions": [
+      {
+        "text": "¡Hola! ¿Qué tal?",
+        "translation_pt": "Oi! Tudo bem?",
+        "romanization": ""
+      },
+      {
+        "text": "Me llamo Davi.",
+        "translation_pt": "Meu nome é Davi.",
+        "romanization": ""
+      },
+      {
+        "text": "Soy de Brasil.",
+        "translation_pt": "Eu sou do Brasil.",
+        "romanization": ""
+      },
+      {
+        "text": "Mucho gusto.",
+        "translation_pt": "Prazer em conhecer você.",
+        "romanization": ""
+      },
+      {
+        "text": "¿Puede repetir, por favor?",
+        "translation_pt": "Pode repetir, por favor?",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "es",
+    "slug": "pedir-um-cafe",
+    "title": "Pedir um café",
+    "summary": "Fazer o pedido, perguntar o preço e pagar.",
+    "position": 2,
+    "expressions": [
+      {
+        "text": "Quisiera un café, por favor.",
+        "translation_pt": "Eu queria um café, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "Con leche, por favor.",
+        "translation_pt": "Com leite, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "¿Cuánto es?",
+        "translation_pt": "Quanto é?",
+        "romanization": ""
+      },
+      {
+        "text": "¿Puedo pagar con tarjeta?",
+        "translation_pt": "Posso pagar no cartão?",
+        "romanization": ""
+      },
+      {
+        "text": "¡Muchas gracias!",
+        "translation_pt": "Muito obrigado!",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "es",
+    "slug": "na-padaria",
+    "title": "Na padaria",
+    "summary": "Pedir pão e um doce, e se despedir.",
+    "position": 3,
+    "expressions": [
+      {
+        "text": "¡Buenos días!",
+        "translation_pt": "Bom dia!",
+        "romanization": ""
+      },
+      {
+        "text": "Quisiera dos panes, por favor.",
+        "translation_pt": "Eu queria dois pães, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "¿Tienen pastel de chocolate?",
+        "translation_pt": "Vocês têm bolo de chocolate?",
+        "romanization": ""
+      },
+      {
+        "text": "Eso es todo, gracias.",
+        "translation_pt": "Só isso, obrigado.",
+        "romanization": ""
+      },
+      {
+        "text": "¡Que tenga un buen día!",
+        "translation_pt": "Tenha um bom dia!",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "es",
+    "slug": "no-metro",
+    "title": "No metrô",
+    "summary": "Perguntar o caminho e entender a resposta.",
+    "position": 4,
+    "expressions": [
+      {
+        "text": "Disculpe, ¿dónde está el metro?",
+        "translation_pt": "Com licença, onde fica o metrô?",
+        "romanization": ""
+      },
+      {
+        "text": "Un boleto, por favor.",
+        "translation_pt": "Um bilhete, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "¿Este tren va al centro?",
+        "translation_pt": "Este trem vai para o centro?",
+        "romanization": ""
+      },
+      {
+        "text": "¿Dónde me bajo?",
+        "translation_pt": "Onde eu desço?",
+        "romanization": ""
+      },
+      {
+        "text": "Es la próxima estación.",
+        "translation_pt": "É a próxima estação.",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "it",
+    "slug": "apresentacoes",
+    "title": "Apresentações",
+    "summary": "Cumprimentar, dizer seu nome e de onde você é.",
+    "position": 1,
+    "expressions": [
+      {
+        "text": "Ciao! Come va?",
+        "translation_pt": "Oi! Tudo bem?",
+        "romanization": ""
+      },
+      {
+        "text": "Mi chiamo Davi.",
+        "translation_pt": "Meu nome é Davi.",
+        "romanization": ""
+      },
+      {
+        "text": "Vengo dal Brasile.",
+        "translation_pt": "Eu sou do Brasil.",
+        "romanization": ""
+      },
+      {
+        "text": "Piacere di conoscerti.",
+        "translation_pt": "Prazer em conhecer você.",
+        "romanization": ""
+      },
+      {
+        "text": "Può ripetere, per favore?",
+        "translation_pt": "Pode repetir, por favor?",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "it",
+    "slug": "pedir-um-cafe",
+    "title": "Pedir um café",
+    "summary": "Fazer o pedido, perguntar o preço e pagar.",
+    "position": 2,
+    "expressions": [
+      {
+        "text": "Vorrei un caffè, per favore.",
+        "translation_pt": "Eu queria um café, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "Con latte, per favore.",
+        "translation_pt": "Com leite, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "Quant'è?",
+        "translation_pt": "Quanto é?",
+        "romanization": ""
+      },
+      {
+        "text": "Posso pagare con la carta?",
+        "translation_pt": "Posso pagar no cartão?",
+        "romanization": ""
+      },
+      {
+        "text": "Grazie mille!",
+        "translation_pt": "Muito obrigado!",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "it",
+    "slug": "na-padaria",
+    "title": "Na padaria",
+    "summary": "Pedir pão e um doce, e se despedir.",
+    "position": 3,
+    "expressions": [
+      {
+        "text": "Buongiorno!",
+        "translation_pt": "Bom dia!",
+        "romanization": ""
+      },
+      {
+        "text": "Vorrei due panini, per favore.",
+        "translation_pt": "Eu queria dois pães, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "Avete la torta al cioccolato?",
+        "translation_pt": "Vocês têm bolo de chocolate?",
+        "romanization": ""
+      },
+      {
+        "text": "È tutto, grazie.",
+        "translation_pt": "Só isso, obrigado.",
+        "romanization": ""
+      },
+      {
+        "text": "Buona giornata!",
+        "translation_pt": "Tenha um bom dia!",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "it",
+    "slug": "no-metro",
+    "title": "No metrô",
+    "summary": "Perguntar o caminho e entender a resposta.",
+    "position": 4,
+    "expressions": [
+      {
+        "text": "Scusi, dov'è la metropolitana?",
+        "translation_pt": "Com licença, onde fica o metrô?",
+        "romanization": ""
+      },
+      {
+        "text": "Un biglietto, per favore.",
+        "translation_pt": "Um bilhete, por favor.",
+        "romanization": ""
+      },
+      {
+        "text": "Questo treno va in centro?",
+        "translation_pt": "Este trem vai para o centro?",
+        "romanization": ""
+      },
+      {
+        "text": "Dove devo scendere?",
+        "translation_pt": "Onde eu desço?",
+        "romanization": ""
+      },
+      {
+        "text": "È la prossima fermata.",
+        "translation_pt": "É a próxima estação.",
+        "romanization": ""
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "slug": "apresentacoes",
+    "title": "Apresentações",
+    "summary": "Cumprimentar, dizer seu nome e de onde você é.",
+    "position": 1,
+    "expressions": [
+      {
+        "text": "你好！你好吗？",
+        "translation_pt": "Oi! Tudo bem?",
+        "romanization": "Nǐ hǎo! Nǐ hǎo ma?"
+      },
+      {
+        "text": "我叫Davi。",
+        "translation_pt": "Meu nome é Davi.",
+        "romanization": "Wǒ jiào Davi."
+      },
+      {
+        "text": "我是巴西人。",
+        "translation_pt": "Eu sou do Brasil.",
+        "romanization": "Wǒ shì Bāxī rén."
+      },
+      {
+        "text": "很高兴认识你。",
+        "translation_pt": "Prazer em conhecer você.",
+        "romanization": "Hěn gāoxìng rènshi nǐ."
+      },
+      {
+        "text": "请再说一遍。",
+        "translation_pt": "Pode repetir, por favor?",
+        "romanization": "Qǐng zài shuō yí biàn."
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "slug": "pedir-um-cafe",
+    "title": "Pedir um café",
+    "summary": "Fazer o pedido, perguntar o preço e pagar.",
+    "position": 2,
+    "expressions": [
+      {
+        "text": "我想要一杯咖啡。",
+        "translation_pt": "Eu queria um café, por favor.",
+        "romanization": "Wǒ xiǎng yào yì bēi kāfēi."
+      },
+      {
+        "text": "请加牛奶。",
+        "translation_pt": "Com leite, por favor.",
+        "romanization": "Qǐng jiā niúnǎi."
+      },
+      {
+        "text": "多少钱？",
+        "translation_pt": "Quanto é?",
+        "romanization": "Duōshao qián?"
+      },
+      {
+        "text": "可以刷卡吗？",
+        "translation_pt": "Posso pagar no cartão?",
+        "romanization": "Kěyǐ shuā kǎ ma?"
+      },
+      {
+        "text": "非常感谢！",
+        "translation_pt": "Muito obrigado!",
+        "romanization": "Fēicháng gǎnxiè!"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "slug": "na-padaria",
+    "title": "Na padaria",
+    "summary": "Pedir pão e um doce, e se despedir.",
+    "position": 3,
+    "expressions": [
+      {
+        "text": "早上好！",
+        "translation_pt": "Bom dia!",
+        "romanization": "Zǎoshang hǎo!"
+      },
+      {
+        "text": "我想要两个面包。",
+        "translation_pt": "Eu queria dois pães, por favor.",
+        "romanization": "Wǒ xiǎng yào liǎng ge miànbāo."
+      },
+      {
+        "text": "有巧克力蛋糕吗？",
+        "translation_pt": "Vocês têm bolo de chocolate?",
+        "romanization": "Yǒu qiǎokèlì dàngāo ma?"
+      },
+      {
+        "text": "就这些，谢谢。",
+        "translation_pt": "Só isso, obrigado.",
+        "romanization": "Jiù zhèxiē, xièxie."
+      },
+      {
+        "text": "祝你今天愉快！",
+        "translation_pt": "Tenha um bom dia!",
+        "romanization": "Zhù nǐ jīntiān yúkuài!"
+      }
+    ]
+  },
+  {
+    "language": "zh",
+    "slug": "no-metro",
+    "title": "No metrô",
+    "summary": "Perguntar o caminho e entender a resposta.",
+    "position": 4,
+    "expressions": [
+      {
+        "text": "请问，地铁站在哪儿？",
+        "translation_pt": "Com licença, onde fica o metrô?",
+        "romanization": "Qǐngwèn, dìtiě zhàn zài nǎr?"
+      },
+      {
+        "text": "请给我一张票。",
+        "translation_pt": "Um bilhete, por favor.",
+        "romanization": "Qǐng gěi wǒ yì zhāng piào."
+      },
+      {
+        "text": "这趟车去市中心吗？",
+        "translation_pt": "Este trem vai para o centro?",
+        "romanization": "Zhè tàng chē qù shì zhōngxīn ma?"
+      },
+      {
+        "text": "我在哪儿下车？",
+        "translation_pt": "Onde eu desço?",
+        "romanization": "Wǒ zài nǎr xià chē?"
+      },
+      {
+        "text": "是下一站。",
+        "translation_pt": "É a próxima estação.",
+        "romanization": "Shì xià yí zhàn."
+      }
+    ]
+  },
+  {
+    "language": "ar",
+    "slug": "apresentacoes",
+    "title": "Apresentações",
+    "summary": "Cumprimentar, dizer seu nome e de onde você é.",
+    "position": 1,
+    "expressions": [
+      {
+        "text": "مرحبا! كيف حالك؟",
+        "translation_pt": "Oi! Tudo bem?",
+        "romanization": "marḥaban! kayfa ḥāluk?"
+      },
+      {
+        "text": "اسمي دافي.",
+        "translation_pt": "Meu nome é Davi.",
+        "romanization": "ismī Dāvī."
+      },
+      {
+        "text": "أنا من البرازيل.",
+        "translation_pt": "Eu sou do Brasil.",
+        "romanization": "anā min al-Barāzīl."
+      },
+      {
+        "text": "تشرفت بمعرفتك.",
+        "translation_pt": "Prazer em conhecer você.",
+        "romanization": "tasharraftu bi-maʿrifatik."
+      },
+      {
+        "text": "أعد من فضلك.",
+        "translation_pt": "Pode repetir, por favor?",
+        "romanization": "aʿid min faḍlik."
+      }
+    ]
+  },
+  {
+    "language": "ar",
+    "slug": "pedir-um-cafe",
+    "title": "Pedir um café",
+    "summary": "Fazer o pedido, perguntar o preço e pagar.",
+    "position": 2,
+    "expressions": [
+      {
+        "text": "أريد قهوة من فضلك.",
+        "translation_pt": "Eu queria um café, por favor.",
+        "romanization": "urīdu qahwa min faḍlik."
+      },
+      {
+        "text": "مع الحليب من فضلك.",
+        "translation_pt": "Com leite, por favor.",
+        "romanization": "maʿa al-ḥalīb min faḍlik."
+      },
+      {
+        "text": "بكم هذا؟",
+        "translation_pt": "Quanto é?",
+        "romanization": "bikam hādhā?"
+      },
+      {
+        "text": "هل يمكنني الدفع بالبطاقة؟",
+        "translation_pt": "Posso pagar no cartão?",
+        "romanization": "hal yumkinunī ad-dafʿ bil-biṭāqa?"
+      },
+      {
+        "text": "شكرا جزيلا!",
+        "translation_pt": "Muito obrigado!",
+        "romanization": "shukran jazīlan!"
+      }
+    ]
+  },
+  {
+    "language": "ar",
+    "slug": "na-padaria",
+    "title": "Na padaria",
+    "summary": "Pedir pão e um doce, e se despedir.",
+    "position": 3,
+    "expressions": [
+      {
+        "text": "صباح الخير!",
+        "translation_pt": "Bom dia!",
+        "romanization": "ṣabāḥ al-khayr!"
+      },
+      {
+        "text": "أريد رغيفين من فضلك.",
+        "translation_pt": "Eu queria dois pães, por favor.",
+        "romanization": "urīdu raghīfayn min faḍlik."
+      },
+      {
+        "text": "هل عندكم كعكة شوكولاتة؟",
+        "translation_pt": "Vocês têm bolo de chocolate?",
+        "romanization": "hal ʿindakum kaʿkat shūkūlāta?"
+      },
+      {
+        "text": "هذا كل شيء، شكرا.",
+        "translation_pt": "Só isso, obrigado.",
+        "romanization": "hādhā kull shayʾ, shukran."
+      },
+      {
+        "text": "أتمنى لك يوما سعيدا!",
+        "translation_pt": "Tenha um bom dia!",
+        "romanization": "atamannā laka yawman saʿīdan!"
+      }
+    ]
+  },
+  {
+    "language": "ar",
+    "slug": "no-metro",
+    "title": "No metrô",
+    "summary": "Perguntar o caminho e entender a resposta.",
+    "position": 4,
+    "expressions": [
+      {
+        "text": "عفوا، أين المترو؟",
+        "translation_pt": "Com licença, onde fica o metrô?",
+        "romanization": "ʿafwan, ayna al-mitrū?"
+      },
+      {
+        "text": "تذكرة واحدة من فضلك.",
+        "translation_pt": "Um bilhete, por favor.",
+        "romanization": "tadhkara wāḥida min faḍlik."
+      },
+      {
+        "text": "هل يذهب هذا القطار إلى وسط المدينة؟",
+        "translation_pt": "Este trem vai para o centro?",
+        "romanization": "hal yadhhabu hādhā al-qiṭār ilā wasaṭ al-madīna?"
+      },
+      {
+        "text": "أين أنزل؟",
+        "translation_pt": "Onde eu desço?",
+        "romanization": "ayna anzil?"
+      },
+      {
+        "text": "إنها المحطة التالية.",
+        "translation_pt": "É a próxima estação.",
+        "romanization": "innahā al-maḥaṭṭa at-tāliya."
+      }
+    ]
+  }
+]

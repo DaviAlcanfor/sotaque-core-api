@@ -13,6 +13,12 @@ from learning.quiz import build_quiz
 pytestmark = pytest.mark.django_db
 
 
+@pytest.fixture(autouse=True)
+def empty_catalog() -> None:
+    """O quiz tira alternativas do catálogo: sem as lições semeadas, o teste controla tudo."""
+    Lesson.objects.all().delete()
+
+
 @pytest.fixture
 def user() -> User:
     return User.objects.create_user("aluno@example.com", "x")

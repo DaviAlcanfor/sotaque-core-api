@@ -98,7 +98,7 @@ def test_chinese_characters_follow_topics_and_a_lesson_never_mixes_them(
     )
     body = client.get("/api/v1/me/languages/zh/alphabet", headers=auth(session_token)).json()
 
-    assert body["total"] == 62
+    assert body["total"] == 68
     assert [g["slug"] for g in body["groups"]][:3] == ["numeros", "pessoas", "natureza"]
     assert all(g["title"] and g["about"] for g in body["groups"])
     for lesson in body["lessons"]:
@@ -148,3 +148,22 @@ def test_every_arabic_letter_belongs_to_exactly_one_topic() -> None:
         listed
     )
     assert not Glyph.objects.filter(language_id="ar", group="").exists()
+
+
+def test_the_last_chinese_topic_teaches_the_time_particles_in_two_lessons(
+    client: Client, session_token: str
+) -> None:
+    client.put(
+        "/api/v1/me/languages/zh",
+        {"level": "A1"},
+        "application/json",
+        headers=auth(session_token),
+    )
+    body = client.get("/api/v1/me/languages/zh/alphabet", headers=auth(session_token)).json()
+
+    last = [lesson for lesson in body["lessons"] if lesson["group"] == "tempo"]
+    assert [[g["symbol"] for g in lesson["glyphs"]] for lesson in last] == [
+        ["了", "过", "在"],
+        ["的", "吧", "呢"],
+    ]
+    assert body["lessons"][-1]["group"] == "tempo"

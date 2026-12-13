@@ -26,6 +26,7 @@ class BlockOut(Schema):
     text: str
     role: str  # subject, verb, object, time, place, adjective, article, noun, particle, ...
     gloss: str
+    romanization: str = ""  # pinyin ou transliteração da peça; vazio nos idiomas de alfabeto latino
 
 
 class ExpressionOut(ModelSchema):

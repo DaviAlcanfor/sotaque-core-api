@@ -3,7 +3,7 @@ from typing import Any
 import pytest
 from django.test import Client
 
-from catalog.models import Glyph, Language, Lesson
+from catalog.models import Expression, Glyph, Language, Lesson
 from learning import api as learning_api
 from learning.models import Enrollment, ReviewCard
 from learning.placement import bank, placement_test, speaking_score
@@ -128,3 +128,47 @@ def test_phrases_come_split_into_grammar_blocks(client: Client) -> None:
         ("喝", "verb"),
         ("茶", "object"),
     ]
+
+
+def test_chinese_and_arabic_blocks_come_with_pinyin_and_transliteration(client: Client) -> None:
+    zh = Lesson.objects.get(language_id="zh", slug="gramatica-ordem")
+    detail = client.get(f"/api/v1/catalog/lessons/{zh.id}").json()
+    assert [b["romanization"] for b in detail["expressions"][0]["blocks"]] == ["wǒ", "hē", "chá"]
+
+    arabic = Expression.objects.get(lesson__language_id="ar", text="أنا برازيلي.")
+    assert [b["romanization"] for b in arabic.blocks] == ["anā", "barāzīlī"]
+
+
+def test_every_chinese_and_arabic_block_has_romanization_that_matches_its_phrase() -> None:
+    for expression in Expression.objects.filter(lesson__language_id__in=["zh", "ar"]).exclude(
+        blocks=[]
+    ):
+        pieces = "".join(block.get("romanization", "") for block in expression.blocks)
+        assert pieces, expression
+        assert all(block.get("romanization") for block in expression.blocks), expression
+        assert _flat(pieces) == _flat(expression.romanization), expression
+
+
+def _flat(text: str) -> str:
+    return "".join(ch for ch in text.lower() if ch.isalnum() or ch == "-")
+
+
+def test_migration_adds_romanization_to_old_blocks_but_keeps_admin_edits() -> None:
+    from importlib import import_module
+
+    from django.apps import apps
+
+    seed = import_module("catalog.migrations.0011_block_romanization").seed
+    old = Expression.objects.get(lesson__language_id="zh", text="我喝茶。")
+    old.blocks = [{k: v for k, v in b.items() if k != "romanization"} for b in old.blocks]
+    old.save()
+    edited = Expression.objects.get(lesson__language_id="zh", text="我今天喝茶。")
+    edited.blocks = [{"text": "我今天喝茶。", "role": "sentence", "gloss": "editado no admin"}]
+    edited.save()
+
+    seed(apps, None)
+
+    old.refresh_from_db()
+    edited.refresh_from_db()
+    assert [b["romanization"] for b in old.blocks] == ["wǒ", "hē", "chá"]
+    assert edited.blocks[0]["gloss"] == "editado no admin"

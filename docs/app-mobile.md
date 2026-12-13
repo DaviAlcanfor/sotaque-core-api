@@ -66,7 +66,7 @@ Regras:
 - Toda notificação abre a tela certa (deep link).
 - Pedir permissão de push depois da primeira conversa concluída, não na abertura do app.
 
-Primeira versão (`learning/push.py`, disparada de hora em hora por `POST /api/v1/internal/push/dispatch` com a `X-Internal-Key`): revisão vencida e missão do dia, silêncio das 22h às 8h e no máximo 2 por dia, tudo no horário de Brasília. Faltam streak em risco, volta, resumo da semana, lição do alfabeto, deep link e o pedido de permissão depois da primeira conversa (o app pede na abertura).
+Primeira versão (`learning/push.py`, disparada de hora em hora por `POST /api/v1/internal/push/dispatch` com a `X-Internal-Key`): revisão vencida e missão do dia, silêncio das 22h às 8h e no máximo 2 por dia, tudo no horário de Brasília. Depois entraram sequência em risco, volta (3º e 7º dia) e resumo da semana. Faltam lição do alfabeto, deep link, reduzir a frequência de quem não abre e o pedido de permissão depois da primeira conversa (o app pede na abertura).
 
 ## Fases
 

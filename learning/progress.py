@@ -4,10 +4,11 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import date, timedelta
 
-from django.db.models import F, Sum
+from django.db.models import Count, F, Q, Sum
 from django.utils import timezone
 
 from accounts.models import User
+from catalog.models import Lesson
 from learning.models import ChatMessage, ReviewCard, StudyDay
 
 WEEK = 7
@@ -36,6 +37,25 @@ class DayActivity:
     def weekday(self) -> int:
         """1 = segunda … 7 = domingo (ISO); o app mostra a inicial sem precisar de calendário."""
         return self.day.isoweekday()
+
+
+@dataclass(frozen=True)
+class LessonProgress:
+    lesson_id: int
+    saved: int  # expressões da lição que o aluno já guardou como cartão
+    total: int
+
+
+def lesson_progress(user: User, code: str) -> list[LessonProgress]:
+    lessons = Lesson.objects.filter(language_id=code, is_published=True).annotate(
+        total=Count("expressions", distinct=True),
+        saved=Count(
+            "expressions__review_cards",
+            filter=Q(expressions__review_cards__user=user),
+            distinct=True,
+        ),
+    )
+    return [LessonProgress(lesson.pk, lesson.saved, lesson.total) for lesson in lessons]
 
 
 @dataclass(frozen=True)

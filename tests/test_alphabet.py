@@ -4,6 +4,7 @@ import pytest
 from django.test import Client
 from django.utils import timezone
 
+from catalog.groups import glyph_groups
 from catalog.models import Glyph
 from learning.models import ReviewCard
 
@@ -84,3 +85,46 @@ def test_a_latin_language_has_a_sound_track(client: Client, session_token: str) 
     body = client.get("/api/v1/me/languages/fr/alphabet", headers=auth(session_token)).json()
 
     assert body["total"] == 9 and body["lessons"][0]["state"] == "current"
+
+
+def test_chinese_characters_follow_topics_and_a_lesson_never_mixes_them(
+    client: Client, session_token: str
+) -> None:
+    client.put(
+        "/api/v1/me/languages/zh",
+        {"level": "A1"},
+        "application/json",
+        headers=auth(session_token),
+    )
+    body = client.get("/api/v1/me/languages/zh/alphabet", headers=auth(session_token)).json()
+
+    assert body["total"] == 62
+    assert [g["slug"] for g in body["groups"]][:3] == ["numeros", "pessoas", "natureza"]
+    assert all(g["title"] and g["about"] for g in body["groups"])
+    for lesson in body["lessons"]:
+        symbols = [g["symbol"] for g in lesson["glyphs"]]
+        owners = {g.slug for g in glyph_groups("zh") if set(symbols) & set(g.symbols)}
+        assert owners == {lesson["group"]}, symbols
+        assert len(symbols) <= 3
+    assert [g["symbol"] for g in body["lessons"][0]["glyphs"]] == ["一", "二", "三"]
+    assert body["lessons"][3]["group"] == "numeros"  # 11 números: 3 + 3 + 3 + 2
+
+
+def test_every_chinese_character_belongs_to_exactly_one_topic() -> None:
+    listed = "".join(g.symbols for g in glyph_groups("zh"))
+
+    assert sorted(listed) == sorted(
+        Glyph.objects.filter(language_id="zh").values_list("symbol", flat=True)
+    )
+    assert not Glyph.objects.filter(language_id="zh", group="").exists()
+    assert list(Glyph.objects.filter(language_id="zh").values_list("symbol", flat=True)) == list(
+        listed
+    )
+
+
+def test_arabic_has_no_topics_and_keeps_lessons_of_three(client: Client, arabic: str) -> None:
+    body = client.get(URL, headers=auth(arabic)).json()
+
+    assert body["groups"] == []
+    assert {x["group"] for x in body["lessons"]} == {""}
+    assert len(body["lessons"]) == 10

@@ -19,7 +19,7 @@ class LanguageOut(ModelSchema):
 class LessonSummaryOut(ModelSchema):
     class Meta:
         model = Lesson
-        fields = ("id", "slug", "title", "summary", "level", "kind")
+        fields = ("id", "slug", "title", "summary", "level", "kind", "topic")
 
 
 class BlockOut(Schema):

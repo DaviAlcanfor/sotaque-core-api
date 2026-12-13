@@ -86,6 +86,12 @@ class User(AbstractUser):
         blank=True,
         help_text="Valores de Interest; o tutor puxa assunto daqui.",
     )
+    interest_details = models.JSONField(
+        "detalhes dos interesses",
+        default=dict,
+        blank=True,
+        help_text='Quais, dentro de cada interesse: {"games": ["Elden Ring"]}.',
+    )
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS: ClassVar[list[str]] = []

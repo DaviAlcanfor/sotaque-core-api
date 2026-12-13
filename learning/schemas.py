@@ -22,6 +22,7 @@ class MeOut(Schema):
     email: str
     first_name: str
     interests: list[str]
+    interest_details: dict[str, list[str]]
     chat_linked: bool
     enrollments: list[EnrollmentOut]
 

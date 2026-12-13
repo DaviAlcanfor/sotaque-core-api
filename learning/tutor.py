@@ -24,6 +24,7 @@ class TurnContext(BaseModel):
     level: str
     learner_name: str = ""
     interests: list[str] = Field(default_factory=list)
+    interest_details: dict[str, list[str]] = Field(default_factory=dict)
     history: list[HistoryLine] = Field(default_factory=list)
     text: str
 
@@ -46,6 +47,7 @@ class CallCorrectionIn(BaseModel):
     level: str
     learner_name: str = ""
     interests: list[str] = Field(default_factory=list)
+    interest_details: dict[str, list[str]] = Field(default_factory=dict)
     lines: list[str]  # só as falas do aluno
 
 
@@ -68,6 +70,7 @@ class LiveContext(BaseModel):
     level: str
     learner_name: str = ""
     interests: list[str] = Field(default_factory=list)
+    interest_details: dict[str, list[str]] = Field(default_factory=dict)
     safety_id: str  # pseudônimo do aluno, nunca e-mail
 
 
@@ -82,6 +85,7 @@ class MissionIn(BaseModel):
     level: str
     learner_name: str = ""
     interests: list[str] = Field(default_factory=list)
+    interest_details: dict[str, list[str]] = Field(default_factory=dict)
 
 
 class MissionOut(BaseModel):

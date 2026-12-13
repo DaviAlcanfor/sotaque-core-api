@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Annotated
 
 from ninja import Field, ModelSchema, Schema
 
@@ -21,14 +22,22 @@ class RemindersIn(Schema):
     voice_replies: bool
 
 
+InterestDetails = dict[
+    Interest,
+    Annotated[list[Annotated[str, Field(max_length=40)]], Field(max_length=10)],
+]
+
+
 class ProfileIn(Schema):
     first_name: str = Field(max_length=80)
     interests: list[Interest] = Field(max_length=len(Interest))
+    interest_details: InterestDetails = Field(default_factory=dict)
 
 
 class ProfileOut(Schema):
     first_name: str
     interests: list[Interest]
+    interest_details: dict[str, list[str]]
 
 
 class ChatLinkOut(Schema):

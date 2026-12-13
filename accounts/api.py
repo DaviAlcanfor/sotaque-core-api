@@ -94,7 +94,12 @@ def put_profile(request: HttpRequest, payload: ProfileIn) -> User:
     user = _user(request)
     user.first_name = payload.first_name.strip()
     user.interests = list(dict.fromkeys(payload.interests))  # sem repetir, na ordem escolhida
-    user.save(update_fields=["first_name", "interests"])
+    user.interest_details = {
+        key.value: values
+        for key, values in payload.interest_details.items()
+        if key.value in user.interests and values  # só do que continua marcado
+    }
+    user.save(update_fields=["first_name", "interests", "interest_details"])
     return user
 
 

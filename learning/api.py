@@ -387,6 +387,7 @@ def get_mission(request: HttpRequest, code: str) -> DailyMission:
         level=enrollment.level,
         learner_name=user.first_name,
         interests=user.interests,
+        interest_details=user.interest_details,
     )
     try:
         plan = ask_mission(context)
@@ -459,6 +460,7 @@ def start_live(request: HttpRequest, code: str) -> LiveSession:
         level=enrollment.level,
         learner_name=user.first_name,
         interests=user.interests,
+        interest_details=user.interest_details,
         safety_id=pseudonym("app", str(user.pk)),
     )
     try:
@@ -520,6 +522,7 @@ def correct_live_call(enrollment: Enrollment, lines: list[ChatMessage]) -> list[
         level=enrollment.level,
         learner_name=user.first_name,
         interests=user.interests,
+        interest_details=user.interest_details,
         lines=[m.text for m in lines],
     )
     try:
@@ -560,6 +563,7 @@ def chat_turn(
         level=enrollment.level,
         learner_name=user.first_name,
         interests=user.interests,
+        interest_details=user.interest_details,
         history=history,
         text=text,
     )

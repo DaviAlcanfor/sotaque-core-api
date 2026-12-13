@@ -100,3 +100,19 @@ def test_placement_scores_each_area_and_enrolls_at_the_suggested_level(
 def test_speaking_score_ignores_punctuation_and_accents() -> None:
     assert speaking_score("Je voudrais un café !", "je voudrais un cafe") == 100
     assert speaking_score("Je voudrais un café", "") == 0
+
+
+def test_profile_keeps_which_games_only_for_marked_interests(
+    client: Client, session_token: str
+) -> None:
+    payload = {
+        "first_name": "Davi",
+        "interests": ["games"],
+        "interest_details": {"games": ["Elden Ring"], "series": ["Dark"]},
+    }
+    client.put(
+        "/api/v1/me/profile", payload, content_type="application/json", **auth(session_token)
+    )
+
+    me = client.get("/api/v1/me", **auth(session_token)).json()
+    assert me["interest_details"] == {"games": ["Elden Ring"]}

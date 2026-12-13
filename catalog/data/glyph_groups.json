@@ -53,6 +53,12 @@
    "title": "Partículas e cortesia",
    "about": "吗 transforma uma frase em pergunta. 好, 谢 e 请 formam \"olá\", \"obrigado\" e \"por favor\".",
    "symbols": "吗好谢请"
+  },
+  {
+   "slug": "tempo",
+   "title": "Partículas de tempo e ação",
+   "about": "O verbo não muda de forma. Quem dá o tempo são partículas pequenas: 了 marca uma ação concluída, 过 diz que você já fez isso na vida, 在 mostra algo em andamento. 的 liga posse (我的 = meu), 吧 suaviza um convite e 呢 devolve a pergunta.",
+   "symbols": "了过在的吧呢"
   }
  ],
  "ar": [

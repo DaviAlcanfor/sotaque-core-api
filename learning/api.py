@@ -232,9 +232,9 @@ def create_card(request: HttpRequest, code: str, payload: OwnCardIn) -> ReviewCa
 
 
 @router.delete("/cards/{card_id}", response={204: None})
-def delete_card(request: HttpRequest, card_id: int) -> tuple[int, None]:
+def delete_card(request: HttpRequest, card_id: int) -> Status[None]:
     get_object_or_404(ReviewCard, id=card_id, user=current_user(request)).delete()
-    return 204, None
+    return Status(204, None)
 
 
 @router.get("/languages/{code}/placement", response=PlacementTestOut)
